@@ -1,0 +1,11 @@
+{
+  "annotations": {
+    "changelogDate": "20251028220002"
+  },
+  "applications": "*",
+  "fields": [],
+  "name": "PaymentList",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

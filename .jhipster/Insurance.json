@@ -1,0 +1,51 @@
+{
+  "annotations": {
+    "changelogDate": "20251028220012"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "providerName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "issueDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "expiryDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "policyDocument",
+      "fieldType": "Blob"
+    },
+    {
+      "fieldName": "coverageStatement",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Insurance",
+  "relationships": [
+    {
+      "otherEntityName": "dynamicData",
+      "relationshipName": "dynamicData",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "auditInfo",
+      "relationshipName": "auditInfo",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "discrim",
+      "relationshipName": "discrim",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

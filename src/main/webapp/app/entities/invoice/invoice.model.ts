@@ -1,0 +1,54 @@
+import dayjs from 'dayjs/esm';
+import { IDynamicData } from 'app/entities/dynamic-data/dynamic-data.model';
+import { IAuditInfo } from 'app/entities/audit-info/audit-info.model';
+import { IConversation } from 'app/entities/conversation/conversation.model';
+import { IFileEnvelope } from 'app/entities/file-envelope/file-envelope.model';
+import { IDiscrim } from 'app/entities/discrim/discrim.model';
+import { ITrip } from 'app/entities/trip/trip.model';
+import { ICustomer } from 'app/entities/customer/customer.model';
+import { IInvoiceReport } from 'app/entities/invoice-report/invoice-report.model';
+import { TaxType } from 'app/entities/enumerations/tax-type.model';
+import { CURRENCY } from 'app/entities/enumerations/currency.model';
+import { InvoiveRef } from 'app/entities/enumerations/invoive-ref.model';
+import { InvoiceStatus } from 'app/entities/enumerations/invoice-status.model';
+
+export interface IInvoice {
+  id: number;
+  orderNo?: string | null;
+  invoiceNo?: string | null;
+  taxRate?: number | null;
+  taxType?: keyof typeof TaxType | null;
+  currency?: keyof typeof CURRENCY | null;
+  invoiceTaxTotal?: number | null;
+  invoiceSubTotal?: number | null;
+  invoiceTotal?: number | null;
+  invoiceDate?: dayjs.Dayjs | null;
+  invoicePaidDate?: dayjs.Dayjs | null;
+  refOption1?: keyof typeof InvoiveRef | null;
+  refValue1?: string | null;
+  refOption2?: keyof typeof InvoiveRef | null;
+  refValue2?: string | null;
+  refOption3?: keyof typeof InvoiveRef | null;
+  refValue3?: string | null;
+  payRefNo?: string | null;
+  invoiceDueDate?: dayjs.Dayjs | null;
+  status?: keyof typeof InvoiceStatus | null;
+  invoicePdf?: string | null;
+  invoicePdfContentType?: string | null;
+  remarks?: string | null;
+  customerInfo?: string | null;
+  payterm?: string | null;
+  balance?: number | null;
+  advance?: number | null;
+  discount?: number | null;
+  dynamicData?: IDynamicData | null;
+  auditInfo?: IAuditInfo | null;
+  conversation?: IConversation | null;
+  files?: IFileEnvelope | null;
+  discrim?: IDiscrim | null;
+  trip?: ITrip | null;
+  customer?: ICustomer | null;
+  invoiceReports?: IInvoiceReport[] | null;
+}
+
+export type NewInvoice = Omit<IInvoice, 'id'> & { id: null };

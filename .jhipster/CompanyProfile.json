@@ -1,0 +1,98 @@
+{
+  "annotations": {
+    "changelogDate": "20251028215957"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "active",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "company",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "address",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "streetAddress",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "city",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "stateProvince",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "country",
+      "fieldType": "CountryEnum",
+      "fieldValues": "USA,CANADA,MEXICO"
+    },
+    {
+      "fieldName": "postalCode",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "website",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "phoneNumber",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "dot",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "mc",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "companyLogo",
+      "fieldType": "ImageBlob"
+    },
+    {
+      "fieldName": "profileStatus",
+      "fieldType": "ToggleStatus",
+      "fieldValues": "ACTIVE,INACTIVE"
+    },
+    {
+      "fieldName": "preffredCurrency",
+      "fieldType": "CURRENCY",
+      "fieldValues": "USD,CAD,INR"
+    }
+  ],
+  "name": "CompanyProfile",
+  "relationships": [
+    {
+      "otherEntityName": "dynamicData",
+      "relationshipName": "dynamicData",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "auditInfo",
+      "relationshipName": "auditInfo",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "discrim",
+      "relationshipName": "discrim",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

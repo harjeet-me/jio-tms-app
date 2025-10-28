@@ -1,0 +1,431 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-invoice-heading" data-cy="InvoiceCreateUpdateHeading" jhiTranslate="jiotmsApp.invoice.home.createOrEditLabel">
+        Create or edit a Invoice
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jiotmsApp.invoice.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_orderNo" jhiTranslate="jiotmsApp.invoice.orderNo">Order No</label>
+          <input type="text" class="form-control" name="orderNo" id="field_orderNo" data-cy="orderNo" formControlName="orderNo" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_invoiceNo" jhiTranslate="jiotmsApp.invoice.invoiceNo">Invoice No</label>
+          <input type="text" class="form-control" name="invoiceNo" id="field_invoiceNo" data-cy="invoiceNo" formControlName="invoiceNo" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_taxRate" jhiTranslate="jiotmsApp.invoice.taxRate">Tax Rate</label>
+          <input type="number" class="form-control" name="taxRate" id="field_taxRate" data-cy="taxRate" formControlName="taxRate" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_taxType" jhiTranslate="jiotmsApp.invoice.taxType">Tax Type</label>
+          <select class="form-control" name="taxType" formControlName="taxType" id="field_taxType" data-cy="taxType">
+            <option [ngValue]="null">{{ 'jiotmsApp.TaxType.null' | translate }}</option>
+            @for (taxType of taxTypeValues; track $index) {
+              <option [value]="taxType">{{ 'jiotmsApp.TaxType.' + taxType | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_currency" jhiTranslate="jiotmsApp.invoice.currency">Currency</label>
+          <select class="form-control" name="currency" formControlName="currency" id="field_currency" data-cy="currency">
+            <option [ngValue]="null">{{ 'jiotmsApp.CURRENCY.null' | translate }}</option>
+            @for (cURRENCY of cURRENCYValues; track $index) {
+              <option [value]="cURRENCY">{{ 'jiotmsApp.CURRENCY.' + cURRENCY | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_invoiceTaxTotal" jhiTranslate="jiotmsApp.invoice.invoiceTaxTotal">Invoice Tax Total</label>
+          <input
+            type="number"
+            class="form-control"
+            name="invoiceTaxTotal"
+            id="field_invoiceTaxTotal"
+            data-cy="invoiceTaxTotal"
+            formControlName="invoiceTaxTotal"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_invoiceSubTotal" jhiTranslate="jiotmsApp.invoice.invoiceSubTotal">Invoice Sub Total</label>
+          <input
+            type="number"
+            class="form-control"
+            name="invoiceSubTotal"
+            id="field_invoiceSubTotal"
+            data-cy="invoiceSubTotal"
+            formControlName="invoiceSubTotal"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_invoiceTotal" jhiTranslate="jiotmsApp.invoice.invoiceTotal">Invoice Total</label>
+          <input
+            type="number"
+            class="form-control"
+            name="invoiceTotal"
+            id="field_invoiceTotal"
+            data-cy="invoiceTotal"
+            formControlName="invoiceTotal"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_invoiceDate" jhiTranslate="jiotmsApp.invoice.invoiceDate">Invoice Date</label>
+          <div class="input-group">
+            <input
+              id="field_invoiceDate"
+              data-cy="invoiceDate"
+              type="text"
+              class="form-control"
+              name="invoiceDate"
+              ngbDatepicker
+              #invoiceDateDp="ngbDatepicker"
+              formControlName="invoiceDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="invoiceDateDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_invoicePaidDate" jhiTranslate="jiotmsApp.invoice.invoicePaidDate">Invoice Paid Date</label>
+          <div class="input-group">
+            <input
+              id="field_invoicePaidDate"
+              data-cy="invoicePaidDate"
+              type="text"
+              class="form-control"
+              name="invoicePaidDate"
+              ngbDatepicker
+              #invoicePaidDateDp="ngbDatepicker"
+              formControlName="invoicePaidDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="invoicePaidDateDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_refOption1" jhiTranslate="jiotmsApp.invoice.refOption1">Ref Option 1</label>
+          <select class="form-control" name="refOption1" formControlName="refOption1" id="field_refOption1" data-cy="refOption1">
+            <option [ngValue]="null">{{ 'jiotmsApp.InvoiveRef.null' | translate }}</option>
+            @for (invoiveRef of invoiveRefValues; track $index) {
+              <option [value]="invoiveRef">{{ 'jiotmsApp.InvoiveRef.' + invoiveRef | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_refValue1" jhiTranslate="jiotmsApp.invoice.refValue1">Ref Value 1</label>
+          <input type="text" class="form-control" name="refValue1" id="field_refValue1" data-cy="refValue1" formControlName="refValue1" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_refOption2" jhiTranslate="jiotmsApp.invoice.refOption2">Ref Option 2</label>
+          <select class="form-control" name="refOption2" formControlName="refOption2" id="field_refOption2" data-cy="refOption2">
+            <option [ngValue]="null">{{ 'jiotmsApp.InvoiveRef.null' | translate }}</option>
+            @for (invoiveRef of invoiveRefValues; track $index) {
+              <option [value]="invoiveRef">{{ 'jiotmsApp.InvoiveRef.' + invoiveRef | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_refValue2" jhiTranslate="jiotmsApp.invoice.refValue2">Ref Value 2</label>
+          <input type="text" class="form-control" name="refValue2" id="field_refValue2" data-cy="refValue2" formControlName="refValue2" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_refOption3" jhiTranslate="jiotmsApp.invoice.refOption3">Ref Option 3</label>
+          <select class="form-control" name="refOption3" formControlName="refOption3" id="field_refOption3" data-cy="refOption3">
+            <option [ngValue]="null">{{ 'jiotmsApp.InvoiveRef.null' | translate }}</option>
+            @for (invoiveRef of invoiveRefValues; track $index) {
+              <option [value]="invoiveRef">{{ 'jiotmsApp.InvoiveRef.' + invoiveRef | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_refValue3" jhiTranslate="jiotmsApp.invoice.refValue3">Ref Value 3</label>
+          <input type="text" class="form-control" name="refValue3" id="field_refValue3" data-cy="refValue3" formControlName="refValue3" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_payRefNo" jhiTranslate="jiotmsApp.invoice.payRefNo">Pay Ref No</label>
+          <input type="text" class="form-control" name="payRefNo" id="field_payRefNo" data-cy="payRefNo" formControlName="payRefNo" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_invoiceDueDate" jhiTranslate="jiotmsApp.invoice.invoiceDueDate">Invoice Due Date</label>
+          <div class="input-group">
+            <input
+              id="field_invoiceDueDate"
+              data-cy="invoiceDueDate"
+              type="text"
+              class="form-control"
+              name="invoiceDueDate"
+              ngbDatepicker
+              #invoiceDueDateDp="ngbDatepicker"
+              formControlName="invoiceDueDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="invoiceDueDateDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_status" jhiTranslate="jiotmsApp.invoice.status">Status</label>
+          <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+            <option [ngValue]="null">{{ 'jiotmsApp.InvoiceStatus.null' | translate }}</option>
+            @for (invoiceStatus of invoiceStatusValues; track $index) {
+              <option [value]="invoiceStatus">{{ 'jiotmsApp.InvoiceStatus.' + invoiceStatus | translate }}</option>
+            }
+          </select>
+        </div>
+
+        @let invoicePdfRef = editForm.get('invoicePdf')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_invoicePdf" jhiTranslate="jiotmsApp.invoice.invoicePdf">Invoice Pdf</label>
+          <div>
+            @if (invoicePdfRef.value) {
+              <div class="form-text text-danger clearfix">
+                <span class="pull-start">{{ editForm.get('invoicePdfContentType')!.value }}, {{ byteSize(invoicePdfRef.value!) }}</span>
+                <button
+                  type="button"
+                  (click)="editForm.patchValue({ invoicePdf: undefined, invoicePdfContentType: undefined })"
+                  class="btn btn-secondary btn-xs pull-end"
+                >
+                  <fa-icon icon="times"></fa-icon>
+                </button>
+              </div>
+            }
+            <input
+              type="file"
+              id="file_invoicePdf"
+              data-cy="invoicePdf"
+              (change)="setFileData($event, 'invoicePdf', false)"
+              jhiTranslate="entity.action.addblob"
+            />
+          </div>
+          <input
+            type="hidden"
+            class="form-control"
+            name="invoicePdf"
+            id="field_invoicePdf"
+            data-cy="invoicePdf"
+            formControlName="invoicePdf"
+          />
+          <input
+            type="hidden"
+            class="form-control"
+            name="invoicePdfContentType"
+            id="field_invoicePdfContentType"
+            formControlName="invoicePdfContentType"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_remarks" jhiTranslate="jiotmsApp.invoice.remarks">Remarks</label>
+          <input type="text" class="form-control" name="remarks" id="field_remarks" data-cy="remarks" formControlName="remarks" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_customerInfo" jhiTranslate="jiotmsApp.invoice.customerInfo">Customer Info</label>
+          <input
+            type="text"
+            class="form-control"
+            name="customerInfo"
+            id="field_customerInfo"
+            data-cy="customerInfo"
+            formControlName="customerInfo"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_payterm" jhiTranslate="jiotmsApp.invoice.payterm">Payterm</label>
+          <input type="text" class="form-control" name="payterm" id="field_payterm" data-cy="payterm" formControlName="payterm" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_balance" jhiTranslate="jiotmsApp.invoice.balance">Balance</label>
+          <input type="number" class="form-control" name="balance" id="field_balance" data-cy="balance" formControlName="balance" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_advance" jhiTranslate="jiotmsApp.invoice.advance">Advance</label>
+          <input type="number" class="form-control" name="advance" id="field_advance" data-cy="advance" formControlName="advance" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_discount" jhiTranslate="jiotmsApp.invoice.discount">Discount</label>
+          <input type="number" class="form-control" name="discount" id="field_discount" data-cy="discount" formControlName="discount" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dynamicData" jhiTranslate="jiotmsApp.invoice.dynamicData">Dynamic Data</label>
+          <select
+            class="form-control"
+            id="field_dynamicData"
+            data-cy="dynamicData"
+            name="dynamicData"
+            formControlName="dynamicData"
+            [compareWith]="compareDynamicData"
+          >
+            <option [ngValue]="null"></option>
+            @for (dynamicDataOption of dynamicDataCollection; track $index) {
+              <option [ngValue]="dynamicDataOption">{{ dynamicDataOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_auditInfo" jhiTranslate="jiotmsApp.invoice.auditInfo">Audit Info</label>
+          <select
+            class="form-control"
+            id="field_auditInfo"
+            data-cy="auditInfo"
+            name="auditInfo"
+            formControlName="auditInfo"
+            [compareWith]="compareAuditInfo"
+          >
+            <option [ngValue]="null"></option>
+            @for (auditInfoOption of auditInfosCollection; track $index) {
+              <option [ngValue]="auditInfoOption">{{ auditInfoOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_conversation" jhiTranslate="jiotmsApp.invoice.conversation">Conversation</label>
+          <select
+            class="form-control"
+            id="field_conversation"
+            data-cy="conversation"
+            name="conversation"
+            formControlName="conversation"
+            [compareWith]="compareConversation"
+          >
+            <option [ngValue]="null"></option>
+            @for (conversationOption of conversationsCollection; track $index) {
+              <option [ngValue]="conversationOption">{{ conversationOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_files" jhiTranslate="jiotmsApp.invoice.files">Files</label>
+          <select
+            class="form-control"
+            id="field_files"
+            data-cy="files"
+            name="files"
+            formControlName="files"
+            [compareWith]="compareFileEnvelope"
+          >
+            <option [ngValue]="null"></option>
+            @for (fileEnvelopeOption of filesCollection; track $index) {
+              <option [ngValue]="fileEnvelopeOption">{{ fileEnvelopeOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_discrim" jhiTranslate="jiotmsApp.invoice.discrim">Discrim</label>
+          <select
+            class="form-control"
+            id="field_discrim"
+            data-cy="discrim"
+            name="discrim"
+            formControlName="discrim"
+            [compareWith]="compareDiscrim"
+          >
+            <option [ngValue]="null"></option>
+            @for (discrimOption of discrimsSharedCollection; track $index) {
+              <option [ngValue]="discrimOption">{{ discrimOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_trip" jhiTranslate="jiotmsApp.invoice.trip">Trip</label>
+          <select class="form-control" id="field_trip" data-cy="trip" name="trip" formControlName="trip" [compareWith]="compareTrip">
+            <option [ngValue]="null"></option>
+            @for (tripOption of tripsSharedCollection; track $index) {
+              <option [ngValue]="tripOption">{{ tripOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_customer" jhiTranslate="jiotmsApp.invoice.customer">Customer</label>
+          <select
+            class="form-control"
+            id="field_customer"
+            data-cy="customer"
+            name="customer"
+            formControlName="customer"
+            [compareWith]="compareCustomer"
+          >
+            <option [ngValue]="null"></option>
+            @for (customerOption of customersSharedCollection; track $index) {
+              <option [ngValue]="customerOption">{{ customerOption.company }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="field_invoiceReports" jhiTranslate="jiotmsApp.invoice.invoiceReport">Invoice Report</label>
+          <select
+            class="form-control"
+            id="field_invoiceReports"
+            data-cy="invoiceReport"
+            multiple
+            name="invoiceReports"
+            formControlName="invoiceReports"
+            [compareWith]="compareInvoiceReport"
+          >
+            @for (invoiceReportOption of invoiceReportsSharedCollection; track $index) {
+              <option [ngValue]="invoiceReportOption">{{ invoiceReportOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

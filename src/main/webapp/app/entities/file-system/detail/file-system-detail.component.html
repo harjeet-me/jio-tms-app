@@ -1,0 +1,82 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (fileSystem(); as fileSystemRef) {
+      <div>
+        <h2 data-cy="fileSystemDetailsHeading"><span jhiTranslate="jiotmsApp.fileSystem.detail.title">File System</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ fileSystemRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.fileSystem.name">Name</span></dt>
+          <dd>
+            <span>{{ fileSystemRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.fileSystem.data">Data</span></dt>
+          <dd>
+            <span>{{ fileSystemRef.data }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.fileSystem.ext">Ext</span></dt>
+          <dd>
+            <span>{{ fileSystemRef.ext }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.fileSystem.extDirctory">Ext Dirctory</span></dt>
+          <dd>
+            <span>{{ fileSystemRef.extDirctory }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.fileSystem.url">Url</span></dt>
+          <dd>
+            <span>{{ fileSystemRef.url }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.fileSystem.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (fileSystem()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', fileSystem()!.dynamicData?.id, 'view']">{{ fileSystemRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.fileSystem.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (fileSystem()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', fileSystem()!.auditInfo?.id, 'view']">{{ fileSystemRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.fileSystem.discrim">Discrim</span></dt>
+          <dd>
+            @if (fileSystem()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', fileSystem()!.discrim?.id, 'view']">{{ fileSystemRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.fileSystem.fileEnvelope">File Envelope</span></dt>
+          <dd>
+            @if (fileSystem()!.fileEnvelope) {
+              <div>
+                <a [routerLink]="['/file-envelope', fileSystem()!.fileEnvelope?.id, 'view']">{{ fileSystemRef.fileEnvelope?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/file-system', fileSystemRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

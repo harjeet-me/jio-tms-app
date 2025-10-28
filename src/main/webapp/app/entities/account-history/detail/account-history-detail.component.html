@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (accountHistory(); as accountHistoryRef) {
+      <div>
+        <h2 data-cy="accountHistoryDetailsHeading"><span jhiTranslate="jiotmsApp.accountHistory.detail.title">Account History</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ accountHistoryRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountHistory.enityName">Enity Name</span></dt>
+          <dd>
+            <span>{{ accountHistoryRef.enityName }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountHistory.entityLink">Entity Link</span></dt>
+          <dd>
+            <span>{{ accountHistoryRef.entityLink }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountHistory.action">Action</span></dt>
+          <dd>
+            <span>{{ accountHistoryRef.action }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/account-history', accountHistoryRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,16 @@
+{
+  "annotations": {
+    "changelogDate": "20251028215955"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Discrim",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

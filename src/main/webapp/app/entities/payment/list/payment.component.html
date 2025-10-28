@@ -1,0 +1,178 @@
+<div>
+  <h2 id="page-heading" data-cy="PaymentHeading">
+    <span jhiTranslate="jiotmsApp.payment.home.title">Payments</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="jiotmsApp.payment.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-payment"
+        [routerLink]="['/payment/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jiotmsApp.payment.home.createLabel">Create a new Payment</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (payments().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jiotmsApp.payment.home.notFound">No Payments found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="invoiceNo">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.payment.invoiceNo">Invoice No</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="payDate">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.payment.payDate">Pay Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="payRefNo">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.payment.payRefNo">Pay Ref No</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="mode">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.payment.mode">Mode</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="ammount">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.payment.ammount">Ammount</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="unusedAmmount">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.payment.unusedAmmount">Unused Ammount</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dynamicData.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.payment.dynamicData">Dynamic Data</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="auditInfo.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.payment.auditInfo">Audit Info</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="discrim.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.payment.discrim">Discrim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="customer.company">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.payment.customer">Customer</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (payment of payments(); track trackId(payment)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/payment', payment.id, 'view']">{{ payment.id }}</a>
+              </td>
+              <td>{{ payment.invoiceNo }}</td>
+              <td>{{ payment.payDate | formatMediumDate }}</td>
+              <td>{{ payment.payRefNo }}</td>
+              <td [jhiTranslate]="'jiotmsApp.PayMode.' + (payment.mode ?? 'null')">
+                {{ { null: '', CHECK: 'CHECK', CASH: 'CASH', BANK_TRANSFER: 'BANK_TRANSFER' }[payment.mode ?? 'null'] }}
+              </td>
+              <td>{{ payment.ammount }}</td>
+              <td>{{ payment.unusedAmmount }}</td>
+              <td>
+                @if (payment.dynamicData) {
+                  <div>
+                    <a [routerLink]="['/dynamic-data', payment.dynamicData.id, 'view']">{{ payment.dynamicData.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (payment.auditInfo) {
+                  <div>
+                    <a [routerLink]="['/audit-info', payment.auditInfo.id, 'view']">{{ payment.auditInfo.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (payment.discrim) {
+                  <div>
+                    <a [routerLink]="['/discrim', payment.discrim.id, 'view']">{{ payment.discrim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (payment.customer) {
+                  <div>
+                    <a [routerLink]="['/customer', payment.customer.id, 'view']">{{ payment.customer.company }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/payment', payment.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/payment', payment.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(payment)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

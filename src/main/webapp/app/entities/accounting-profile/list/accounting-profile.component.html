@@ -1,0 +1,213 @@
+<div>
+  <h2 id="page-heading" data-cy="AccountingProfileHeading">
+    <span jhiTranslate="jiotmsApp.accountingProfile.home.title">Accounting Profiles</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="jiotmsApp.accountingProfile.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-accounting-profile"
+        [routerLink]="['/accounting-profile/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jiotmsApp.accountingProfile.home.createLabel">Create a new Accounting Profile</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (accountingProfiles().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jiotmsApp.accountingProfile.home.notFound">No Accounting Profiles found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="type">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.accountingProfile.type">Type</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="name">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.accountingProfile.name">Name</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="company">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.accountingProfile.company">Company</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="address">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.accountingProfile.address">Address</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="phone">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.accountingProfile.phone">Phone</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="email">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.accountingProfile.email">Email</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="balance">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.accountingProfile.balance">Balance</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="over30">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.accountingProfile.over30">Over 30</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="over60">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.accountingProfile.over60">Over 60</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="over90">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.accountingProfile.over90">Over 90</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="profile">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.accountingProfile.profile">Profile</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dynamicData.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.accountingProfile.dynamicData">Dynamic Data</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="auditInfo.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.accountingProfile.auditInfo">Audit Info</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="discrim.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.accountingProfile.discrim">Discrim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (accountingProfile of accountingProfiles(); track trackId(accountingProfile)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/accounting-profile', accountingProfile.id, 'view']">{{ accountingProfile.id }}</a>
+              </td>
+              <td [jhiTranslate]="'jiotmsApp.ACCTYPE.' + (accountingProfile.type ?? 'null')">
+                {{ { null: '', PAYABLE: 'PAYABLE', RECEIVABLE: 'RECEIVABLE' }[accountingProfile.type ?? 'null'] }}
+              </td>
+              <td>{{ accountingProfile.name }}</td>
+              <td>{{ accountingProfile.company }}</td>
+              <td>{{ accountingProfile.address }}</td>
+              <td>{{ accountingProfile.phone }}</td>
+              <td>{{ accountingProfile.email }}</td>
+              <td>{{ accountingProfile.balance }}</td>
+              <td>{{ accountingProfile.over30 }}</td>
+              <td>{{ accountingProfile.over60 }}</td>
+              <td>{{ accountingProfile.over90 }}</td>
+              <td>{{ accountingProfile.profile }}</td>
+              <td>
+                @if (accountingProfile.dynamicData) {
+                  <div>
+                    <a [routerLink]="['/dynamic-data', accountingProfile.dynamicData.id, 'view']">{{ accountingProfile.dynamicData.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (accountingProfile.auditInfo) {
+                  <div>
+                    <a [routerLink]="['/audit-info', accountingProfile.auditInfo.id, 'view']">{{ accountingProfile.auditInfo.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (accountingProfile.discrim) {
+                  <div>
+                    <a [routerLink]="['/discrim', accountingProfile.discrim.id, 'view']">{{ accountingProfile.discrim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/accounting-profile', accountingProfile.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/accounting-profile', accountingProfile.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(accountingProfile)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

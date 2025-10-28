@@ -1,0 +1,30 @@
+{
+  "jiotmsApp": {
+    "contactList": {
+      "home": {
+        "title": "Contact Lists",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Contact List",
+        "createOrEditLabel": "Create or edit a Contact List",
+        "notFound": "No Contact Lists found"
+      },
+      "created": "A new Contact List is created with identifier {{ param }}",
+      "updated": "A Contact List is updated with identifier {{ param }}",
+      "deleted": "A Contact List is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Contact List {{ id }}?"
+      },
+      "detail": {
+        "title": "Contact List"
+      },
+      "id": "ID",
+      "name": "Name",
+      "dynamicData": "Dynamic Data",
+      "auditInfo": "Audit Info",
+      "contact": "Contact",
+      "discrim": "Discrim",
+      "customer": "Customer",
+      "carrier": "Carrier"
+    }
+  }
+}

@@ -1,0 +1,239 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-equipment-heading" data-cy="EquipmentCreateUpdateHeading" jhiTranslate="jiotmsApp.equipment.home.createOrEditLabel">
+        Create or edit a Equipment
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jiotmsApp.equipment.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_enumber" jhiTranslate="jiotmsApp.equipment.enumber">Enumber</label>
+          <input type="text" class="form-control" name="enumber" id="field_enumber" data-cy="enumber" formControlName="enumber" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_type" jhiTranslate="jiotmsApp.equipment.type">Type</label>
+          <select class="form-control" name="type" formControlName="type" id="field_type" data-cy="type">
+            <option [ngValue]="null">{{ 'jiotmsApp.EquipmentEnum.null' | translate }}</option>
+            @for (equipmentEnum of equipmentEnumValues; track $index) {
+              <option [value]="equipmentEnum">{{ 'jiotmsApp.EquipmentEnum.' + equipmentEnum | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_ownershiptype" jhiTranslate="jiotmsApp.equipment.ownershiptype">Ownershiptype</label>
+          <input
+            type="text"
+            class="form-control"
+            name="ownershiptype"
+            id="field_ownershiptype"
+            data-cy="ownershiptype"
+            formControlName="ownershiptype"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_status" jhiTranslate="jiotmsApp.equipment.status">Status</label>
+          <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+            <option [ngValue]="null">{{ 'jiotmsApp.ToggleStatus.null' | translate }}</option>
+            @for (toggleStatus of toggleStatusValues; track $index) {
+              <option [value]="toggleStatus">{{ 'jiotmsApp.ToggleStatus.' + toggleStatus | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_vin" jhiTranslate="jiotmsApp.equipment.vin">Vin</label>
+          <input type="text" class="form-control" name="vin" id="field_vin" data-cy="vin" formControlName="vin" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_make" jhiTranslate="jiotmsApp.equipment.make">Make</label>
+          <input type="text" class="form-control" name="make" id="field_make" data-cy="make" formControlName="make" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_model" jhiTranslate="jiotmsApp.equipment.model">Model</label>
+          <input type="text" class="form-control" name="model" id="field_model" data-cy="model" formControlName="model" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_description" jhiTranslate="jiotmsApp.equipment.description">Description</label>
+          <input
+            type="text"
+            class="form-control"
+            name="description"
+            id="field_description"
+            data-cy="description"
+            formControlName="description"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_year" jhiTranslate="jiotmsApp.equipment.year">Year</label>
+          <input type="text" class="form-control" name="year" id="field_year" data-cy="year" formControlName="year" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_yearPurchased" jhiTranslate="jiotmsApp.equipment.yearPurchased">Year Purchased</label>
+          <input
+            type="text"
+            class="form-control"
+            name="yearPurchased"
+            id="field_yearPurchased"
+            data-cy="yearPurchased"
+            formControlName="yearPurchased"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_licensePlateNumber" jhiTranslate="jiotmsApp.equipment.licensePlateNumber"
+            >License Plate Number</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="licensePlateNumber"
+            id="field_licensePlateNumber"
+            data-cy="licensePlateNumber"
+            formControlName="licensePlateNumber"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_licensePlateExp" jhiTranslate="jiotmsApp.equipment.licensePlateExp">License Plate Exp</label>
+          <div class="input-group">
+            <input
+              id="field_licensePlateExp"
+              data-cy="licensePlateExp"
+              type="text"
+              class="form-control"
+              name="licensePlateExp"
+              ngbDatepicker
+              #licensePlateExpDp="ngbDatepicker"
+              formControlName="licensePlateExp"
+            />
+            <button type="button" class="btn btn-secondary" (click)="licensePlateExpDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_inspectionStickerExp" jhiTranslate="jiotmsApp.equipment.inspectionStickerExp"
+            >Inspection Sticker Exp</label
+          >
+          <div class="input-group">
+            <input
+              id="field_inspectionStickerExp"
+              data-cy="inspectionStickerExp"
+              type="text"
+              class="form-control"
+              name="inspectionStickerExp"
+              ngbDatepicker
+              #inspectionStickerExpDp="ngbDatepicker"
+              formControlName="inspectionStickerExp"
+            />
+            <button type="button" class="btn btn-secondary" (click)="inspectionStickerExpDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dynamicData" jhiTranslate="jiotmsApp.equipment.dynamicData">Dynamic Data</label>
+          <select
+            class="form-control"
+            id="field_dynamicData"
+            data-cy="dynamicData"
+            name="dynamicData"
+            formControlName="dynamicData"
+            [compareWith]="compareDynamicData"
+          >
+            <option [ngValue]="null"></option>
+            @for (dynamicDataOption of dynamicDataCollection; track $index) {
+              <option [ngValue]="dynamicDataOption">{{ dynamicDataOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_auditInfo" jhiTranslate="jiotmsApp.equipment.auditInfo">Audit Info</label>
+          <select
+            class="form-control"
+            id="field_auditInfo"
+            data-cy="auditInfo"
+            name="auditInfo"
+            formControlName="auditInfo"
+            [compareWith]="compareAuditInfo"
+          >
+            <option [ngValue]="null"></option>
+            @for (auditInfoOption of auditInfosCollection; track $index) {
+              <option [ngValue]="auditInfoOption">{{ auditInfoOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_insurance" jhiTranslate="jiotmsApp.equipment.insurance">Insurance</label>
+          <select
+            class="form-control"
+            id="field_insurance"
+            data-cy="insurance"
+            name="insurance"
+            formControlName="insurance"
+            [compareWith]="compareInsurance"
+          >
+            <option [ngValue]="null"></option>
+            @for (insuranceOption of insurancesCollection; track $index) {
+              <option [ngValue]="insuranceOption">{{ insuranceOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_discrim" jhiTranslate="jiotmsApp.equipment.discrim">Discrim</label>
+          <select
+            class="form-control"
+            id="field_discrim"
+            data-cy="discrim"
+            name="discrim"
+            formControlName="discrim"
+            [compareWith]="compareDiscrim"
+          >
+            <option [ngValue]="null"></option>
+            @for (discrimOption of discrimsSharedCollection; track $index) {
+              <option [ngValue]="discrimOption">{{ discrimOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

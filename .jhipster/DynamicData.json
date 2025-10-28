@@ -1,0 +1,36 @@
+{
+  "annotations": {
+    "changelogDate": "20251028215952"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "desc",
+      "fieldType": "String"
+    }
+  ],
+  "name": "DynamicData",
+  "relationships": [
+    {
+      "otherEntityName": "auditInfo",
+      "relationshipName": "auditInfo",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "dynamicObject",
+      "otherEntityRelationshipName": "dynamicData",
+      "relationshipName": "dynamicObject",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "discrim",
+      "relationshipName": "discrim",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

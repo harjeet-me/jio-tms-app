@@ -1,0 +1,158 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-payment-heading" data-cy="PaymentCreateUpdateHeading" jhiTranslate="jiotmsApp.payment.home.createOrEditLabel">
+        Create or edit a Payment
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jiotmsApp.payment.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_invoiceNo" jhiTranslate="jiotmsApp.payment.invoiceNo">Invoice No</label>
+          <input type="text" class="form-control" name="invoiceNo" id="field_invoiceNo" data-cy="invoiceNo" formControlName="invoiceNo" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_payDate" jhiTranslate="jiotmsApp.payment.payDate">Pay Date</label>
+          <div class="input-group">
+            <input
+              id="field_payDate"
+              data-cy="payDate"
+              type="text"
+              class="form-control"
+              name="payDate"
+              ngbDatepicker
+              #payDateDp="ngbDatepicker"
+              formControlName="payDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="payDateDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_payRefNo" jhiTranslate="jiotmsApp.payment.payRefNo">Pay Ref No</label>
+          <input type="text" class="form-control" name="payRefNo" id="field_payRefNo" data-cy="payRefNo" formControlName="payRefNo" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_mode" jhiTranslate="jiotmsApp.payment.mode">Mode</label>
+          <select class="form-control" name="mode" formControlName="mode" id="field_mode" data-cy="mode">
+            <option [ngValue]="null">{{ 'jiotmsApp.PayMode.null' | translate }}</option>
+            @for (payMode of payModeValues; track $index) {
+              <option [value]="payMode">{{ 'jiotmsApp.PayMode.' + payMode | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_ammount" jhiTranslate="jiotmsApp.payment.ammount">Ammount</label>
+          <input type="number" class="form-control" name="ammount" id="field_ammount" data-cy="ammount" formControlName="ammount" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_unusedAmmount" jhiTranslate="jiotmsApp.payment.unusedAmmount">Unused Ammount</label>
+          <input
+            type="number"
+            class="form-control"
+            name="unusedAmmount"
+            id="field_unusedAmmount"
+            data-cy="unusedAmmount"
+            formControlName="unusedAmmount"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dynamicData" jhiTranslate="jiotmsApp.payment.dynamicData">Dynamic Data</label>
+          <select
+            class="form-control"
+            id="field_dynamicData"
+            data-cy="dynamicData"
+            name="dynamicData"
+            formControlName="dynamicData"
+            [compareWith]="compareDynamicData"
+          >
+            <option [ngValue]="null"></option>
+            @for (dynamicDataOption of dynamicDataCollection; track $index) {
+              <option [ngValue]="dynamicDataOption">{{ dynamicDataOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_auditInfo" jhiTranslate="jiotmsApp.payment.auditInfo">Audit Info</label>
+          <select
+            class="form-control"
+            id="field_auditInfo"
+            data-cy="auditInfo"
+            name="auditInfo"
+            formControlName="auditInfo"
+            [compareWith]="compareAuditInfo"
+          >
+            <option [ngValue]="null"></option>
+            @for (auditInfoOption of auditInfosCollection; track $index) {
+              <option [ngValue]="auditInfoOption">{{ auditInfoOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_discrim" jhiTranslate="jiotmsApp.payment.discrim">Discrim</label>
+          <select
+            class="form-control"
+            id="field_discrim"
+            data-cy="discrim"
+            name="discrim"
+            formControlName="discrim"
+            [compareWith]="compareDiscrim"
+          >
+            <option [ngValue]="null"></option>
+            @for (discrimOption of discrimsSharedCollection; track $index) {
+              <option [ngValue]="discrimOption">{{ discrimOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_customer" jhiTranslate="jiotmsApp.payment.customer">Customer</label>
+          <select
+            class="form-control"
+            id="field_customer"
+            data-cy="customer"
+            name="customer"
+            formControlName="customer"
+            [compareWith]="compareCustomer"
+          >
+            <option [ngValue]="null"></option>
+            @for (customerOption of customersSharedCollection; track $index) {
+              <option [ngValue]="customerOption">{{ customerOption.company }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

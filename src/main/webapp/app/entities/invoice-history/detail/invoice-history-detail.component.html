@@ -1,0 +1,57 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (invoiceHistory(); as invoiceHistoryRef) {
+      <div>
+        <h2 data-cy="invoiceHistoryDetailsHeading"><span jhiTranslate="jiotmsApp.invoiceHistory.detail.title">Invoice History</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ invoiceHistoryRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceHistory.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.InvoiceStatus.' + (invoiceHistoryRef.status ?? 'null')">{{
+              {
+                null: '',
+                DRAFT: 'DRAFT',
+                GENERATED: 'GENERATED',
+                SENT: 'SENT',
+                PAID: 'PAID',
+                OVERDRAFT: 'OVERDRAFT',
+                VOIDED: 'VOIDED',
+                PARTIALLY_PAID: 'PARTIALLY_PAID',
+              }[invoiceHistoryRef.status ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceHistory.comment">Comment</span></dt>
+          <dd>
+            <span>{{ invoiceHistoryRef.comment }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceHistory.invoice">Invoice</span></dt>
+          <dd>
+            @if (invoiceHistory()!.invoice) {
+              <div>
+                <a [routerLink]="['/invoice', invoiceHistory()!.invoice?.id, 'view']">{{ invoiceHistoryRef.invoice?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/invoice-history', invoiceHistoryRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

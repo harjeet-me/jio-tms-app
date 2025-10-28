@@ -1,0 +1,226 @@
+<div>
+  <h2 id="page-heading" data-cy="ConsigneeHeading">
+    <span jhiTranslate="jiotmsApp.consignee.home.title">Consignees</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="jiotmsApp.consignee.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-consignee"
+        [routerLink]="['/consignee/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jiotmsApp.consignee.home.createLabel">Create a new Consignee</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (consignees().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jiotmsApp.consignee.home.notFound">No Consignees found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="company">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.consignee.company">Company</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="address">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.consignee.address">Address</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="streetAddress">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.consignee.streetAddress">Street Address</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="city">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.consignee.city">City</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="stateProvince">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.consignee.stateProvince">State Province</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="country">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.consignee.country">Country</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="postalCode">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.consignee.postalCode">Postal Code</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="email">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.consignee.email">Email</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="phoneNumber">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.consignee.phoneNumber">Phone Number</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dot">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.consignee.dot">Dot</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="mc">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.consignee.mc">Mc</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="taxId">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.consignee.taxId">Tax Id</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dynamicData.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.consignee.dynamicData">Dynamic Data</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="auditInfo.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.consignee.auditInfo">Audit Info</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="discrim.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.consignee.discrim">Discrim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="trip.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.consignee.trip">Trip</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (consignee of consignees(); track trackId(consignee)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/consignee', consignee.id, 'view']">{{ consignee.id }}</a>
+              </td>
+              <td>{{ consignee.company }}</td>
+              <td>{{ consignee.address }}</td>
+              <td>{{ consignee.streetAddress }}</td>
+              <td>{{ consignee.city }}</td>
+              <td>{{ consignee.stateProvince }}</td>
+              <td [jhiTranslate]="'jiotmsApp.CountryEnum.' + (consignee.country ?? 'null')">
+                {{ { null: '', USA: 'USA', CANADA: 'CANADA', MEXICO: 'MEXICO' }[consignee.country ?? 'null'] }}
+              </td>
+              <td>{{ consignee.postalCode }}</td>
+              <td>{{ consignee.email }}</td>
+              <td>{{ consignee.phoneNumber }}</td>
+              <td>{{ consignee.dot }}</td>
+              <td>{{ consignee.mc }}</td>
+              <td>{{ consignee.taxId }}</td>
+              <td>
+                @if (consignee.dynamicData) {
+                  <div>
+                    <a [routerLink]="['/dynamic-data', consignee.dynamicData.id, 'view']">{{ consignee.dynamicData.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (consignee.auditInfo) {
+                  <div>
+                    <a [routerLink]="['/audit-info', consignee.auditInfo.id, 'view']">{{ consignee.auditInfo.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (consignee.discrim) {
+                  <div>
+                    <a [routerLink]="['/discrim', consignee.discrim.id, 'view']">{{ consignee.discrim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (consignee.trip) {
+                  <div>
+                    <a [routerLink]="['/trip', consignee.trip.id, 'view']">{{ consignee.trip.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/consignee', consignee.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/consignee', consignee.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(consignee)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

@@ -1,0 +1,104 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (accountingProfile(); as accountingProfileRef) {
+      <div>
+        <h2 data-cy="accountingProfileDetailsHeading">
+          <span jhiTranslate="jiotmsApp.accountingProfile.detail.title">Accounting Profile</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ accountingProfileRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountingProfile.type">Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.ACCTYPE.' + (accountingProfileRef.type ?? 'null')">{{
+              { null: '', PAYABLE: 'PAYABLE', RECEIVABLE: 'RECEIVABLE' }[accountingProfileRef.type ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountingProfile.name">Name</span></dt>
+          <dd>
+            <span>{{ accountingProfileRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountingProfile.company">Company</span></dt>
+          <dd>
+            <span>{{ accountingProfileRef.company }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountingProfile.address">Address</span></dt>
+          <dd>
+            <span>{{ accountingProfileRef.address }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountingProfile.phone">Phone</span></dt>
+          <dd>
+            <span>{{ accountingProfileRef.phone }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountingProfile.email">Email</span></dt>
+          <dd>
+            <span>{{ accountingProfileRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountingProfile.balance">Balance</span></dt>
+          <dd>
+            <span>{{ accountingProfileRef.balance }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountingProfile.over30">Over 30</span></dt>
+          <dd>
+            <span>{{ accountingProfileRef.over30 }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountingProfile.over60">Over 60</span></dt>
+          <dd>
+            <span>{{ accountingProfileRef.over60 }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountingProfile.over90">Over 90</span></dt>
+          <dd>
+            <span>{{ accountingProfileRef.over90 }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountingProfile.profile">Profile</span></dt>
+          <dd>
+            <span>{{ accountingProfileRef.profile }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountingProfile.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (accountingProfile()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', accountingProfile()!.dynamicData?.id, 'view']">{{
+                  accountingProfileRef.dynamicData?.id
+                }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountingProfile.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (accountingProfile()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', accountingProfile()!.auditInfo?.id, 'view']">{{ accountingProfileRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.accountingProfile.discrim">Discrim</span></dt>
+          <dd>
+            @if (accountingProfile()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', accountingProfile()!.discrim?.id, 'view']">{{ accountingProfileRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/accounting-profile', accountingProfileRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>
