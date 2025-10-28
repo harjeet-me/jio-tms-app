@@ -1,0 +1,79 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (productItem(); as productItemRef) {
+      <div>
+        <h2 data-cy="productItemDetailsHeading"><span jhiTranslate="jiotmsApp.productItem.detail.title">Product Item</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ productItemRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.productItem.itemName">Item Name</span></dt>
+          <dd>
+            <span>{{ productItemRef.itemName }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.productItem.description">Description</span></dt>
+          <dd>
+            <span>{{ productItemRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.productItem.defaultQty">Default Qty</span></dt>
+          <dd>
+            <span>{{ productItemRef.defaultQty }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.productItem.price">Price</span></dt>
+          <dd>
+            <span>{{ productItemRef.price }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.productItem.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (productItem()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', productItem()!.dynamicData?.id, 'view']">{{ productItemRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.productItem.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (productItem()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', productItem()!.auditInfo?.id, 'view']">{{ productItemRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.productItem.discrim">Discrim</span></dt>
+          <dd>
+            @if (productItem()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', productItem()!.discrim?.id, 'view']">{{ productItemRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.productItem.customer">Customer</span></dt>
+          <dd>
+            @for (customer of productItemRef.customers; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/customer', customer.id, 'view']">{{ customer?.company }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/product-item', productItemRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

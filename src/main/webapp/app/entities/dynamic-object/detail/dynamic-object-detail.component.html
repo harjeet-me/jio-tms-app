@@ -1,0 +1,72 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (dynamicObject(); as dynamicObjectRef) {
+      <div>
+        <h2 data-cy="dynamicObjectDetailsHeading"><span jhiTranslate="jiotmsApp.dynamicObject.detail.title">Dynamic Object</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ dynamicObjectRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.dynamicObject.dataKey">Data Key</span></dt>
+          <dd>
+            <span>{{ dynamicObjectRef.dataKey }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.dynamicObject.dataValue">Data Value</span></dt>
+          <dd>
+            <span>{{ dynamicObjectRef.dataValue }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.dynamicObject.valueDataType">Value Data Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.DataType.' + (dynamicObjectRef.valueDataType ?? 'null')">{{
+              {
+                null: '',
+                DString: 'DString',
+                DByte: 'DByte',
+                DShort: 'DShort',
+                DInt: 'DInt',
+                DLong: 'DLong',
+                DFloat: 'DFloat',
+                DDouble: 'DDouble',
+                DBoolean: 'DBoolean',
+                DChar: 'DChar',
+                DJson: 'DJson',
+              }[dynamicObjectRef.valueDataType ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.dynamicObject.discrim">Discrim</span></dt>
+          <dd>
+            @if (dynamicObject()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', dynamicObject()!.discrim?.id, 'view']">{{ dynamicObjectRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.dynamicObject.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (dynamicObject()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', dynamicObject()!.dynamicData?.id, 'view']">{{ dynamicObjectRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/dynamic-object', dynamicObjectRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,138 @@
+<div>
+  <h2 id="page-heading" data-cy="ConversationHeading">
+    <span jhiTranslate="jiotmsApp.conversation.home.title">Conversations</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="jiotmsApp.conversation.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-conversation"
+        [routerLink]="['/conversation/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jiotmsApp.conversation.home.createLabel">Create a new Conversation</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (conversations().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jiotmsApp.conversation.home.notFound">No Conversations found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="type">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.conversation.type">Type</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dynamicData.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.conversation.dynamicData">Dynamic Data</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="auditInfo.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.conversation.auditInfo">Audit Info</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="message.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.conversation.message">Message</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="discrim.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.conversation.discrim">Discrim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (conversation of conversations(); track trackId(conversation)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/conversation', conversation.id, 'view']">{{ conversation.id }}</a>
+              </td>
+              <td [jhiTranslate]="'jiotmsApp.CONVERSATIONTYPE.' + (conversation.type ?? 'null')">
+                {{ { null: '', EMAIL: 'EMAIL', SMS: 'SMS', FAX: 'FAX', COMMENT: 'COMMENT' }[conversation.type ?? 'null'] }}
+              </td>
+              <td>
+                @if (conversation.dynamicData) {
+                  <div>
+                    <a [routerLink]="['/dynamic-data', conversation.dynamicData.id, 'view']">{{ conversation.dynamicData.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (conversation.auditInfo) {
+                  <div>
+                    <a [routerLink]="['/audit-info', conversation.auditInfo.id, 'view']">{{ conversation.auditInfo.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (conversation.message) {
+                  <div>
+                    <a [routerLink]="['/message', conversation.message.id, 'view']">{{ conversation.message.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (conversation.discrim) {
+                  <div>
+                    <a [routerLink]="['/discrim', conversation.discrim.id, 'view']">{{ conversation.discrim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/conversation', conversation.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/conversation', conversation.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(conversation)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

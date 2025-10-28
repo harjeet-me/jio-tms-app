@@ -1,0 +1,155 @@
+<div>
+  <h2 id="page-heading" data-cy="InsuranceHeading">
+    <span jhiTranslate="jiotmsApp.insurance.home.title">Insurances</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="jiotmsApp.insurance.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-insurance"
+        [routerLink]="['/insurance/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jiotmsApp.insurance.home.createLabel">Create a new Insurance</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (insurances().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jiotmsApp.insurance.home.notFound">No Insurances found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="providerName">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.insurance.providerName">Provider Name</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="issueDate">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.insurance.issueDate">Issue Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="expiryDate">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.insurance.expiryDate">Expiry Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="policyDocument">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.insurance.policyDocument">Policy Document</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="coverageStatement">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.insurance.coverageStatement">Coverage Statement</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dynamicData.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.insurance.dynamicData">Dynamic Data</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="auditInfo.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.insurance.auditInfo">Audit Info</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="discrim.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.insurance.discrim">Discrim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (insurance of insurances(); track trackId(insurance)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/insurance', insurance.id, 'view']">{{ insurance.id }}</a>
+              </td>
+              <td>{{ insurance.providerName }}</td>
+              <td>{{ insurance.issueDate | formatMediumDate }}</td>
+              <td>{{ insurance.expiryDate | formatMediumDate }}</td>
+              <td>{{ insurance.policyDocument }}</td>
+              <td>{{ insurance.coverageStatement }}</td>
+              <td>
+                @if (insurance.dynamicData) {
+                  <div>
+                    <a [routerLink]="['/dynamic-data', insurance.dynamicData.id, 'view']">{{ insurance.dynamicData.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (insurance.auditInfo) {
+                  <div>
+                    <a [routerLink]="['/audit-info', insurance.auditInfo.id, 'view']">{{ insurance.auditInfo.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (insurance.discrim) {
+                  <div>
+                    <a [routerLink]="['/discrim', insurance.discrim.id, 'view']">{{ insurance.discrim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/insurance', insurance.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/insurance', insurance.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(insurance)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

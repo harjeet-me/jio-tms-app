@@ -1,0 +1,128 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (shipper(); as shipperRef) {
+      <div>
+        <h2 data-cy="shipperDetailsHeading"><span jhiTranslate="jiotmsApp.shipper.detail.title">Shipper</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ shipperRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.company">Company</span></dt>
+          <dd>
+            <span>{{ shipperRef.company }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.address">Address</span></dt>
+          <dd>
+            <span>{{ shipperRef.address }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.streetAddress">Street Address</span></dt>
+          <dd>
+            <span>{{ shipperRef.streetAddress }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.city">City</span></dt>
+          <dd>
+            <span>{{ shipperRef.city }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.stateProvince">State Province</span></dt>
+          <dd>
+            <span>{{ shipperRef.stateProvince }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.country">Country</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.CountryEnum.' + (shipperRef.country ?? 'null')">{{
+              { null: '', USA: 'USA', CANADA: 'CANADA', MEXICO: 'MEXICO' }[shipperRef.country ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.postalCode">Postal Code</span></dt>
+          <dd>
+            <span>{{ shipperRef.postalCode }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.email">Email</span></dt>
+          <dd>
+            <span>{{ shipperRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.phone">Phone</span></dt>
+          <dd>
+            <span>{{ shipperRef.phone }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.dot">Dot</span></dt>
+          <dd>
+            <span>{{ shipperRef.dot }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.mc">Mc</span></dt>
+          <dd>
+            <span>{{ shipperRef.mc }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.taxId">Tax Id</span></dt>
+          <dd>
+            <span>{{ shipperRef.taxId }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.shippingNotes">Shipping Notes</span></dt>
+          <dd>
+            <span>{{ shipperRef.shippingNotes }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.appointment">Appointment</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.SelectStatus.' + (shipperRef.appointment ?? 'null')">{{
+              { null: '', YES: 'YES', NO: 'NO' }[shipperRef.appointment ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.ToggleStatus.' + (shipperRef.status ?? 'null')">{{
+              { null: '', ACTIVE: 'ACTIVE', INACTIVE: 'INACTIVE' }[shipperRef.status ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (shipper()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', shipper()!.dynamicData?.id, 'view']">{{ shipperRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (shipper()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', shipper()!.auditInfo?.id, 'view']">{{ shipperRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.discrim">Discrim</span></dt>
+          <dd>
+            @if (shipper()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', shipper()!.discrim?.id, 'view']">{{ shipperRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.shipper.trip">Trip</span></dt>
+          <dd>
+            @if (shipper()!.trip) {
+              <div>
+                <a [routerLink]="['/trip', shipper()!.trip?.id, 'view']">{{ shipperRef.trip?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/shipper', shipperRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

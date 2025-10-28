@@ -1,0 +1,90 @@
+{
+  "annotations": {
+    "changelogDate": "20251028214933"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "company",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "address",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "streetAddress",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "city",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "stateProvince",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "country",
+      "fieldType": "CountryEnum",
+      "fieldValues": "USA,CANADA,MEXICO"
+    },
+    {
+      "fieldName": "postalCode",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "latitude",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "longitude",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "addressType",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "validFor",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Location",
+  "relationships": [
+    {
+      "otherEntityName": "dynamicData",
+      "relationshipName": "dynamicData",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "auditInfo",
+      "relationshipName": "auditInfo",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "tripStop",
+      "otherEntityRelationshipName": "pickupLocation",
+      "relationshipName": "trippick",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "tripStop",
+      "otherEntityRelationshipName": "dropLocation",
+      "relationshipName": "tripdrop",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "discrim",
+      "relationshipName": "discrim",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

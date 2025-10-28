@@ -1,0 +1,38 @@
+{
+  "jiotmsApp": {
+    "accountingProfile": {
+      "home": {
+        "title": "Accounting Profiles",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Accounting Profile",
+        "createOrEditLabel": "Create or edit a Accounting Profile",
+        "notFound": "No Accounting Profiles found"
+      },
+      "created": "A new Accounting Profile is created with identifier {{ param }}",
+      "updated": "A Accounting Profile is updated with identifier {{ param }}",
+      "deleted": "A Accounting Profile is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Accounting Profile {{ id }}?"
+      },
+      "detail": {
+        "title": "Accounting Profile"
+      },
+      "id": "ID",
+      "type": "Type",
+      "name": "Name",
+      "company": "Company",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "balance": "Balance",
+      "over30": "Over 30",
+      "over60": "Over 60",
+      "over90": "Over 90",
+      "profile": "Profile",
+      "dynamicData": "Dynamic Data",
+      "auditInfo": "Audit Info",
+      "transaction": "Transaction",
+      "discrim": "Discrim"
+    }
+  }
+}

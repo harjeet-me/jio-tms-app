@@ -1,0 +1,240 @@
+<div>
+  <h2 id="page-heading" data-cy="EmailHeading">
+    <span jhiTranslate="jiotmsApp.email.home.title">Emails</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="jiotmsApp.email.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-email"
+        [routerLink]="['/email/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jiotmsApp.email.home.createLabel">Create a new Email</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (emails().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jiotmsApp.email.home.notFound">No Emails found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userto">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.email.userto">Userto</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usercc">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.email.usercc">Usercc</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="userbcc">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.email.userbcc">Userbcc</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="subject">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.email.subject">Subject</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="message">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.email.message">Message</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="multipart">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.email.multipart">Multipart</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="htmlBody">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.email.htmlBody">Html Body</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="attachment">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.email.attachment">Attachment</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.email.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="created">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.email.created">Created</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dynamicData.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.email.dynamicData">Dynamic Data</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="files.name">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.email.files">Files</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="auditInfo.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.email.auditInfo">Audit Info</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="discrim.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.email.discrim">Discrim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="conversation.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.email.conversation">Conversation</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (email of emails(); track trackId(email)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/email', email.id, 'view']">{{ email.id }}</a>
+              </td>
+              <td>{{ email.userto }}</td>
+              <td>{{ email.usercc }}</td>
+              <td>{{ email.userbcc }}</td>
+              <td>{{ email.subject }}</td>
+              <td>{{ email.message }}</td>
+              <td>{{ email.multipart }}</td>
+              <td>{{ email.htmlBody }}</td>
+              <td>{{ email.attachment }}</td>
+              <td>{{ email.status }}</td>
+              <td>{{ email.created | formatMediumDatetime }}</td>
+              <td>
+                @if (email.dynamicData) {
+                  <div>
+                    <a [routerLink]="['/dynamic-data', email.dynamicData.id, 'view']">{{ email.dynamicData.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (email.files) {
+                  <div>
+                    <a [routerLink]="['/file-envelope', email.files.id, 'view']">{{ email.files.name }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (email.auditInfo) {
+                  <div>
+                    <a [routerLink]="['/audit-info', email.auditInfo.id, 'view']">{{ email.auditInfo.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (email.discrim) {
+                  <div>
+                    <a [routerLink]="['/discrim', email.discrim.id, 'view']">{{ email.discrim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (email.conversation) {
+                  <div>
+                    <a [routerLink]="['/conversation', email.conversation.id, 'view']">{{ email.conversation.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/email', email.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/email', email.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(email)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (emails().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

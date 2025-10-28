@@ -1,0 +1,94 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (contact(); as contactRef) {
+      <div>
+        <h2 data-cy="contactDetailsHeading"><span jhiTranslate="jiotmsApp.contact.detail.title">Contact</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ contactRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.contact.firstName">First Name</span></dt>
+          <dd>
+            <span>{{ contactRef.firstName }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.contact.lastName">Last Name</span></dt>
+          <dd>
+            <span>{{ contactRef.lastName }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.contact.contactDesignation">Contact Designation</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.Designation.' + (contactRef.contactDesignation ?? 'null')">{{
+              { null: '', MANAGER: 'MANAGER', ACCOUNTANT: 'ACCOUNTANT', OWNER: 'OWNER', DISPATCHER: 'DISPATCHER' }[
+                contactRef.contactDesignation ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.contact.email">Email</span></dt>
+          <dd>
+            <span>{{ contactRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.contact.phoneNumber">Phone Number</span></dt>
+          <dd>
+            <span>{{ contactRef.phoneNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.contact.remarks">Remarks</span></dt>
+          <dd>
+            <span>{{ contactRef.remarks }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.contact.preferredTime">Preferred Time</span></dt>
+          <dd>
+            <span>{{ contactRef.preferredTime }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.contact.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (contact()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', contact()!.dynamicData?.id, 'view']">{{ contactRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.contact.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (contact()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', contact()!.auditInfo?.id, 'view']">{{ contactRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.contact.discrim">Discrim</span></dt>
+          <dd>
+            @if (contact()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', contact()!.discrim?.id, 'view']">{{ contactRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.contact.contactList">Contact List</span></dt>
+          <dd>
+            @if (contact()!.contactList) {
+              <div>
+                <a [routerLink]="['/contact-list', contact()!.contactList?.id, 'view']">{{ contactRef.contactList?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/contact', contactRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,717 @@
+entity FileEnvelope{
+name String ,
+desc String,
+}
+
+entity FileSystem {
+name String ,
+data Blob ,
+ext Boolean,
+extDirctory String,
+url String 
+}
+entity Email {
+userto String,
+usercc String,
+userbcc String,
+subject String,
+message String,
+multipart Boolean,
+htmlBody Boolean ,
+attachment Blob,
+status String ,
+created Instant  
+
+}
+enum CONVERSATIONTYPE {
+EMAIL , SMS , FAX , COMMENT 
+}
+
+entity Conversation {
+type CONVERSATIONTYPE
+}
+entity Message {
+to String,
+from String ,
+subject String,
+inbound Boolean,
+body String 
+}
+
+// every entity will must have  DynamicData object for  metadata //handling
+entity DynamicData {
+desc String
+}
+
+enum DataType {
+DString , DByte, DShort, DInt, DLong, DFloat, DDouble, DBoolean , DChar , DJson
+}
+entity DynamicObject {
+dataKey String,
+dataValue String ,
+valueDataType DataType
+}
+
+entity AuditInfo{
+createdDate Instant ,
+createdBy String ,
+lastModifiedDate Instant ,
+lastModifiedBy String
+}
+
+entity Discrim{
+name String
+
+}
+
+relationship OneToMany {
+FileEnvelope to FileSystem
+ContactList to Contact
+FileEnvelope to FileEnvelope {owner(name)}
+DynamicData to DynamicObject
+Conversation to Email
+
+}
+
+// entry for multitenancy
+relationship ManyToOne {
+FileSystem {discrim} to Discrim
+FileEnvelope {discrim} to Discrim
+Conversation {discrim} to Discrim
+Email {discrim} to Discrim
+Customer {discrim} to Discrim
+Invoice {discrim} to Discrim
+Trip {discrim} to Discrim
+TripStop {discrim} to Discrim
+InvoiceItem {discrim} to Discrim
+ProductItem {discrim} to Discrim
+Transaction {discrim} to Discrim
+AccountingProfile {discrim} to Discrim
+Equipment {discrim} to Discrim
+Message {discrim} to Discrim
+Insurance {discrim} to Discrim
+ContactList {discrim} to Discrim
+Contact {discrim} to Discrim
+Driver {discrim} to Discrim
+Carrier {discrim} to Discrim
+Location {discrim} to Discrim
+Shipper {discrim} to Discrim
+Consignee {discrim} to Discrim
+Report {discrim} to Discrim
+CompanyProfile {discrim} to Discrim
+Payment {discrim} to Discrim
+DynamicData {discrim} to Discrim 
+DynamicObject {discrim} to Discrim 
+
+}
+
+// entry for DynamicData
+relationship OneToOne {
+FileSystem {dynamicData} to DynamicData
+FileEnvelope {dynamicData} to DynamicData
+Conversation {dynamicData} to DynamicData
+Email {dynamicData} to DynamicData
+Customer {dynamicData} to DynamicData
+Invoice {dynamicData} to DynamicData
+Trip {dynamicData} to DynamicData
+TripStop {dynamicData} to DynamicData
+InvoiceItem {dynamicData} to DynamicData
+ProductItem {dynamicData} to DynamicData
+Transaction {dynamicData} to DynamicData
+AccountingProfile {dynamicData} to DynamicData
+Equipment {dynamicData} to DynamicData
+
+
+Insurance {dynamicData} to DynamicData
+ContactList {dynamicData} to DynamicData
+Contact {dynamicData} to DynamicData
+Driver {dynamicData} to DynamicData
+Carrier {dynamicData} to DynamicData
+
+Location {dynamicData} to DynamicData
+
+
+Shipper {dynamicData} to DynamicData
+Consignee {dynamicData} to DynamicData
+Report {dynamicData} to DynamicData
+CompanyProfile {dynamicData} to DynamicData
+Payment {dynamicData} to DynamicData
+
+}
+
+// regular 
+relationship OneToOne {
+Email {files(name)} to FileEnvelope
+
+
+}
+
+// entry for AuditInfo
+relationship OneToOne {
+FileSystem {auditInfo}  to  AuditInfo   
+FileEnvelope {auditInfo}  to  AuditInfo  
+Conversation {auditInfo}  to  AuditInfo  
+DynamicData {auditInfo}  to  AuditInfo  
+FileSystem  {auditInfo}  to  AuditInfo  
+FileEnvelope  {auditInfo}  to  AuditInfo  
+Message {auditInfo}  to  AuditInfo  
+Email  {auditInfo}  to  AuditInfo  
+Customer  {auditInfo}  to  AuditInfo  
+Invoice  {auditInfo}  to  AuditInfo  
+Trip  {auditInfo}  to  AuditInfo  
+TripStop  {auditInfo}  to  AuditInfo  
+InvoiceItem  {auditInfo}  to  AuditInfo  
+ProductItem  {auditInfo}  to  AuditInfo  
+Transaction  {auditInfo}  to  AuditInfo  
+AccountingProfile  {auditInfo}  to  AuditInfo  
+Equipment  {auditInfo}  to  AuditInfo  
+
+
+Insurance  {auditInfo}  to  AuditInfo  
+ContactList  {auditInfo}  to  AuditInfo  
+Contact  {auditInfo}  to  AuditInfo  
+Driver  {auditInfo}  to  AuditInfo  
+Carrier  {auditInfo}  to  AuditInfo  
+Location  {auditInfo}  to  AuditInfo  
+Shipper  {auditInfo}  to  AuditInfo  
+Consignee  {auditInfo}  to  AuditInfo  
+Report  {auditInfo}  to  AuditInfo  
+CompanyProfile  {auditInfo}  to  AuditInfo  
+Payment  {auditInfo}  to  AuditInfo  
+}
+entity AddressList  {
+
+
+}
+relationship OneToOne {
+     Trip  {commodity }  to Commodity 
+     Trip  {conversation } to Conversation 
+     Customer {addressList } to AddressList
+	 Customer {contactList } to ContactList
+	 
+	 Carrier {addressList } to AddressList
+	 Carrier {contactList } to ContactList
+	 
+     Conversation {message } to	 Message
+	 Trip {files } to FileEnvelope  
+	 Driver {files } to FileEnvelope  
+	 Driver {conversation } to Conversation  
+	 
+	 Carrier {operInsurance} to Insurance 
+     Equipment {insurance} to Insurance 
+	 
+     Invoice{conversation} to Conversation
+	 Invoice {files } to FileEnvelope
+     Customer{conversation} to Conversation 
+   	 Customer {files } to FileEnvelope  
+}
+
+
+
+// defining multiple OneToMany relationships with comments
+relationship OneToMany {
+
+    AddressList {address} to Location
+    Trip {invoice }  to  Invoice {trip } 
+    Trip {shipper} to Shipper {trip}    
+    Trip {consignee} to Consignee {trip }	
+	Trip {tripStop} to TripStop  {trip }
+	Driver{tripStop} to  TripStop {driver(firstName)}
+    Carrier { loadOrder} to  Trip {carrier(company)}  
+	Location { trippick }  to  TripStop {pickupLocation (address)}
+    Location { tripdrop }  to  TripStop {dropLocation (address)} 
+
+	Customer{loadOrder(orderNumber)} to Trip {customer(company)}	
+    Customer{invoice} to Invoice {customer(company)}
+    Customer{payment} to Payment {customer(company)}
+	
+    Equipment {trip} to  Trip {equipment}     
+    
+    Invoice { invoiceItem  }  to  InvoiceItem { invoice  }
+    AccountingProfile  to Transaction {account}
+	Invoice   to  InvoiceHistory { invoice  }
+   }
+
+relationship ManyToMany {
+  Customer { charge(itemName) }  to  ProductItem { customer(company) }
+  InvoiceReport { invoice (id)} to Invoice {invoiceReport}
+}
+
+
+
+entity CompanyProfile {
+    active Boolean,
+	company String,	
+    address String,
+    streetAddress String,
+    city String,
+	stateProvince String,
+    country CountryEnum,
+	postalCode String ,
+    email String, 
+    website String,
+ 	phoneNumber Long,    
+    dot String ,
+    mc Long ,
+    companyLogo ImageBlob ,
+    profileStatus ToggleStatus ,
+    preffredCurrency CURRENCY 
+
+   
+   
+   }
+
+entity Customer {
+	
+    company String ,
+	firstName String,
+	lastName String,
+    designation Designation ,
+	email String,  
+    website String, 	
+ 	phoneNumber Long,
+    phoneNumberExt Long,
+    preffredContactType PreffredContactType,
+     
+    fax Long,
+    address String,
+    streetAddress String,
+    city String,
+	stateProvince String,
+    country CountryEnum,
+	postalCode String ,
+    dot String ,
+    mc Long ,
+    taxId String,
+    companyLogo ImageBlob ,
+    customerSince LocalDate ,
+    notes String,
+    contract Blob ,
+    status ToggleStatus ,
+    preffredCurrency CURRENCY ,
+    payterms String  ,
+    timeZone ZonedDateTime 
+    
+   
+   
+   }
+   
+ 
+enum TripType {
+PICKUP , RETURN
+}
+entity Commodity{
+     weight Double,
+	 loadValue Double
+}
+    
+entity Trip  {     
+     customTripNumber String,
+     description String ,   
+     shipmentNumber String,
+     orderNumber String,
+	 weight Double,
+	 loadValue Double, 
+     bol String,
+     currentLocation String,
+     status  StatusEnum,
+     detention Long,
+     chasisInTime Instant,     
+     hazmat Boolean,
+     refrigerated Boolean,
+     liftgate Boolean ,
+     recievedBy String ,
+     coveredBy  COVEREDBY ,
+     loadType LoadType ,
+     containerSize  SizeEnum ,
+     noOfContainer Integer ,
+     comments String ,
+     autoGenerateInvoice Boolean
+       
+	}
+        
+
+entity Invoice {
+     orderNo String,
+     invoiceNo String,
+     taxRate Double,
+     taxType TaxType,
+     currency CURRENCY ,
+     invoiceTaxTotal Double,
+     invoiceSubTotal Double,
+     invoiceTotal Double,
+     invoiceDate LocalDate ,
+     invoicePaidDate LocalDate ,
+     refOption1 InvoiveRef ,
+     refValue1 String ,
+      refOption2 InvoiveRef ,
+      refValue2 String ,
+       refOption3 InvoiveRef ,    
+     refValue3 String ,
+     payRefNo String ,
+     invoiceDueDate LocalDate ,
+     status  InvoiceStatus ,
+     invoicePdf Blob ,
+     remarks String ,
+     customerInfo String,
+     payterm String ,
+     balance Double,
+     advance Double,
+     discount Double   
+	
+    }
+    entity PaymentList {
+	
+	}
+    entity Payment {
+     invoiceNo String,
+     payDate LocalDate ,
+     payRefNo String ,
+     mode PayMode ,
+     ammount Double,
+     unusedAmmount Double
+	
+    }
+    
+    enum InvoiveRef {
+     ORDER_NO , SHIPMENT_NO , PO_NUMBER , BOOKING_NO
+    }
+    enum PayMode {
+     CHECK , CASH , BANK_TRANSFER
+    }
+entity InvoiceReport {
+     customer Long,
+     fromDate LocalDate ,
+     toDate LocalDate,
+     remarks String ,
+     invoiceReport Blob 
+    }
+    
+    
+
+
+entity InvoiceItem {
+     itemName String,
+     description String,
+     qty Integer,
+     price Double,
+     discount Double,
+     total Double 
+
+   
+     
+	}
+    
+    entity ProductItem {
+     itemName String,
+     description String,
+     defaultQty Integer,
+     price Double
+
+   
+       
+	}
+    
+    enum ACCTYPE {
+		PAYABLE ,RECEIVABLE 
+		
+	}
+  entity AccountingProfile{
+	 type ACCTYPE,
+     name String ,
+	 company String ,
+	 address String ,
+	 phone Long ,
+	 email String ,
+	 
+     balance Double,
+     over30  Double,
+     over60 Double ,
+     over90 Double ,
+     profile String
+  }
+  
+   entity Transaction{
+     type TransactionType,
+     ref String,	 
+     description String,
+     amt Double ,
+     custId Long
+	
+
+  }
+  entity  TripStopList{
+	  
+  }
+entity TripStop {
+    equipmentNo String ,
+    tripType TripType ,
+    pickupDate LocalDate,
+	dropDate LocalDate,
+    driverInstruction String,
+    driverCharge Double	
+
+   }
+ 
+entity Equipment {
+enumber String ,
+type EquipmentEnum ,
+ownershiptype String ,
+status ToggleStatus ,
+vin String ,
+make String ,
+model String ,
+description String ,
+year String ,
+yearPurchased String ,
+licensePlateNumber String ,
+licensePlateExp LocalDate ,
+inspectionStickerExp  LocalDate
+
+}
+
+
+
+entity Insurance { 
+  providerName String,
+  issueDate LocalDate ,
+  expiryDate LocalDate ,
+  policyDocument Blob ,
+  coverageStatement String  ,
+
+   
+  }
+  
+  entity ContactList {
+	
+	name String
+   
+   }
+  
+
+entity Contact {
+	
+	firstName String,
+	lastName String,
+    contactDesignation Designation ,
+	email String,
+ 	phoneNumber Long ,
+    remarks String ,
+    preferredTime String   ,
+     
+   
+    
+}
+
+entity Driver {
+    company String,
+	firstName String,
+	lastName String,
+	email String,
+	phoneNumber Long,
+	licenceNumber String ,
+    dob LocalDate ,
+    companyJoinedOn LocalDate ,
+    companyLeftOn LocalDate 
+    image ImageBlob ,
+    licenceImage ImageBlob ,
+    remarks String ,
+    contractDoc Blob ,
+    status ToggleStatus ,
+
+   
+    }
+
+entity Carrier {
+    company String,
+	firstName String,
+	lastName String,
+    contactDesignation Designation ,
+	email String,    
+ 	phoneNumber Long,
+    phoneNumberExt Long,
+    preffredContactType PreffredContactType,
+    website String,    
+    alternateContactPerson String,
+    alternateContactNumber Long,
+    alternatePhoneNumberExtention Long,
+    alternateContactEmail String,
+    preferredContactTime String,
+    fax Long,
+    address String,
+    streetAddress String,
+    city String,
+	stateProvince String,
+    country CountryEnum,
+	postalCode String ,
+    dot String ,
+    mc Long ,
+    taxId String,
+    companyLogo ImageBlob ,
+    customerSince LocalDate ,
+    notes String,
+    contract Blob ,
+    status ToggleStatus ,
+    preffredCurrency CURRENCY ,
+    payterms String  ,
+    timeZone ZonedDateTime
+   
+   }
+
+entity Location {
+    company String,
+	address String,
+    streetAddress String,
+    city String,
+	stateProvince String,
+    country CountryEnum,
+	postalCode String
+    latitude Integer,
+    longitude Integer,
+	addressType String,
+	validFor String
+   
+	
+}
+entity Shipper {
+    company String,
+    address String,
+    streetAddress String,
+    city String,
+	stateProvince String,
+    country CountryEnum,
+	postalCode String ,
+	email String,    
+ 	phone Long,
+    dot String ,
+    mc Long ,
+    taxId String ,
+	shippingNotes String,
+	appointment SelectStatus
+	status ToggleStatus,
+    
+   
+   }
+   enum SelectStatus {
+	   YES , NO 
+   }
+
+entity Consignee {
+    company String,
+    address String,
+    streetAddress String,
+    city String,
+	stateProvince String,
+    country CountryEnum,
+	postalCode String ,
+	email String,    
+ 	phoneNumber Long,
+    dot String ,
+    mc Long ,
+    taxId String
+    
+   
+   }
+
+   enum TxStatus{
+    INITIATED , UNDERPROCESS , COMPLETED
+    }
+    enum TransactionType{
+    CREDIT , INVOICE , PAYMENT, REFUND , ADJUSTMENT
+    
+    
+    }
+     enum PreffredContactType{
+   PHONE , EMAIL, FAX, MAIL
+   
+   }
+
+enum ToggleStatus   {
+ACTIVE , INACTIVE
+
+}
+enum HAZMAT {
+YES ,  NO
+}
+enum COVEREDBY {
+CompanyDriver , OwnerOperator   
+   }
+enum CountryEnum {
+    USA, CANADA, MEXICO
+}
+enum CURRENCY {
+USD , CAD , INR
+
+}
+enum TaxType {
+    GST, FEDRAL
+}
+enum EquipmentEnum {
+    TRAILER, CONTAINER, CHASIS
+}
+enum SizeEnum {
+   C53 , C43 , C43, C20 
+}
+
+enum LoadType {
+    REEFER , FLATBED , LTL  ,  DRYVAN, FLAT_DECK , CONTAINER , POWERONLY
+}
+enum StatusEnum {
+   NEW , QUOTE , BOOKED , IN_TRANSIT, DELIVERED , INVOICED ,  PAID
+}
+
+enum InvoiceStatus {
+    DRAFT, GENERATED , SENT , PAID , OVERDRAFT , VOIDED , PARTIALLY_PAID
+}
+
+enum Designation {
+    MANAGER, ACCOUNTANT , OWNER , DISPATCHER
+}
+
+
+
+entity InvoiceHistory {
+status InvoiceStatus,
+comment String 
+
+   
+
+}
+
+entity AccountHistory {
+enityName String,
+entityLink String,
+action String
+   
+}
+
+
+entity Report {
+reportType ReportType ,
+description String,
+fromDate LocalDate,
+toDate LocalDate,
+attachment Blob ,
+emailTo String ,
+
+   
+
+}
+
+
+enum ReportType{
+INV_STMT_OF_CUSTOMER , TRIP_STMT_OF_CUSTOMER
+}
+
+// Set pagination options
+//paginate JobHistory, Employee with infinite-scroll
+paginate Trip , Customer , Invoice , Transaction ,  Email , FileSystem  with pagination
+
+// Use Data Transfert Objects (DTO)
+// dto * with mapstruct
+
+// Set service options to all except few
+service all with serviceImpl 
+
+// Set an angular suffix
+// angularSuffix * with mySuffix

@@ -1,0 +1,126 @@
+<div>
+  <h2 id="page-heading" data-cy="InvoiceHistoryHeading">
+    <span jhiTranslate="jiotmsApp.invoiceHistory.home.title">Invoice Histories</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="jiotmsApp.invoiceHistory.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-invoice-history"
+        [routerLink]="['/invoice-history/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jiotmsApp.invoiceHistory.home.createLabel">Create a new Invoice History</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (invoiceHistories().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jiotmsApp.invoiceHistory.home.notFound">No Invoice Histories found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoiceHistory.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="comment">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoiceHistory.comment">Comment</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="invoice.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoiceHistory.invoice">Invoice</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (invoiceHistory of invoiceHistories(); track trackId(invoiceHistory)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/invoice-history', invoiceHistory.id, 'view']">{{ invoiceHistory.id }}</a>
+              </td>
+              <td [jhiTranslate]="'jiotmsApp.InvoiceStatus.' + (invoiceHistory.status ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    DRAFT: 'DRAFT',
+                    GENERATED: 'GENERATED',
+                    SENT: 'SENT',
+                    PAID: 'PAID',
+                    OVERDRAFT: 'OVERDRAFT',
+                    VOIDED: 'VOIDED',
+                    PARTIALLY_PAID: 'PARTIALLY_PAID',
+                  }[invoiceHistory.status ?? 'null']
+                }}
+              </td>
+              <td>{{ invoiceHistory.comment }}</td>
+              <td>
+                @if (invoiceHistory.invoice) {
+                  <div>
+                    <a [routerLink]="['/invoice', invoiceHistory.invoice.id, 'view']">{{ invoiceHistory.invoice.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/invoice-history', invoiceHistory.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/invoice-history', invoiceHistory.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(invoiceHistory)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

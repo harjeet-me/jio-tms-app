@@ -1,0 +1,9 @@
+{
+  "jiotmsApp": {
+    "TripType": {
+      "null": "",
+      "PICKUP": "PICKUP",
+      "RETURN": "RETURN"
+    }
+  }
+}

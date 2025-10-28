@@ -1,0 +1,226 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (customer(); as customerRef) {
+      <div>
+        <h2 data-cy="customerDetailsHeading"><span jhiTranslate="jiotmsApp.customer.detail.title">Customer</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ customerRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.company">Company</span></dt>
+          <dd>
+            <span>{{ customerRef.company }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.firstName">First Name</span></dt>
+          <dd>
+            <span>{{ customerRef.firstName }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.lastName">Last Name</span></dt>
+          <dd>
+            <span>{{ customerRef.lastName }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.designation">Designation</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.Designation.' + (customerRef.designation ?? 'null')">{{
+              { null: '', MANAGER: 'MANAGER', ACCOUNTANT: 'ACCOUNTANT', OWNER: 'OWNER', DISPATCHER: 'DISPATCHER' }[
+                customerRef.designation ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.email">Email</span></dt>
+          <dd>
+            <span>{{ customerRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.website">Website</span></dt>
+          <dd>
+            <span>{{ customerRef.website }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.phoneNumber">Phone Number</span></dt>
+          <dd>
+            <span>{{ customerRef.phoneNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.phoneNumberExt">Phone Number Ext</span></dt>
+          <dd>
+            <span>{{ customerRef.phoneNumberExt }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.preffredContactType">Preffred Contact Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.PreffredContactType.' + (customerRef.preffredContactType ?? 'null')">{{
+              { null: '', PHONE: 'PHONE', EMAIL: 'EMAIL', FAX: 'FAX', MAIL: 'MAIL' }[customerRef.preffredContactType ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.fax">Fax</span></dt>
+          <dd>
+            <span>{{ customerRef.fax }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.address">Address</span></dt>
+          <dd>
+            <span>{{ customerRef.address }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.streetAddress">Street Address</span></dt>
+          <dd>
+            <span>{{ customerRef.streetAddress }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.city">City</span></dt>
+          <dd>
+            <span>{{ customerRef.city }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.stateProvince">State Province</span></dt>
+          <dd>
+            <span>{{ customerRef.stateProvince }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.country">Country</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.CountryEnum.' + (customerRef.country ?? 'null')">{{
+              { null: '', USA: 'USA', CANADA: 'CANADA', MEXICO: 'MEXICO' }[customerRef.country ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.postalCode">Postal Code</span></dt>
+          <dd>
+            <span>{{ customerRef.postalCode }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.dot">Dot</span></dt>
+          <dd>
+            <span>{{ customerRef.dot }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.mc">Mc</span></dt>
+          <dd>
+            <span>{{ customerRef.mc }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.taxId">Tax Id</span></dt>
+          <dd>
+            <span>{{ customerRef.taxId }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.companyLogo">Company Logo</span></dt>
+          <dd>
+            @if (customerRef.companyLogo) {
+              <div>
+                <a (click)="openFile(customerRef.companyLogo ?? '', customerRef.companyLogoContentType)">
+                  <img
+                    [src]="'data:' + customerRef.companyLogoContentType + ';base64,' + customerRef.companyLogo"
+                    style="max-width: 100%"
+                    alt="customer"
+                  />
+                </a>
+                {{ customerRef.companyLogoContentType }}, {{ byteSize(customerRef.companyLogo ?? '') }}
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.customerSince">Customer Since</span></dt>
+          <dd>
+            <span>{{ customerRef.customerSince | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.notes">Notes</span></dt>
+          <dd>
+            <span>{{ customerRef.notes }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.contract">Contract</span></dt>
+          <dd>
+            <span>{{ customerRef.contract }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.ToggleStatus.' + (customerRef.status ?? 'null')">{{
+              { null: '', ACTIVE: 'ACTIVE', INACTIVE: 'INACTIVE' }[customerRef.status ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.preffredCurrency">Preffred Currency</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.CURRENCY.' + (customerRef.preffredCurrency ?? 'null')">{{
+              { null: '', USD: 'USD', CAD: 'CAD', INR: 'INR' }[customerRef.preffredCurrency ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.payterms">Payterms</span></dt>
+          <dd>
+            <span>{{ customerRef.payterms }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.timeZone">Time Zone</span></dt>
+          <dd>
+            <span>{{ customerRef.timeZone | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (customer()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', customer()!.dynamicData?.id, 'view']">{{ customerRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (customer()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', customer()!.auditInfo?.id, 'view']">{{ customerRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.addressList">Address List</span></dt>
+          <dd>
+            @if (customer()!.addressList) {
+              <div>
+                <a [routerLink]="['/address-list', customer()!.addressList?.id, 'view']">{{ customerRef.addressList?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.contactList">Contact List</span></dt>
+          <dd>
+            @if (customer()!.contactList) {
+              <div>
+                <a [routerLink]="['/contact-list', customer()!.contactList?.id, 'view']">{{ customerRef.contactList?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.conversation">Conversation</span></dt>
+          <dd>
+            @if (customer()!.conversation) {
+              <div>
+                <a [routerLink]="['/conversation', customer()!.conversation?.id, 'view']">{{ customerRef.conversation?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.files">Files</span></dt>
+          <dd>
+            @if (customer()!.files) {
+              <div>
+                <a [routerLink]="['/file-envelope', customer()!.files?.id, 'view']">{{ customerRef.files?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.discrim">Discrim</span></dt>
+          <dd>
+            @if (customer()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', customer()!.discrim?.id, 'view']">{{ customerRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.customer.charge">Charge</span></dt>
+          <dd>
+            @for (charge of customerRef.charges; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/product-item', charge.id, 'view']">{{ charge?.itemName }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/customer', customerRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

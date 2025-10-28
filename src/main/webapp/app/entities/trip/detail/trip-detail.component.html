@@ -1,0 +1,212 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (trip(); as tripRef) {
+      <div>
+        <h2 data-cy="tripDetailsHeading"><span jhiTranslate="jiotmsApp.trip.detail.title">Trip</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ tripRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.customTripNumber">Custom Trip Number</span></dt>
+          <dd>
+            <span>{{ tripRef.customTripNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.description">Description</span></dt>
+          <dd>
+            <span>{{ tripRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.shipmentNumber">Shipment Number</span></dt>
+          <dd>
+            <span>{{ tripRef.shipmentNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.orderNumber">Order Number</span></dt>
+          <dd>
+            <span>{{ tripRef.orderNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.weight">Weight</span></dt>
+          <dd>
+            <span>{{ tripRef.weight }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.loadValue">Load Value</span></dt>
+          <dd>
+            <span>{{ tripRef.loadValue }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.bol">Bol</span></dt>
+          <dd>
+            <span>{{ tripRef.bol }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.currentLocation">Current Location</span></dt>
+          <dd>
+            <span>{{ tripRef.currentLocation }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.StatusEnum.' + (tripRef.status ?? 'null')">{{
+              {
+                null: '',
+                NEW: 'NEW',
+                QUOTE: 'QUOTE',
+                BOOKED: 'BOOKED',
+                IN_TRANSIT: 'IN_TRANSIT',
+                DELIVERED: 'DELIVERED',
+                INVOICED: 'INVOICED',
+                PAID: 'PAID',
+              }[tripRef.status ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.detention">Detention</span></dt>
+          <dd>
+            <span>{{ tripRef.detention }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.chasisInTime">Chasis In Time</span></dt>
+          <dd>
+            <span>{{ tripRef.chasisInTime | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.hazmat">Hazmat</span></dt>
+          <dd>
+            <span>{{ tripRef.hazmat }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.refrigerated">Refrigerated</span></dt>
+          <dd>
+            <span>{{ tripRef.refrigerated }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.liftgate">Liftgate</span></dt>
+          <dd>
+            <span>{{ tripRef.liftgate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.recievedBy">Recieved By</span></dt>
+          <dd>
+            <span>{{ tripRef.recievedBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.coveredBy">Covered By</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.COVEREDBY.' + (tripRef.coveredBy ?? 'null')">{{
+              { null: '', CompanyDriver: 'CompanyDriver', OwnerOperator: 'OwnerOperator' }[tripRef.coveredBy ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.loadType">Load Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.LoadType.' + (tripRef.loadType ?? 'null')">{{
+              {
+                null: '',
+                REEFER: 'REEFER',
+                FLATBED: 'FLATBED',
+                LTL: 'LTL',
+                DRYVAN: 'DRYVAN',
+                FLAT_DECK: 'FLAT_DECK',
+                CONTAINER: 'CONTAINER',
+                POWERONLY: 'POWERONLY',
+              }[tripRef.loadType ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.containerSize">Container Size</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.SizeEnum.' + (tripRef.containerSize ?? 'null')">{{
+              { null: '', C53: 'C53', C43: 'C43', C20: 'C20' }[tripRef.containerSize ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.noOfContainer">No Of Container</span></dt>
+          <dd>
+            <span>{{ tripRef.noOfContainer }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.comments">Comments</span></dt>
+          <dd>
+            <span>{{ tripRef.comments }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.autoGenerateInvoice">Auto Generate Invoice</span></dt>
+          <dd>
+            <span>{{ tripRef.autoGenerateInvoice }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (trip()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', trip()!.dynamicData?.id, 'view']">{{ tripRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (trip()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', trip()!.auditInfo?.id, 'view']">{{ tripRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.commodity">Commodity</span></dt>
+          <dd>
+            @if (trip()!.commodity) {
+              <div>
+                <a [routerLink]="['/commodity', trip()!.commodity?.id, 'view']">{{ tripRef.commodity?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.conversation">Conversation</span></dt>
+          <dd>
+            @if (trip()!.conversation) {
+              <div>
+                <a [routerLink]="['/conversation', trip()!.conversation?.id, 'view']">{{ tripRef.conversation?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.files">Files</span></dt>
+          <dd>
+            @if (trip()!.files) {
+              <div>
+                <a [routerLink]="['/file-envelope', trip()!.files?.id, 'view']">{{ tripRef.files?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.discrim">Discrim</span></dt>
+          <dd>
+            @if (trip()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', trip()!.discrim?.id, 'view']">{{ tripRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.carrier">Carrier</span></dt>
+          <dd>
+            @if (trip()!.carrier) {
+              <div>
+                <a [routerLink]="['/carrier', trip()!.carrier?.id, 'view']">{{ tripRef.carrier?.company }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.customer">Customer</span></dt>
+          <dd>
+            @if (trip()!.customer) {
+              <div>
+                <a [routerLink]="['/customer', trip()!.customer?.id, 'view']">{{ tripRef.customer?.company }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.trip.equipment">Equipment</span></dt>
+          <dd>
+            @if (trip()!.equipment) {
+              <div>
+                <a [routerLink]="['/equipment', trip()!.equipment?.id, 'view']">{{ tripRef.equipment?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/trip', tripRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

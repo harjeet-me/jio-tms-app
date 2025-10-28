@@ -1,0 +1,23 @@
+{
+  "jiotmsApp": {
+    "tripStopList": {
+      "home": {
+        "title": "Trip Stop Lists",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Trip Stop List",
+        "createOrEditLabel": "Create or edit a Trip Stop List",
+        "notFound": "No Trip Stop Lists found"
+      },
+      "created": "A new Trip Stop List is created with identifier {{ param }}",
+      "updated": "A Trip Stop List is updated with identifier {{ param }}",
+      "deleted": "A Trip Stop List is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Trip Stop List {{ id }}?"
+      },
+      "detail": {
+        "title": "Trip Stop List"
+      },
+      "id": "ID"
+    }
+  }
+}

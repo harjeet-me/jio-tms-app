@@ -1,0 +1,86 @@
+{
+  "annotations": {
+    "changelogDate": "20251028214905"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "userto",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "usercc",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "userbcc",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "subject",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "message",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "multipart",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "htmlBody",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "attachment",
+      "fieldType": "Blob"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "created",
+      "fieldType": "Instant"
+    }
+  ],
+  "name": "Email",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "dynamicData",
+      "relationshipName": "dynamicData",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityField": "name",
+      "otherEntityName": "fileEnvelope",
+      "relationshipName": "files",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "auditInfo",
+      "relationshipName": "auditInfo",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "discrim",
+      "relationshipName": "discrim",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "conversation",
+      "otherEntityRelationshipName": "email",
+      "relationshipName": "conversation",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

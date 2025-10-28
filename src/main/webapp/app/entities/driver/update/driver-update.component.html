@@ -1,0 +1,367 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-driver-heading" data-cy="DriverCreateUpdateHeading" jhiTranslate="jiotmsApp.driver.home.createOrEditLabel">
+        Create or edit a Driver
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jiotmsApp.driver.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_company" jhiTranslate="jiotmsApp.driver.company">Company</label>
+          <input type="text" class="form-control" name="company" id="field_company" data-cy="company" formControlName="company" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_firstName" jhiTranslate="jiotmsApp.driver.firstName">First Name</label>
+          <input type="text" class="form-control" name="firstName" id="field_firstName" data-cy="firstName" formControlName="firstName" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_lastName" jhiTranslate="jiotmsApp.driver.lastName">Last Name</label>
+          <input type="text" class="form-control" name="lastName" id="field_lastName" data-cy="lastName" formControlName="lastName" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_email" jhiTranslate="jiotmsApp.driver.email">Email</label>
+          <input type="text" class="form-control" name="email" id="field_email" data-cy="email" formControlName="email" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_phoneNumber" jhiTranslate="jiotmsApp.driver.phoneNumber">Phone Number</label>
+          <input
+            type="number"
+            class="form-control"
+            name="phoneNumber"
+            id="field_phoneNumber"
+            data-cy="phoneNumber"
+            formControlName="phoneNumber"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_licenceNumber" jhiTranslate="jiotmsApp.driver.licenceNumber">Licence Number</label>
+          <input
+            type="text"
+            class="form-control"
+            name="licenceNumber"
+            id="field_licenceNumber"
+            data-cy="licenceNumber"
+            formControlName="licenceNumber"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dob" jhiTranslate="jiotmsApp.driver.dob">Dob</label>
+          <div class="input-group">
+            <input
+              id="field_dob"
+              data-cy="dob"
+              type="text"
+              class="form-control"
+              name="dob"
+              ngbDatepicker
+              #dobDp="ngbDatepicker"
+              formControlName="dob"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dobDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_companyJoinedOn" jhiTranslate="jiotmsApp.driver.companyJoinedOn">Company Joined On</label>
+          <div class="input-group">
+            <input
+              id="field_companyJoinedOn"
+              data-cy="companyJoinedOn"
+              type="text"
+              class="form-control"
+              name="companyJoinedOn"
+              ngbDatepicker
+              #companyJoinedOnDp="ngbDatepicker"
+              formControlName="companyJoinedOn"
+            />
+            <button type="button" class="btn btn-secondary" (click)="companyJoinedOnDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_companyLeftOn" jhiTranslate="jiotmsApp.driver.companyLeftOn">Company Left On</label>
+          <div class="input-group">
+            <input
+              id="field_companyLeftOn"
+              data-cy="companyLeftOn"
+              type="text"
+              class="form-control"
+              name="companyLeftOn"
+              ngbDatepicker
+              #companyLeftOnDp="ngbDatepicker"
+              formControlName="companyLeftOn"
+            />
+            <button type="button" class="btn btn-secondary" (click)="companyLeftOnDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        @let imageRef = editForm.get('image')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_image" jhiTranslate="jiotmsApp.driver.image">Image</label>
+          <div>
+            @if (imageRef.value) {
+              <img
+                [src]="'data:' + editForm.get('imageContentType')!.value + ';base64,' + imageRef.value"
+                style="max-height: 100px"
+                alt="driver"
+              />
+            }
+            @if (imageRef.value) {
+              <div class="form-text text-danger clearfix">
+                <span class="pull-start">{{ editForm.get('imageContentType')!.value }}, {{ byteSize(imageRef.value!) }}</span>
+                <button
+                  type="button"
+                  (click)="clearInputImage('image', 'imageContentType', 'file_image')"
+                  class="btn btn-secondary btn-xs pull-end"
+                >
+                  <fa-icon icon="times"></fa-icon>
+                </button>
+              </div>
+            }
+            <input
+              type="file"
+              id="file_image"
+              data-cy="image"
+              (change)="setFileData($event, 'image', true)"
+              accept="image/*"
+              jhiTranslate="entity.action.addimage"
+            />
+          </div>
+          <input type="hidden" class="form-control" name="image" id="field_image" data-cy="image" formControlName="image" />
+          <input
+            type="hidden"
+            class="form-control"
+            name="imageContentType"
+            id="field_imageContentType"
+            formControlName="imageContentType"
+          />
+        </div>
+
+        @let licenceImageRef = editForm.get('licenceImage')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_licenceImage" jhiTranslate="jiotmsApp.driver.licenceImage">Licence Image</label>
+          <div>
+            @if (licenceImageRef.value) {
+              <img
+                [src]="'data:' + editForm.get('licenceImageContentType')!.value + ';base64,' + licenceImageRef.value"
+                style="max-height: 100px"
+                alt="driver"
+              />
+            }
+            @if (licenceImageRef.value) {
+              <div class="form-text text-danger clearfix">
+                <span class="pull-start">{{ editForm.get('licenceImageContentType')!.value }}, {{ byteSize(licenceImageRef.value!) }}</span>
+                <button
+                  type="button"
+                  (click)="clearInputImage('licenceImage', 'licenceImageContentType', 'file_licenceImage')"
+                  class="btn btn-secondary btn-xs pull-end"
+                >
+                  <fa-icon icon="times"></fa-icon>
+                </button>
+              </div>
+            }
+            <input
+              type="file"
+              id="file_licenceImage"
+              data-cy="licenceImage"
+              (change)="setFileData($event, 'licenceImage', true)"
+              accept="image/*"
+              jhiTranslate="entity.action.addimage"
+            />
+          </div>
+          <input
+            type="hidden"
+            class="form-control"
+            name="licenceImage"
+            id="field_licenceImage"
+            data-cy="licenceImage"
+            formControlName="licenceImage"
+          />
+          <input
+            type="hidden"
+            class="form-control"
+            name="licenceImageContentType"
+            id="field_licenceImageContentType"
+            formControlName="licenceImageContentType"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_remarks" jhiTranslate="jiotmsApp.driver.remarks">Remarks</label>
+          <input type="text" class="form-control" name="remarks" id="field_remarks" data-cy="remarks" formControlName="remarks" />
+        </div>
+
+        @let contractDocRef = editForm.get('contractDoc')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_contractDoc" jhiTranslate="jiotmsApp.driver.contractDoc">Contract Doc</label>
+          <div>
+            @if (contractDocRef.value) {
+              <div class="form-text text-danger clearfix">
+                <span class="pull-start">{{ editForm.get('contractDocContentType')!.value }}, {{ byteSize(contractDocRef.value!) }}</span>
+                <button
+                  type="button"
+                  (click)="editForm.patchValue({ contractDoc: undefined, contractDocContentType: undefined })"
+                  class="btn btn-secondary btn-xs pull-end"
+                >
+                  <fa-icon icon="times"></fa-icon>
+                </button>
+              </div>
+            }
+            <input
+              type="file"
+              id="file_contractDoc"
+              data-cy="contractDoc"
+              (change)="setFileData($event, 'contractDoc', false)"
+              jhiTranslate="entity.action.addblob"
+            />
+          </div>
+          <input
+            type="hidden"
+            class="form-control"
+            name="contractDoc"
+            id="field_contractDoc"
+            data-cy="contractDoc"
+            formControlName="contractDoc"
+          />
+          <input
+            type="hidden"
+            class="form-control"
+            name="contractDocContentType"
+            id="field_contractDocContentType"
+            formControlName="contractDocContentType"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_status" jhiTranslate="jiotmsApp.driver.status">Status</label>
+          <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+            <option [ngValue]="null">{{ 'jiotmsApp.ToggleStatus.null' | translate }}</option>
+            @for (toggleStatus of toggleStatusValues; track $index) {
+              <option [value]="toggleStatus">{{ 'jiotmsApp.ToggleStatus.' + toggleStatus | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dynamicData" jhiTranslate="jiotmsApp.driver.dynamicData">Dynamic Data</label>
+          <select
+            class="form-control"
+            id="field_dynamicData"
+            data-cy="dynamicData"
+            name="dynamicData"
+            formControlName="dynamicData"
+            [compareWith]="compareDynamicData"
+          >
+            <option [ngValue]="null"></option>
+            @for (dynamicDataOption of dynamicDataCollection; track $index) {
+              <option [ngValue]="dynamicDataOption">{{ dynamicDataOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_auditInfo" jhiTranslate="jiotmsApp.driver.auditInfo">Audit Info</label>
+          <select
+            class="form-control"
+            id="field_auditInfo"
+            data-cy="auditInfo"
+            name="auditInfo"
+            formControlName="auditInfo"
+            [compareWith]="compareAuditInfo"
+          >
+            <option [ngValue]="null"></option>
+            @for (auditInfoOption of auditInfosCollection; track $index) {
+              <option [ngValue]="auditInfoOption">{{ auditInfoOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_files" jhiTranslate="jiotmsApp.driver.files">Files</label>
+          <select
+            class="form-control"
+            id="field_files"
+            data-cy="files"
+            name="files"
+            formControlName="files"
+            [compareWith]="compareFileEnvelope"
+          >
+            <option [ngValue]="null"></option>
+            @for (fileEnvelopeOption of filesCollection; track $index) {
+              <option [ngValue]="fileEnvelopeOption">{{ fileEnvelopeOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_conversation" jhiTranslate="jiotmsApp.driver.conversation">Conversation</label>
+          <select
+            class="form-control"
+            id="field_conversation"
+            data-cy="conversation"
+            name="conversation"
+            formControlName="conversation"
+            [compareWith]="compareConversation"
+          >
+            <option [ngValue]="null"></option>
+            @for (conversationOption of conversationsCollection; track $index) {
+              <option [ngValue]="conversationOption">{{ conversationOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_discrim" jhiTranslate="jiotmsApp.driver.discrim">Discrim</label>
+          <select
+            class="form-control"
+            id="field_discrim"
+            data-cy="discrim"
+            name="discrim"
+            formControlName="discrim"
+            [compareWith]="compareDiscrim"
+          >
+            <option [ngValue]="null"></option>
+            @for (discrimOption of discrimsSharedCollection; track $index) {
+              <option [ngValue]="discrimOption">{{ discrimOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

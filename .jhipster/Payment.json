@@ -1,0 +1,64 @@
+{
+  "annotations": {
+    "changelogDate": "20251028214919"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "invoiceNo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "payDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "payRefNo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "mode",
+      "fieldType": "PayMode",
+      "fieldValues": "CHECK,CASH,BANK_TRANSFER"
+    },
+    {
+      "fieldName": "ammount",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "unusedAmmount",
+      "fieldType": "Double"
+    }
+  ],
+  "name": "Payment",
+  "relationships": [
+    {
+      "otherEntityName": "dynamicData",
+      "relationshipName": "dynamicData",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "auditInfo",
+      "relationshipName": "auditInfo",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "discrim",
+      "relationshipName": "discrim",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "company",
+      "otherEntityName": "customer",
+      "otherEntityRelationshipName": "payment",
+      "relationshipName": "customer",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

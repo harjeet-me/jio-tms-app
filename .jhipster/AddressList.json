@@ -1,0 +1,18 @@
+{
+  "annotations": {
+    "changelogDate": "20251028214912"
+  },
+  "applications": "*",
+  "fields": [],
+  "name": "AddressList",
+  "relationships": [
+    {
+      "otherEntityName": "location",
+      "relationshipName": "address",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

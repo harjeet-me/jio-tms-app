@@ -1,0 +1,28 @@
+{
+  "jiotmsApp": {
+    "dynamicObject": {
+      "home": {
+        "title": "Dynamic Objects",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Dynamic Object",
+        "createOrEditLabel": "Create or edit a Dynamic Object",
+        "notFound": "No Dynamic Objects found"
+      },
+      "created": "A new Dynamic Object is created with identifier {{ param }}",
+      "updated": "A Dynamic Object is updated with identifier {{ param }}",
+      "deleted": "A Dynamic Object is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Dynamic Object {{ id }}?"
+      },
+      "detail": {
+        "title": "Dynamic Object"
+      },
+      "id": "ID",
+      "dataKey": "Data Key",
+      "dataValue": "Data Value",
+      "valueDataType": "Value Data Type",
+      "discrim": "Discrim",
+      "dynamicData": "Dynamic Data"
+    }
+  }
+}

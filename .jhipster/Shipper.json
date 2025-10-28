@@ -1,0 +1,101 @@
+{
+  "annotations": {
+    "changelogDate": "20251028214934"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "company",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "address",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "streetAddress",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "city",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "stateProvince",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "country",
+      "fieldType": "CountryEnum",
+      "fieldValues": "USA,CANADA,MEXICO"
+    },
+    {
+      "fieldName": "postalCode",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "phone",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "dot",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "mc",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "taxId",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "shippingNotes",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "appointment",
+      "fieldType": "SelectStatus",
+      "fieldValues": "YES,NO"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "ToggleStatus",
+      "fieldValues": "ACTIVE,INACTIVE"
+    }
+  ],
+  "name": "Shipper",
+  "relationships": [
+    {
+      "otherEntityName": "dynamicData",
+      "relationshipName": "dynamicData",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "auditInfo",
+      "relationshipName": "auditInfo",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "discrim",
+      "relationshipName": "discrim",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "trip",
+      "otherEntityRelationshipName": "shipper",
+      "relationshipName": "trip",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

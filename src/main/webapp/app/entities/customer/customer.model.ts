@@ -1,0 +1,57 @@
+import dayjs from 'dayjs/esm';
+import { IDynamicData } from 'app/entities/dynamic-data/dynamic-data.model';
+import { IAuditInfo } from 'app/entities/audit-info/audit-info.model';
+import { IAddressList } from 'app/entities/address-list/address-list.model';
+import { IContactList } from 'app/entities/contact-list/contact-list.model';
+import { IConversation } from 'app/entities/conversation/conversation.model';
+import { IFileEnvelope } from 'app/entities/file-envelope/file-envelope.model';
+import { IDiscrim } from 'app/entities/discrim/discrim.model';
+import { IProductItem } from 'app/entities/product-item/product-item.model';
+import { Designation } from 'app/entities/enumerations/designation.model';
+import { PreffredContactType } from 'app/entities/enumerations/preffred-contact-type.model';
+import { CountryEnum } from 'app/entities/enumerations/country-enum.model';
+import { ToggleStatus } from 'app/entities/enumerations/toggle-status.model';
+import { CURRENCY } from 'app/entities/enumerations/currency.model';
+
+export interface ICustomer {
+  id: number;
+  company?: string | null;
+  firstName?: string | null;
+  lastName?: string | null;
+  designation?: keyof typeof Designation | null;
+  email?: string | null;
+  website?: string | null;
+  phoneNumber?: number | null;
+  phoneNumberExt?: number | null;
+  preffredContactType?: keyof typeof PreffredContactType | null;
+  fax?: number | null;
+  address?: string | null;
+  streetAddress?: string | null;
+  city?: string | null;
+  stateProvince?: string | null;
+  country?: keyof typeof CountryEnum | null;
+  postalCode?: string | null;
+  dot?: string | null;
+  mc?: number | null;
+  taxId?: string | null;
+  companyLogo?: string | null;
+  companyLogoContentType?: string | null;
+  customerSince?: dayjs.Dayjs | null;
+  notes?: string | null;
+  contract?: string | null;
+  contractContentType?: string | null;
+  status?: keyof typeof ToggleStatus | null;
+  preffredCurrency?: keyof typeof CURRENCY | null;
+  payterms?: string | null;
+  timeZone?: dayjs.Dayjs | null;
+  dynamicData?: IDynamicData | null;
+  auditInfo?: IAuditInfo | null;
+  addressList?: IAddressList | null;
+  contactList?: IContactList | null;
+  conversation?: IConversation | null;
+  files?: IFileEnvelope | null;
+  discrim?: IDiscrim | null;
+  charges?: IProductItem[] | null;
+}
+
+export type NewCustomer = Omit<ICustomer, 'id'> & { id: null };

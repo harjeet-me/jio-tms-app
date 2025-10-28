@@ -1,0 +1,62 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-account-history-heading"
+        data-cy="AccountHistoryCreateUpdateHeading"
+        jhiTranslate="jiotmsApp.accountHistory.home.createOrEditLabel"
+      >
+        Create or edit a Account History
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jiotmsApp.accountHistory.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_enityName" jhiTranslate="jiotmsApp.accountHistory.enityName">Enity Name</label>
+          <input type="text" class="form-control" name="enityName" id="field_enityName" data-cy="enityName" formControlName="enityName" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_entityLink" jhiTranslate="jiotmsApp.accountHistory.entityLink">Entity Link</label>
+          <input
+            type="text"
+            class="form-control"
+            name="entityLink"
+            id="field_entityLink"
+            data-cy="entityLink"
+            formControlName="entityLink"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_action" jhiTranslate="jiotmsApp.accountHistory.action">Action</label>
+          <input type="text" class="form-control" name="action" id="field_action" data-cy="action" formControlName="action" />
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

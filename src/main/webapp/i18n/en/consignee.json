@@ -1,0 +1,39 @@
+{
+  "jiotmsApp": {
+    "consignee": {
+      "home": {
+        "title": "Consignees",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Consignee",
+        "createOrEditLabel": "Create or edit a Consignee",
+        "notFound": "No Consignees found"
+      },
+      "created": "A new Consignee is created with identifier {{ param }}",
+      "updated": "A Consignee is updated with identifier {{ param }}",
+      "deleted": "A Consignee is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Consignee {{ id }}?"
+      },
+      "detail": {
+        "title": "Consignee"
+      },
+      "id": "ID",
+      "company": "Company",
+      "address": "Address",
+      "streetAddress": "Street Address",
+      "city": "City",
+      "stateProvince": "State Province",
+      "country": "Country",
+      "postalCode": "Postal Code",
+      "email": "Email",
+      "phoneNumber": "Phone Number",
+      "dot": "Dot",
+      "mc": "Mc",
+      "taxId": "Tax Id",
+      "dynamicData": "Dynamic Data",
+      "auditInfo": "Audit Info",
+      "discrim": "Discrim",
+      "trip": "Trip"
+    }
+  }
+}

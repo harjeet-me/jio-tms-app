@@ -1,0 +1,41 @@
+{
+  "annotations": {
+    "changelogDate": "20251028214920"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "customer",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "fromDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "toDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "remarks",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "invoiceReport",
+      "fieldType": "Blob"
+    }
+  ],
+  "name": "InvoiceReport",
+  "relationships": [
+    {
+      "otherEntityField": "id",
+      "otherEntityName": "invoice",
+      "otherEntityRelationshipName": "invoiceReport",
+      "relationshipName": "invoice",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

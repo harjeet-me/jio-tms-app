@@ -1,0 +1,46 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (auditInfo(); as auditInfoRef) {
+      <div>
+        <h2 data-cy="auditInfoDetailsHeading"><span jhiTranslate="jiotmsApp.auditInfo.detail.title">Audit Info</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ auditInfoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.auditInfo.createdDate">Created Date</span></dt>
+          <dd>
+            <span>{{ auditInfoRef.createdDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.auditInfo.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ auditInfoRef.createdBy }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.auditInfo.lastModifiedDate">Last Modified Date</span></dt>
+          <dd>
+            <span>{{ auditInfoRef.lastModifiedDate | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.auditInfo.lastModifiedBy">Last Modified By</span></dt>
+          <dd>
+            <span>{{ auditInfoRef.lastModifiedBy }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/audit-info', auditInfoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,9 @@
+{
+  "jiotmsApp": {
+    "ACCTYPE": {
+      "null": "",
+      "PAYABLE": "PAYABLE",
+      "RECEIVABLE": "RECEIVABLE"
+    }
+  }
+}

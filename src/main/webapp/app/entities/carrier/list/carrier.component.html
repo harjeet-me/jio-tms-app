@@ -1,0 +1,435 @@
+<div>
+  <h2 id="page-heading" data-cy="CarrierHeading">
+    <span jhiTranslate="jiotmsApp.carrier.home.title">Carriers</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="jiotmsApp.carrier.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-carrier"
+        [routerLink]="['/carrier/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jiotmsApp.carrier.home.createLabel">Create a new Carrier</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (carriers().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jiotmsApp.carrier.home.notFound">No Carriers found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="company">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.company">Company</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="firstName">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.firstName">First Name</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastName">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.lastName">Last Name</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="contactDesignation">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.contactDesignation">Contact Designation</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="email">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.email">Email</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="phoneNumber">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.phoneNumber">Phone Number</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="phoneNumberExt">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.phoneNumberExt">Phone Number Ext</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="preffredContactType">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.preffredContactType">Preffred Contact Type</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="website">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.website">Website</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="alternateContactPerson">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.alternateContactPerson">Alternate Contact Person</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="alternateContactNumber">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.alternateContactNumber">Alternate Contact Number</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="alternatePhoneNumberExtention">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.alternatePhoneNumberExtention">Alternate Phone Number Extention</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="alternateContactEmail">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.alternateContactEmail">Alternate Contact Email</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="preferredContactTime">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.preferredContactTime">Preferred Contact Time</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fax">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.fax">Fax</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="address">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.address">Address</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="streetAddress">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.streetAddress">Street Address</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="city">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.city">City</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="stateProvince">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.stateProvince">State Province</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="country">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.country">Country</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="postalCode">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.postalCode">Postal Code</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dot">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.dot">Dot</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="mc">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.mc">Mc</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="taxId">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.taxId">Tax Id</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="companyLogo">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.companyLogo">Company Logo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="customerSince">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.customerSince">Customer Since</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="notes">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.notes">Notes</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="contract">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.contract">Contract</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="preffredCurrency">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.preffredCurrency">Preffred Currency</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="payterms">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.payterms">Payterms</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeZone">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.timeZone">Time Zone</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dynamicData.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.dynamicData">Dynamic Data</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="auditInfo.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.auditInfo">Audit Info</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="addressList.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.addressList">Address List</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="contactList.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.contactList">Contact List</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="operInsurance.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.operInsurance">Oper Insurance</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="discrim.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.carrier.discrim">Discrim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (carrier of carriers(); track trackId(carrier)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/carrier', carrier.id, 'view']">{{ carrier.id }}</a>
+              </td>
+              <td>{{ carrier.company }}</td>
+              <td>{{ carrier.firstName }}</td>
+              <td>{{ carrier.lastName }}</td>
+              <td [jhiTranslate]="'jiotmsApp.Designation.' + (carrier.contactDesignation ?? 'null')">
+                {{
+                  { null: '', MANAGER: 'MANAGER', ACCOUNTANT: 'ACCOUNTANT', OWNER: 'OWNER', DISPATCHER: 'DISPATCHER' }[
+                    carrier.contactDesignation ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ carrier.email }}</td>
+              <td>{{ carrier.phoneNumber }}</td>
+              <td>{{ carrier.phoneNumberExt }}</td>
+              <td [jhiTranslate]="'jiotmsApp.PreffredContactType.' + (carrier.preffredContactType ?? 'null')">
+                {{ { null: '', PHONE: 'PHONE', EMAIL: 'EMAIL', FAX: 'FAX', MAIL: 'MAIL' }[carrier.preffredContactType ?? 'null'] }}
+              </td>
+              <td>{{ carrier.website }}</td>
+              <td>{{ carrier.alternateContactPerson }}</td>
+              <td>{{ carrier.alternateContactNumber }}</td>
+              <td>{{ carrier.alternatePhoneNumberExtention }}</td>
+              <td>{{ carrier.alternateContactEmail }}</td>
+              <td>{{ carrier.preferredContactTime }}</td>
+              <td>{{ carrier.fax }}</td>
+              <td>{{ carrier.address }}</td>
+              <td>{{ carrier.streetAddress }}</td>
+              <td>{{ carrier.city }}</td>
+              <td>{{ carrier.stateProvince }}</td>
+              <td [jhiTranslate]="'jiotmsApp.CountryEnum.' + (carrier.country ?? 'null')">
+                {{ { null: '', USA: 'USA', CANADA: 'CANADA', MEXICO: 'MEXICO' }[carrier.country ?? 'null'] }}
+              </td>
+              <td>{{ carrier.postalCode }}</td>
+              <td>{{ carrier.dot }}</td>
+              <td>{{ carrier.mc }}</td>
+              <td>{{ carrier.taxId }}</td>
+              <td>
+                @if (carrier.companyLogo) {
+                  <a (click)="openFile(carrier.companyLogo, carrier.companyLogoContentType)">
+                    <img
+                      [src]="'data:' + carrier.companyLogoContentType + ';base64,' + carrier.companyLogo"
+                      style="max-height: 30px"
+                      alt="carrier"
+                    />
+                  </a>
+                  <span>{{ carrier.companyLogoContentType }}, {{ byteSize(carrier.companyLogo) }}</span>
+                }
+              </td>
+              <td>{{ carrier.customerSince | formatMediumDate }}</td>
+              <td>{{ carrier.notes }}</td>
+              <td>{{ carrier.contract }}</td>
+              <td [jhiTranslate]="'jiotmsApp.ToggleStatus.' + (carrier.status ?? 'null')">
+                {{ { null: '', ACTIVE: 'ACTIVE', INACTIVE: 'INACTIVE' }[carrier.status ?? 'null'] }}
+              </td>
+              <td [jhiTranslate]="'jiotmsApp.CURRENCY.' + (carrier.preffredCurrency ?? 'null')">
+                {{ { null: '', USD: 'USD', CAD: 'CAD', INR: 'INR' }[carrier.preffredCurrency ?? 'null'] }}
+              </td>
+              <td>{{ carrier.payterms }}</td>
+              <td>{{ carrier.timeZone | formatMediumDatetime }}</td>
+              <td>
+                @if (carrier.dynamicData) {
+                  <div>
+                    <a [routerLink]="['/dynamic-data', carrier.dynamicData.id, 'view']">{{ carrier.dynamicData.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (carrier.auditInfo) {
+                  <div>
+                    <a [routerLink]="['/audit-info', carrier.auditInfo.id, 'view']">{{ carrier.auditInfo.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (carrier.addressList) {
+                  <div>
+                    <a [routerLink]="['/address-list', carrier.addressList.id, 'view']">{{ carrier.addressList.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (carrier.contactList) {
+                  <div>
+                    <a [routerLink]="['/contact-list', carrier.contactList.id, 'view']">{{ carrier.contactList.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (carrier.operInsurance) {
+                  <div>
+                    <a [routerLink]="['/insurance', carrier.operInsurance.id, 'view']">{{ carrier.operInsurance.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (carrier.discrim) {
+                  <div>
+                    <a [routerLink]="['/discrim', carrier.discrim.id, 'view']">{{ carrier.discrim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/carrier', carrier.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/carrier', carrier.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(carrier)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

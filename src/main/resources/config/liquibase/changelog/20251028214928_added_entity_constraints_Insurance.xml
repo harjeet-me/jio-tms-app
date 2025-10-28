@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Insurance.
+    -->
+    <changeSet id="20251028214928-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="dynamic_data_id"
+                                 baseTableName="insurance"
+                                 constraintName="fk_insurance__dynamic_data_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="dynamic_data"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="audit_info_id"
+                                 baseTableName="insurance"
+                                 constraintName="fk_insurance__audit_info_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="audit_info"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="discrim_id"
+                                 baseTableName="insurance"
+                                 constraintName="fk_insurance__discrim_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="discrim"
+                                 />
+    </changeSet>
+</databaseChangeLog>
