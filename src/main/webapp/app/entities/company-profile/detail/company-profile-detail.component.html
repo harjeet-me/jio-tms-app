@@ -1,0 +1,135 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (companyProfile(); as companyProfileRef) {
+      <div>
+        <h2 data-cy="companyProfileDetailsHeading"><span jhiTranslate="jiotmsApp.companyProfile.detail.title">Company Profile</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ companyProfileRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.active">Active</span></dt>
+          <dd>
+            <span>{{ companyProfileRef.active }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.company">Company</span></dt>
+          <dd>
+            <span>{{ companyProfileRef.company }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.address">Address</span></dt>
+          <dd>
+            <span>{{ companyProfileRef.address }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.streetAddress">Street Address</span></dt>
+          <dd>
+            <span>{{ companyProfileRef.streetAddress }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.city">City</span></dt>
+          <dd>
+            <span>{{ companyProfileRef.city }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.stateProvince">State Province</span></dt>
+          <dd>
+            <span>{{ companyProfileRef.stateProvince }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.country">Country</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.CountryEnum.' + (companyProfileRef.country ?? 'null')">{{
+              { null: '', USA: 'USA', CANADA: 'CANADA', MEXICO: 'MEXICO' }[companyProfileRef.country ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.postalCode">Postal Code</span></dt>
+          <dd>
+            <span>{{ companyProfileRef.postalCode }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.email">Email</span></dt>
+          <dd>
+            <span>{{ companyProfileRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.website">Website</span></dt>
+          <dd>
+            <span>{{ companyProfileRef.website }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.phoneNumber">Phone Number</span></dt>
+          <dd>
+            <span>{{ companyProfileRef.phoneNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.dot">Dot</span></dt>
+          <dd>
+            <span>{{ companyProfileRef.dot }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.mc">Mc</span></dt>
+          <dd>
+            <span>{{ companyProfileRef.mc }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.companyLogo">Company Logo</span></dt>
+          <dd>
+            @if (companyProfileRef.companyLogo) {
+              <div>
+                <a (click)="openFile(companyProfileRef.companyLogo ?? '', companyProfileRef.companyLogoContentType)">
+                  <img
+                    [src]="'data:' + companyProfileRef.companyLogoContentType + ';base64,' + companyProfileRef.companyLogo"
+                    style="max-width: 100%"
+                    alt="companyProfile"
+                  />
+                </a>
+                {{ companyProfileRef.companyLogoContentType }}, {{ byteSize(companyProfileRef.companyLogo ?? '') }}
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.profileStatus">Profile Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.ToggleStatus.' + (companyProfileRef.profileStatus ?? 'null')">{{
+              { null: '', ACTIVE: 'ACTIVE', INACTIVE: 'INACTIVE' }[companyProfileRef.profileStatus ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.preffredCurrency">Preffred Currency</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.CURRENCY.' + (companyProfileRef.preffredCurrency ?? 'null')">{{
+              { null: '', USD: 'USD', CAD: 'CAD', INR: 'INR' }[companyProfileRef.preffredCurrency ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (companyProfile()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', companyProfile()!.dynamicData?.id, 'view']">{{ companyProfileRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (companyProfile()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', companyProfile()!.auditInfo?.id, 'view']">{{ companyProfileRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.companyProfile.discrim">Discrim</span></dt>
+          <dd>
+            @if (companyProfile()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', companyProfile()!.discrim?.id, 'view']">{{ companyProfileRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/company-profile', companyProfileRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,83 @@
+{
+  "annotations": {
+    "changelogDate": "20251028214923"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "type",
+      "fieldType": "ACCTYPE",
+      "fieldValues": "PAYABLE,RECEIVABLE"
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "company",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "address",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "phone",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "balance",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "over30",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "over60",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "over90",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "profile",
+      "fieldType": "String"
+    }
+  ],
+  "name": "AccountingProfile",
+  "relationships": [
+    {
+      "otherEntityName": "dynamicData",
+      "relationshipName": "dynamicData",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "auditInfo",
+      "relationshipName": "auditInfo",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "transaction",
+      "otherEntityRelationshipName": "account",
+      "relationshipName": "transaction",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "discrim",
+      "relationshipName": "discrim",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

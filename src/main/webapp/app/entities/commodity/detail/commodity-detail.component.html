@@ -1,0 +1,38 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (commodity(); as commodityRef) {
+      <div>
+        <h2 data-cy="commodityDetailsHeading"><span jhiTranslate="jiotmsApp.commodity.detail.title">Commodity</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ commodityRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.commodity.weight">Weight</span></dt>
+          <dd>
+            <span>{{ commodityRef.weight }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.commodity.loadValue">Load Value</span></dt>
+          <dd>
+            <span>{{ commodityRef.loadValue }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/commodity', commodityRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

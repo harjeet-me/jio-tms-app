@@ -1,0 +1,218 @@
+<div>
+  <h2 id="page-heading" data-cy="LocationHeading">
+    <span jhiTranslate="jiotmsApp.location.home.title">Locations</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="jiotmsApp.location.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-location"
+        [routerLink]="['/location/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jiotmsApp.location.home.createLabel">Create a new Location</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (locations().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jiotmsApp.location.home.notFound">No Locations found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="company">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.location.company">Company</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="address">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.location.address">Address</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="streetAddress">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.location.streetAddress">Street Address</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="city">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.location.city">City</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="stateProvince">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.location.stateProvince">State Province</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="country">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.location.country">Country</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="postalCode">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.location.postalCode">Postal Code</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="latitude">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.location.latitude">Latitude</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="longitude">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.location.longitude">Longitude</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="addressType">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.location.addressType">Address Type</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="validFor">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.location.validFor">Valid For</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dynamicData.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.location.dynamicData">Dynamic Data</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="auditInfo.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.location.auditInfo">Audit Info</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="discrim.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.location.discrim">Discrim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="addressList.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.location.addressList">Address List</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (location of locations(); track trackId(location)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/location', location.id, 'view']">{{ location.id }}</a>
+              </td>
+              <td>{{ location.company }}</td>
+              <td>{{ location.address }}</td>
+              <td>{{ location.streetAddress }}</td>
+              <td>{{ location.city }}</td>
+              <td>{{ location.stateProvince }}</td>
+              <td [jhiTranslate]="'jiotmsApp.CountryEnum.' + (location.country ?? 'null')">
+                {{ { null: '', USA: 'USA', CANADA: 'CANADA', MEXICO: 'MEXICO' }[location.country ?? 'null'] }}
+              </td>
+              <td>{{ location.postalCode }}</td>
+              <td>{{ location.latitude }}</td>
+              <td>{{ location.longitude }}</td>
+              <td>{{ location.addressType }}</td>
+              <td>{{ location.validFor }}</td>
+              <td>
+                @if (location.dynamicData) {
+                  <div>
+                    <a [routerLink]="['/dynamic-data', location.dynamicData.id, 'view']">{{ location.dynamicData.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (location.auditInfo) {
+                  <div>
+                    <a [routerLink]="['/audit-info', location.auditInfo.id, 'view']">{{ location.auditInfo.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (location.discrim) {
+                  <div>
+                    <a [routerLink]="['/discrim', location.discrim.id, 'view']">{{ location.discrim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (location.addressList) {
+                  <div>
+                    <a [routerLink]="['/address-list', location.addressList.id, 'view']">{{ location.addressList.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/location', location.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/location', location.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(location)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

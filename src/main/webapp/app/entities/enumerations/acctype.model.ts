@@ -1,0 +1,5 @@
+export enum ACCTYPE {
+  PAYABLE = 'PAYABLE',
+
+  RECEIVABLE = 'RECEIVABLE',
+}

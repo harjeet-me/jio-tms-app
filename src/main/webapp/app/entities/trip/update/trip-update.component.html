@@ -1,0 +1,395 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-trip-heading" data-cy="TripCreateUpdateHeading" jhiTranslate="jiotmsApp.trip.home.createOrEditLabel">
+        Create or edit a Trip
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jiotmsApp.trip.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_customTripNumber" jhiTranslate="jiotmsApp.trip.customTripNumber">Custom Trip Number</label>
+          <input
+            type="text"
+            class="form-control"
+            name="customTripNumber"
+            id="field_customTripNumber"
+            data-cy="customTripNumber"
+            formControlName="customTripNumber"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_description" jhiTranslate="jiotmsApp.trip.description">Description</label>
+          <input
+            type="text"
+            class="form-control"
+            name="description"
+            id="field_description"
+            data-cy="description"
+            formControlName="description"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_shipmentNumber" jhiTranslate="jiotmsApp.trip.shipmentNumber">Shipment Number</label>
+          <input
+            type="text"
+            class="form-control"
+            name="shipmentNumber"
+            id="field_shipmentNumber"
+            data-cy="shipmentNumber"
+            formControlName="shipmentNumber"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_orderNumber" jhiTranslate="jiotmsApp.trip.orderNumber">Order Number</label>
+          <input
+            type="text"
+            class="form-control"
+            name="orderNumber"
+            id="field_orderNumber"
+            data-cy="orderNumber"
+            formControlName="orderNumber"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_weight" jhiTranslate="jiotmsApp.trip.weight">Weight</label>
+          <input type="number" class="form-control" name="weight" id="field_weight" data-cy="weight" formControlName="weight" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_loadValue" jhiTranslate="jiotmsApp.trip.loadValue">Load Value</label>
+          <input type="number" class="form-control" name="loadValue" id="field_loadValue" data-cy="loadValue" formControlName="loadValue" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_bol" jhiTranslate="jiotmsApp.trip.bol">Bol</label>
+          <input type="text" class="form-control" name="bol" id="field_bol" data-cy="bol" formControlName="bol" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_currentLocation" jhiTranslate="jiotmsApp.trip.currentLocation">Current Location</label>
+          <input
+            type="text"
+            class="form-control"
+            name="currentLocation"
+            id="field_currentLocation"
+            data-cy="currentLocation"
+            formControlName="currentLocation"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_status" jhiTranslate="jiotmsApp.trip.status">Status</label>
+          <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+            <option [ngValue]="null">{{ 'jiotmsApp.StatusEnum.null' | translate }}</option>
+            @for (statusEnum of statusEnumValues; track $index) {
+              <option [value]="statusEnum">{{ 'jiotmsApp.StatusEnum.' + statusEnum | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_detention" jhiTranslate="jiotmsApp.trip.detention">Detention</label>
+          <input type="number" class="form-control" name="detention" id="field_detention" data-cy="detention" formControlName="detention" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_chasisInTime" jhiTranslate="jiotmsApp.trip.chasisInTime">Chasis In Time</label>
+          <div class="d-flex">
+            <input
+              id="field_chasisInTime"
+              data-cy="chasisInTime"
+              type="datetime-local"
+              class="form-control"
+              name="chasisInTime"
+              formControlName="chasisInTime"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_hazmat" jhiTranslate="jiotmsApp.trip.hazmat">Hazmat</label>
+          <input type="checkbox" class="form-check" name="hazmat" id="field_hazmat" data-cy="hazmat" formControlName="hazmat" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_refrigerated" jhiTranslate="jiotmsApp.trip.refrigerated">Refrigerated</label>
+          <input
+            type="checkbox"
+            class="form-check"
+            name="refrigerated"
+            id="field_refrigerated"
+            data-cy="refrigerated"
+            formControlName="refrigerated"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_liftgate" jhiTranslate="jiotmsApp.trip.liftgate">Liftgate</label>
+          <input type="checkbox" class="form-check" name="liftgate" id="field_liftgate" data-cy="liftgate" formControlName="liftgate" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_recievedBy" jhiTranslate="jiotmsApp.trip.recievedBy">Recieved By</label>
+          <input
+            type="text"
+            class="form-control"
+            name="recievedBy"
+            id="field_recievedBy"
+            data-cy="recievedBy"
+            formControlName="recievedBy"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_coveredBy" jhiTranslate="jiotmsApp.trip.coveredBy">Covered By</label>
+          <select class="form-control" name="coveredBy" formControlName="coveredBy" id="field_coveredBy" data-cy="coveredBy">
+            <option [ngValue]="null">{{ 'jiotmsApp.COVEREDBY.null' | translate }}</option>
+            @for (cOVEREDBY of cOVEREDBYValues; track $index) {
+              <option [value]="cOVEREDBY">{{ 'jiotmsApp.COVEREDBY.' + cOVEREDBY | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_loadType" jhiTranslate="jiotmsApp.trip.loadType">Load Type</label>
+          <select class="form-control" name="loadType" formControlName="loadType" id="field_loadType" data-cy="loadType">
+            <option [ngValue]="null">{{ 'jiotmsApp.LoadType.null' | translate }}</option>
+            @for (loadType of loadTypeValues; track $index) {
+              <option [value]="loadType">{{ 'jiotmsApp.LoadType.' + loadType | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_containerSize" jhiTranslate="jiotmsApp.trip.containerSize">Container Size</label>
+          <select
+            class="form-control"
+            name="containerSize"
+            formControlName="containerSize"
+            id="field_containerSize"
+            data-cy="containerSize"
+          >
+            <option [ngValue]="null">{{ 'jiotmsApp.SizeEnum.null' | translate }}</option>
+            @for (sizeEnum of sizeEnumValues; track $index) {
+              <option [value]="sizeEnum">{{ 'jiotmsApp.SizeEnum.' + sizeEnum | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_noOfContainer" jhiTranslate="jiotmsApp.trip.noOfContainer">No Of Container</label>
+          <input
+            type="number"
+            class="form-control"
+            name="noOfContainer"
+            id="field_noOfContainer"
+            data-cy="noOfContainer"
+            formControlName="noOfContainer"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_comments" jhiTranslate="jiotmsApp.trip.comments">Comments</label>
+          <input type="text" class="form-control" name="comments" id="field_comments" data-cy="comments" formControlName="comments" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_autoGenerateInvoice" jhiTranslate="jiotmsApp.trip.autoGenerateInvoice"
+            >Auto Generate Invoice</label
+          >
+          <input
+            type="checkbox"
+            class="form-check"
+            name="autoGenerateInvoice"
+            id="field_autoGenerateInvoice"
+            data-cy="autoGenerateInvoice"
+            formControlName="autoGenerateInvoice"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dynamicData" jhiTranslate="jiotmsApp.trip.dynamicData">Dynamic Data</label>
+          <select
+            class="form-control"
+            id="field_dynamicData"
+            data-cy="dynamicData"
+            name="dynamicData"
+            formControlName="dynamicData"
+            [compareWith]="compareDynamicData"
+          >
+            <option [ngValue]="null"></option>
+            @for (dynamicDataOption of dynamicDataCollection; track $index) {
+              <option [ngValue]="dynamicDataOption">{{ dynamicDataOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_auditInfo" jhiTranslate="jiotmsApp.trip.auditInfo">Audit Info</label>
+          <select
+            class="form-control"
+            id="field_auditInfo"
+            data-cy="auditInfo"
+            name="auditInfo"
+            formControlName="auditInfo"
+            [compareWith]="compareAuditInfo"
+          >
+            <option [ngValue]="null"></option>
+            @for (auditInfoOption of auditInfosCollection; track $index) {
+              <option [ngValue]="auditInfoOption">{{ auditInfoOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_commodity" jhiTranslate="jiotmsApp.trip.commodity">Commodity</label>
+          <select
+            class="form-control"
+            id="field_commodity"
+            data-cy="commodity"
+            name="commodity"
+            formControlName="commodity"
+            [compareWith]="compareCommodity"
+          >
+            <option [ngValue]="null"></option>
+            @for (commodityOption of commoditiesCollection; track $index) {
+              <option [ngValue]="commodityOption">{{ commodityOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_conversation" jhiTranslate="jiotmsApp.trip.conversation">Conversation</label>
+          <select
+            class="form-control"
+            id="field_conversation"
+            data-cy="conversation"
+            name="conversation"
+            formControlName="conversation"
+            [compareWith]="compareConversation"
+          >
+            <option [ngValue]="null"></option>
+            @for (conversationOption of conversationsCollection; track $index) {
+              <option [ngValue]="conversationOption">{{ conversationOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_files" jhiTranslate="jiotmsApp.trip.files">Files</label>
+          <select
+            class="form-control"
+            id="field_files"
+            data-cy="files"
+            name="files"
+            formControlName="files"
+            [compareWith]="compareFileEnvelope"
+          >
+            <option [ngValue]="null"></option>
+            @for (fileEnvelopeOption of filesCollection; track $index) {
+              <option [ngValue]="fileEnvelopeOption">{{ fileEnvelopeOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_discrim" jhiTranslate="jiotmsApp.trip.discrim">Discrim</label>
+          <select
+            class="form-control"
+            id="field_discrim"
+            data-cy="discrim"
+            name="discrim"
+            formControlName="discrim"
+            [compareWith]="compareDiscrim"
+          >
+            <option [ngValue]="null"></option>
+            @for (discrimOption of discrimsSharedCollection; track $index) {
+              <option [ngValue]="discrimOption">{{ discrimOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_carrier" jhiTranslate="jiotmsApp.trip.carrier">Carrier</label>
+          <select
+            class="form-control"
+            id="field_carrier"
+            data-cy="carrier"
+            name="carrier"
+            formControlName="carrier"
+            [compareWith]="compareCarrier"
+          >
+            <option [ngValue]="null"></option>
+            @for (carrierOption of carriersSharedCollection; track $index) {
+              <option [ngValue]="carrierOption">{{ carrierOption.company }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_customer" jhiTranslate="jiotmsApp.trip.customer">Customer</label>
+          <select
+            class="form-control"
+            id="field_customer"
+            data-cy="customer"
+            name="customer"
+            formControlName="customer"
+            [compareWith]="compareCustomer"
+          >
+            <option [ngValue]="null"></option>
+            @for (customerOption of customersSharedCollection; track $index) {
+              <option [ngValue]="customerOption">{{ customerOption.company }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_equipment" jhiTranslate="jiotmsApp.trip.equipment">Equipment</label>
+          <select
+            class="form-control"
+            id="field_equipment"
+            data-cy="equipment"
+            name="equipment"
+            formControlName="equipment"
+            [compareWith]="compareEquipment"
+          >
+            <option [ngValue]="null"></option>
+            @for (equipmentOption of equipmentSharedCollection; track $index) {
+              <option [ngValue]="equipmentOption">{{ equipmentOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

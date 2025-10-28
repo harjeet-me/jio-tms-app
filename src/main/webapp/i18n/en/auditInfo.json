@@ -1,0 +1,53 @@
+{
+  "jiotmsApp": {
+    "auditInfo": {
+      "home": {
+        "title": "Audit Infos",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Audit Info",
+        "createOrEditLabel": "Create or edit a Audit Info",
+        "notFound": "No Audit Infos found"
+      },
+      "created": "A new Audit Info is created with identifier {{ param }}",
+      "updated": "A Audit Info is updated with identifier {{ param }}",
+      "deleted": "A Audit Info is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Audit Info {{ id }}?"
+      },
+      "detail": {
+        "title": "Audit Info"
+      },
+      "id": "ID",
+      "createdDate": "Created Date",
+      "createdBy": "Created By",
+      "lastModifiedDate": "Last Modified Date",
+      "lastModifiedBy": "Last Modified By",
+      "fileEnvelope": "File Envelope",
+      "fileSystem": "File System",
+      "email": "Email",
+      "conversation": "Conversation",
+      "message": "Message",
+      "dynamicData": "Dynamic Data",
+      "companyProfile": "Company Profile",
+      "customer": "Customer",
+      "trip": "Trip",
+      "invoice": "Invoice",
+      "payment": "Payment",
+      "invoiceItem": "Invoice Item",
+      "productItem": "Product Item",
+      "accountingProfile": "Accounting Profile",
+      "transaction": "Transaction",
+      "tripStop": "Trip Stop",
+      "equipment": "Equipment",
+      "insurance": "Insurance",
+      "contactList": "Contact List",
+      "contact": "Contact",
+      "driver": "Driver",
+      "carrier": "Carrier",
+      "location": "Location",
+      "shipper": "Shipper",
+      "consignee": "Consignee",
+      "report": "Report"
+    }
+  }
+}

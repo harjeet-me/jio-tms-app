@@ -1,0 +1,9 @@
+{
+  "jiotmsApp": {
+    "ToggleStatus": {
+      "null": "",
+      "ACTIVE": "ACTIVE",
+      "INACTIVE": "INACTIVE"
+    }
+  }
+}

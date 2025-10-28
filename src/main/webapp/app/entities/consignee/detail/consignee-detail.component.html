@@ -1,0 +1,112 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (consignee(); as consigneeRef) {
+      <div>
+        <h2 data-cy="consigneeDetailsHeading"><span jhiTranslate="jiotmsApp.consignee.detail.title">Consignee</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ consigneeRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.consignee.company">Company</span></dt>
+          <dd>
+            <span>{{ consigneeRef.company }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.consignee.address">Address</span></dt>
+          <dd>
+            <span>{{ consigneeRef.address }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.consignee.streetAddress">Street Address</span></dt>
+          <dd>
+            <span>{{ consigneeRef.streetAddress }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.consignee.city">City</span></dt>
+          <dd>
+            <span>{{ consigneeRef.city }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.consignee.stateProvince">State Province</span></dt>
+          <dd>
+            <span>{{ consigneeRef.stateProvince }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.consignee.country">Country</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.CountryEnum.' + (consigneeRef.country ?? 'null')">{{
+              { null: '', USA: 'USA', CANADA: 'CANADA', MEXICO: 'MEXICO' }[consigneeRef.country ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.consignee.postalCode">Postal Code</span></dt>
+          <dd>
+            <span>{{ consigneeRef.postalCode }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.consignee.email">Email</span></dt>
+          <dd>
+            <span>{{ consigneeRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.consignee.phoneNumber">Phone Number</span></dt>
+          <dd>
+            <span>{{ consigneeRef.phoneNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.consignee.dot">Dot</span></dt>
+          <dd>
+            <span>{{ consigneeRef.dot }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.consignee.mc">Mc</span></dt>
+          <dd>
+            <span>{{ consigneeRef.mc }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.consignee.taxId">Tax Id</span></dt>
+          <dd>
+            <span>{{ consigneeRef.taxId }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.consignee.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (consignee()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', consignee()!.dynamicData?.id, 'view']">{{ consigneeRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.consignee.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (consignee()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', consignee()!.auditInfo?.id, 'view']">{{ consigneeRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.consignee.discrim">Discrim</span></dt>
+          <dd>
+            @if (consignee()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', consignee()!.discrim?.id, 'view']">{{ consigneeRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.consignee.trip">Trip</span></dt>
+          <dd>
+            @if (consignee()!.trip) {
+              <div>
+                <a [routerLink]="['/trip', consignee()!.trip?.id, 'view']">{{ consigneeRef.trip?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/consignee', consigneeRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,229 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (carrier(); as carrierRef) {
+      <div>
+        <h2 data-cy="carrierDetailsHeading"><span jhiTranslate="jiotmsApp.carrier.detail.title">Carrier</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ carrierRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.company">Company</span></dt>
+          <dd>
+            <span>{{ carrierRef.company }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.firstName">First Name</span></dt>
+          <dd>
+            <span>{{ carrierRef.firstName }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.lastName">Last Name</span></dt>
+          <dd>
+            <span>{{ carrierRef.lastName }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.contactDesignation">Contact Designation</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.Designation.' + (carrierRef.contactDesignation ?? 'null')">{{
+              { null: '', MANAGER: 'MANAGER', ACCOUNTANT: 'ACCOUNTANT', OWNER: 'OWNER', DISPATCHER: 'DISPATCHER' }[
+                carrierRef.contactDesignation ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.email">Email</span></dt>
+          <dd>
+            <span>{{ carrierRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.phoneNumber">Phone Number</span></dt>
+          <dd>
+            <span>{{ carrierRef.phoneNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.phoneNumberExt">Phone Number Ext</span></dt>
+          <dd>
+            <span>{{ carrierRef.phoneNumberExt }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.preffredContactType">Preffred Contact Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.PreffredContactType.' + (carrierRef.preffredContactType ?? 'null')">{{
+              { null: '', PHONE: 'PHONE', EMAIL: 'EMAIL', FAX: 'FAX', MAIL: 'MAIL' }[carrierRef.preffredContactType ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.website">Website</span></dt>
+          <dd>
+            <span>{{ carrierRef.website }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.alternateContactPerson">Alternate Contact Person</span></dt>
+          <dd>
+            <span>{{ carrierRef.alternateContactPerson }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.alternateContactNumber">Alternate Contact Number</span></dt>
+          <dd>
+            <span>{{ carrierRef.alternateContactNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.alternatePhoneNumberExtention">Alternate Phone Number Extention</span></dt>
+          <dd>
+            <span>{{ carrierRef.alternatePhoneNumberExtention }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.alternateContactEmail">Alternate Contact Email</span></dt>
+          <dd>
+            <span>{{ carrierRef.alternateContactEmail }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.preferredContactTime">Preferred Contact Time</span></dt>
+          <dd>
+            <span>{{ carrierRef.preferredContactTime }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.fax">Fax</span></dt>
+          <dd>
+            <span>{{ carrierRef.fax }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.address">Address</span></dt>
+          <dd>
+            <span>{{ carrierRef.address }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.streetAddress">Street Address</span></dt>
+          <dd>
+            <span>{{ carrierRef.streetAddress }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.city">City</span></dt>
+          <dd>
+            <span>{{ carrierRef.city }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.stateProvince">State Province</span></dt>
+          <dd>
+            <span>{{ carrierRef.stateProvince }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.country">Country</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.CountryEnum.' + (carrierRef.country ?? 'null')">{{
+              { null: '', USA: 'USA', CANADA: 'CANADA', MEXICO: 'MEXICO' }[carrierRef.country ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.postalCode">Postal Code</span></dt>
+          <dd>
+            <span>{{ carrierRef.postalCode }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.dot">Dot</span></dt>
+          <dd>
+            <span>{{ carrierRef.dot }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.mc">Mc</span></dt>
+          <dd>
+            <span>{{ carrierRef.mc }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.taxId">Tax Id</span></dt>
+          <dd>
+            <span>{{ carrierRef.taxId }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.companyLogo">Company Logo</span></dt>
+          <dd>
+            @if (carrierRef.companyLogo) {
+              <div>
+                <a (click)="openFile(carrierRef.companyLogo ?? '', carrierRef.companyLogoContentType)">
+                  <img
+                    [src]="'data:' + carrierRef.companyLogoContentType + ';base64,' + carrierRef.companyLogo"
+                    style="max-width: 100%"
+                    alt="carrier"
+                  />
+                </a>
+                {{ carrierRef.companyLogoContentType }}, {{ byteSize(carrierRef.companyLogo ?? '') }}
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.customerSince">Customer Since</span></dt>
+          <dd>
+            <span>{{ carrierRef.customerSince | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.notes">Notes</span></dt>
+          <dd>
+            <span>{{ carrierRef.notes }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.contract">Contract</span></dt>
+          <dd>
+            <span>{{ carrierRef.contract }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.ToggleStatus.' + (carrierRef.status ?? 'null')">{{
+              { null: '', ACTIVE: 'ACTIVE', INACTIVE: 'INACTIVE' }[carrierRef.status ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.preffredCurrency">Preffred Currency</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.CURRENCY.' + (carrierRef.preffredCurrency ?? 'null')">{{
+              { null: '', USD: 'USD', CAD: 'CAD', INR: 'INR' }[carrierRef.preffredCurrency ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.payterms">Payterms</span></dt>
+          <dd>
+            <span>{{ carrierRef.payterms }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.timeZone">Time Zone</span></dt>
+          <dd>
+            <span>{{ carrierRef.timeZone | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (carrier()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', carrier()!.dynamicData?.id, 'view']">{{ carrierRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (carrier()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', carrier()!.auditInfo?.id, 'view']">{{ carrierRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.addressList">Address List</span></dt>
+          <dd>
+            @if (carrier()!.addressList) {
+              <div>
+                <a [routerLink]="['/address-list', carrier()!.addressList?.id, 'view']">{{ carrierRef.addressList?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.contactList">Contact List</span></dt>
+          <dd>
+            @if (carrier()!.contactList) {
+              <div>
+                <a [routerLink]="['/contact-list', carrier()!.contactList?.id, 'view']">{{ carrierRef.contactList?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.operInsurance">Oper Insurance</span></dt>
+          <dd>
+            @if (carrier()!.operInsurance) {
+              <div>
+                <a [routerLink]="['/insurance', carrier()!.operInsurance?.id, 'view']">{{ carrierRef.operInsurance?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.carrier.discrim">Discrim</span></dt>
+          <dd>
+            @if (carrier()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', carrier()!.discrim?.id, 'view']">{{ carrierRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/carrier', carrierRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

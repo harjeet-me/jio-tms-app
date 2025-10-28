@@ -1,0 +1,11 @@
+id;customer;from_date;to_date;remarks;invoice_report;invoice_report_content_type
+1;7314;2025-10-28;2025-10-28;mmm festival;../fake-data/blob/hipster.png;image/png
+2;383;2025-10-27;2025-10-28;too;../fake-data/blob/hipster.png;image/png
+3;7351;2025-10-27;2025-10-28;male practical alongside;../fake-data/blob/hipster.png;image/png
+4;6541;2025-10-28;2025-10-28;neat;../fake-data/blob/hipster.png;image/png
+5;25651;2025-10-28;2025-10-28;gadzooks;../fake-data/blob/hipster.png;image/png
+6;24155;2025-10-27;2025-10-28;assail;../fake-data/blob/hipster.png;image/png
+7;3985;2025-10-28;2025-10-28;bitterly yum harp;../fake-data/blob/hipster.png;image/png
+8;26684;2025-10-28;2025-10-28;however best-seller;../fake-data/blob/hipster.png;image/png
+9;9554;2025-10-28;2025-10-28;phew;../fake-data/blob/hipster.png;image/png
+10;23432;2025-10-28;2025-10-28;tenderly;../fake-data/blob/hipster.png;image/png

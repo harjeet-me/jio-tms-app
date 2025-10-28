@@ -1,0 +1,56 @@
+{
+  "annotations": {
+    "changelogDate": "20251028214938"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "reportType",
+      "fieldType": "ReportType",
+      "fieldValues": "INV_STMT_OF_CUSTOMER,TRIP_STMT_OF_CUSTOMER"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "fromDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "toDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "attachment",
+      "fieldType": "Blob"
+    },
+    {
+      "fieldName": "emailTo",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Report",
+  "relationships": [
+    {
+      "otherEntityName": "dynamicData",
+      "relationshipName": "dynamicData",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "auditInfo",
+      "relationshipName": "auditInfo",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "discrim",
+      "relationshipName": "discrim",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

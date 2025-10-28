@@ -1,0 +1,9 @@
+{
+  "jiotmsApp": {
+    "SelectStatus": {
+      "null": "",
+      "YES": "YES",
+      "NO": "NO"
+    }
+  }
+}

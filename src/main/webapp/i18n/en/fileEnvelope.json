@@ -1,0 +1,36 @@
+{
+  "jiotmsApp": {
+    "fileEnvelope": {
+      "home": {
+        "title": "File Envelopes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new File Envelope",
+        "createOrEditLabel": "Create or edit a File Envelope",
+        "notFound": "No File Envelopes found"
+      },
+      "created": "A new File Envelope is created with identifier {{ param }}",
+      "updated": "A File Envelope is updated with identifier {{ param }}",
+      "deleted": "A File Envelope is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete File Envelope {{ id }}?"
+      },
+      "detail": {
+        "title": "File Envelope"
+      },
+      "id": "ID",
+      "name": "Name",
+      "desc": "Desc",
+      "dynamicData": "Dynamic Data",
+      "auditInfo": "Audit Info",
+      "fileSystem": "File System",
+      "fileEnvelope": "File Envelope",
+      "discrim": "Discrim",
+      "owner": "Owner",
+      "email": "Email",
+      "customer": "Customer",
+      "trip": "Trip",
+      "invoice": "Invoice",
+      "driver": "Driver"
+    }
+  }
+}

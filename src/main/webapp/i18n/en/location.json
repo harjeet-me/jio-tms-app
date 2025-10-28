@@ -1,0 +1,40 @@
+{
+  "jiotmsApp": {
+    "location": {
+      "home": {
+        "title": "Locations",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Location",
+        "createOrEditLabel": "Create or edit a Location",
+        "notFound": "No Locations found"
+      },
+      "created": "A new Location is created with identifier {{ param }}",
+      "updated": "A Location is updated with identifier {{ param }}",
+      "deleted": "A Location is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Location {{ id }}?"
+      },
+      "detail": {
+        "title": "Location"
+      },
+      "id": "ID",
+      "company": "Company",
+      "address": "Address",
+      "streetAddress": "Street Address",
+      "city": "City",
+      "stateProvince": "State Province",
+      "country": "Country",
+      "postalCode": "Postal Code",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "addressType": "Address Type",
+      "validFor": "Valid For",
+      "dynamicData": "Dynamic Data",
+      "auditInfo": "Audit Info",
+      "trippick": "Trippick",
+      "tripdrop": "Tripdrop",
+      "discrim": "Discrim",
+      "addressList": "Address List"
+    }
+  }
+}

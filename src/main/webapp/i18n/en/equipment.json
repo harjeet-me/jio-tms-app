@@ -1,0 +1,41 @@
+{
+  "jiotmsApp": {
+    "equipment": {
+      "home": {
+        "title": "Equipment",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Equipment",
+        "createOrEditLabel": "Create or edit a Equipment",
+        "notFound": "No Equipment found"
+      },
+      "created": "A new Equipment is created with identifier {{ param }}",
+      "updated": "A Equipment is updated with identifier {{ param }}",
+      "deleted": "A Equipment is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Equipment {{ id }}?"
+      },
+      "detail": {
+        "title": "Equipment"
+      },
+      "id": "ID",
+      "enumber": "Enumber",
+      "type": "Type",
+      "ownershiptype": "Ownershiptype",
+      "status": "Status",
+      "vin": "Vin",
+      "make": "Make",
+      "model": "Model",
+      "description": "Description",
+      "year": "Year",
+      "yearPurchased": "Year Purchased",
+      "licensePlateNumber": "License Plate Number",
+      "licensePlateExp": "License Plate Exp",
+      "inspectionStickerExp": "Inspection Sticker Exp",
+      "dynamicData": "Dynamic Data",
+      "auditInfo": "Audit Info",
+      "insurance": "Insurance",
+      "trip": "Trip",
+      "discrim": "Discrim"
+    }
+  }
+}

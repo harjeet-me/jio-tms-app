@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Driver.
+    -->
+    <changeSet id="20251028214931-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="dynamic_data_id"
+                                 baseTableName="driver"
+                                 constraintName="fk_driver__dynamic_data_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="dynamic_data"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="audit_info_id"
+                                 baseTableName="driver"
+                                 constraintName="fk_driver__audit_info_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="audit_info"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="files_id"
+                                 baseTableName="driver"
+                                 constraintName="fk_driver__files_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="file_envelope"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="conversation_id"
+                                 baseTableName="driver"
+                                 constraintName="fk_driver__conversation_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="conversation"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="discrim_id"
+                                 baseTableName="driver"
+                                 constraintName="fk_driver__discrim_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="discrim"
+                                 />
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,51 @@
+{
+  "jiotmsApp": {
+    "dynamicData": {
+      "home": {
+        "title": "Dynamic Data",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Dynamic Data",
+        "createOrEditLabel": "Create or edit a Dynamic Data",
+        "notFound": "No Dynamic Data found"
+      },
+      "created": "A new Dynamic Data is created with identifier {{ param }}",
+      "updated": "A Dynamic Data is updated with identifier {{ param }}",
+      "deleted": "A Dynamic Data is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Dynamic Data {{ id }}?"
+      },
+      "detail": {
+        "title": "Dynamic Data"
+      },
+      "id": "ID",
+      "desc": "Desc",
+      "auditInfo": "Audit Info",
+      "dynamicObject": "Dynamic Object",
+      "discrim": "Discrim",
+      "fileEnvelope": "File Envelope",
+      "fileSystem": "File System",
+      "email": "Email",
+      "conversation": "Conversation",
+      "companyProfile": "Company Profile",
+      "customer": "Customer",
+      "trip": "Trip",
+      "invoice": "Invoice",
+      "payment": "Payment",
+      "invoiceItem": "Invoice Item",
+      "productItem": "Product Item",
+      "accountingProfile": "Accounting Profile",
+      "transaction": "Transaction",
+      "tripStop": "Trip Stop",
+      "equipment": "Equipment",
+      "insurance": "Insurance",
+      "contactList": "Contact List",
+      "contact": "Contact",
+      "driver": "Driver",
+      "carrier": "Carrier",
+      "location": "Location",
+      "shipper": "Shipper",
+      "consignee": "Consignee",
+      "report": "Report"
+    }
+  }
+}

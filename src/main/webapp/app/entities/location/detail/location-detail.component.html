@@ -1,0 +1,108 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (location(); as locationRef) {
+      <div>
+        <h2 data-cy="locationDetailsHeading"><span jhiTranslate="jiotmsApp.location.detail.title">Location</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ locationRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.location.company">Company</span></dt>
+          <dd>
+            <span>{{ locationRef.company }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.location.address">Address</span></dt>
+          <dd>
+            <span>{{ locationRef.address }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.location.streetAddress">Street Address</span></dt>
+          <dd>
+            <span>{{ locationRef.streetAddress }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.location.city">City</span></dt>
+          <dd>
+            <span>{{ locationRef.city }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.location.stateProvince">State Province</span></dt>
+          <dd>
+            <span>{{ locationRef.stateProvince }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.location.country">Country</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.CountryEnum.' + (locationRef.country ?? 'null')">{{
+              { null: '', USA: 'USA', CANADA: 'CANADA', MEXICO: 'MEXICO' }[locationRef.country ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.location.postalCode">Postal Code</span></dt>
+          <dd>
+            <span>{{ locationRef.postalCode }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.location.latitude">Latitude</span></dt>
+          <dd>
+            <span>{{ locationRef.latitude }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.location.longitude">Longitude</span></dt>
+          <dd>
+            <span>{{ locationRef.longitude }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.location.addressType">Address Type</span></dt>
+          <dd>
+            <span>{{ locationRef.addressType }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.location.validFor">Valid For</span></dt>
+          <dd>
+            <span>{{ locationRef.validFor }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.location.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (location()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', location()!.dynamicData?.id, 'view']">{{ locationRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.location.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (location()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', location()!.auditInfo?.id, 'view']">{{ locationRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.location.discrim">Discrim</span></dt>
+          <dd>
+            @if (location()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', location()!.discrim?.id, 'view']">{{ locationRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.location.addressList">Address List</span></dt>
+          <dd>
+            @if (location()!.addressList) {
+              <div>
+                <a [routerLink]="['/address-list', location()!.addressList?.id, 'view']">{{ locationRef.addressList?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/location', locationRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

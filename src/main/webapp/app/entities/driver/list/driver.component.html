@@ -1,0 +1,273 @@
+<div>
+  <h2 id="page-heading" data-cy="DriverHeading">
+    <span jhiTranslate="jiotmsApp.driver.home.title">Drivers</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="jiotmsApp.driver.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-driver"
+        [routerLink]="['/driver/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jiotmsApp.driver.home.createLabel">Create a new Driver</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (drivers().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jiotmsApp.driver.home.notFound">No Drivers found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="company">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.company">Company</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="firstName">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.firstName">First Name</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastName">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.lastName">Last Name</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="email">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.email">Email</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="phoneNumber">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.phoneNumber">Phone Number</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="licenceNumber">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.licenceNumber">Licence Number</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dob">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.dob">Dob</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="companyJoinedOn">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.companyJoinedOn">Company Joined On</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="companyLeftOn">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.companyLeftOn">Company Left On</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="image">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.image">Image</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="licenceImage">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.licenceImage">Licence Image</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="remarks">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.remarks">Remarks</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="contractDoc">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.contractDoc">Contract Doc</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dynamicData.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.dynamicData">Dynamic Data</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="auditInfo.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.auditInfo">Audit Info</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="files.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.files">Files</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="conversation.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.conversation">Conversation</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="discrim.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.driver.discrim">Discrim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (driver of drivers(); track trackId(driver)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/driver', driver.id, 'view']">{{ driver.id }}</a>
+              </td>
+              <td>{{ driver.company }}</td>
+              <td>{{ driver.firstName }}</td>
+              <td>{{ driver.lastName }}</td>
+              <td>{{ driver.email }}</td>
+              <td>{{ driver.phoneNumber }}</td>
+              <td>{{ driver.licenceNumber }}</td>
+              <td>{{ driver.dob | formatMediumDate }}</td>
+              <td>{{ driver.companyJoinedOn | formatMediumDate }}</td>
+              <td>{{ driver.companyLeftOn | formatMediumDate }}</td>
+              <td>
+                @if (driver.image) {
+                  <a (click)="openFile(driver.image, driver.imageContentType)">
+                    <img [src]="'data:' + driver.imageContentType + ';base64,' + driver.image" style="max-height: 30px" alt="driver" />
+                  </a>
+                  <span>{{ driver.imageContentType }}, {{ byteSize(driver.image) }}</span>
+                }
+              </td>
+              <td>
+                @if (driver.licenceImage) {
+                  <a (click)="openFile(driver.licenceImage, driver.licenceImageContentType)">
+                    <img
+                      [src]="'data:' + driver.licenceImageContentType + ';base64,' + driver.licenceImage"
+                      style="max-height: 30px"
+                      alt="driver"
+                    />
+                  </a>
+                  <span>{{ driver.licenceImageContentType }}, {{ byteSize(driver.licenceImage) }}</span>
+                }
+              </td>
+              <td>{{ driver.remarks }}</td>
+              <td>{{ driver.contractDoc }}</td>
+              <td [jhiTranslate]="'jiotmsApp.ToggleStatus.' + (driver.status ?? 'null')">
+                {{ { null: '', ACTIVE: 'ACTIVE', INACTIVE: 'INACTIVE' }[driver.status ?? 'null'] }}
+              </td>
+              <td>
+                @if (driver.dynamicData) {
+                  <div>
+                    <a [routerLink]="['/dynamic-data', driver.dynamicData.id, 'view']">{{ driver.dynamicData.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (driver.auditInfo) {
+                  <div>
+                    <a [routerLink]="['/audit-info', driver.auditInfo.id, 'view']">{{ driver.auditInfo.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (driver.files) {
+                  <div>
+                    <a [routerLink]="['/file-envelope', driver.files.id, 'view']">{{ driver.files.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (driver.conversation) {
+                  <div>
+                    <a [routerLink]="['/conversation', driver.conversation.id, 'view']">{{ driver.conversation.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (driver.discrim) {
+                  <div>
+                    <a [routerLink]="['/discrim', driver.discrim.id, 'view']">{{ driver.discrim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/driver', driver.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/driver', driver.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(driver)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

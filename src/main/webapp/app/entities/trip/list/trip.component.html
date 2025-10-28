@@ -1,0 +1,410 @@
+<div>
+  <h2 id="page-heading" data-cy="TripHeading">
+    <span jhiTranslate="jiotmsApp.trip.home.title">Trips</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="jiotmsApp.trip.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-trip"
+        [routerLink]="['/trip/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jiotmsApp.trip.home.createLabel">Create a new Trip</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (trips().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jiotmsApp.trip.home.notFound">No Trips found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="customTripNumber">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.customTripNumber">Custom Trip Number</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="description">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.description">Description</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="shipmentNumber">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.shipmentNumber">Shipment Number</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="orderNumber">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.orderNumber">Order Number</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="weight">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.weight">Weight</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="loadValue">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.loadValue">Load Value</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="bol">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.bol">Bol</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="currentLocation">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.currentLocation">Current Location</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="detention">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.detention">Detention</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="chasisInTime">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.chasisInTime">Chasis In Time</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="hazmat">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.hazmat">Hazmat</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="refrigerated">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.refrigerated">Refrigerated</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="liftgate">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.liftgate">Liftgate</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="recievedBy">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.recievedBy">Recieved By</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="coveredBy">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.coveredBy">Covered By</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="loadType">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.loadType">Load Type</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="containerSize">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.containerSize">Container Size</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="noOfContainer">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.noOfContainer">No Of Container</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="comments">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.comments">Comments</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="autoGenerateInvoice">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.autoGenerateInvoice">Auto Generate Invoice</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dynamicData.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.dynamicData">Dynamic Data</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="auditInfo.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.auditInfo">Audit Info</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="commodity.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.commodity">Commodity</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="conversation.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.conversation">Conversation</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="files.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.files">Files</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="discrim.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.discrim">Discrim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="carrier.company">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.carrier">Carrier</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="customer.company">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.customer">Customer</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="equipment.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.trip.equipment">Equipment</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (trip of trips(); track trackId(trip)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/trip', trip.id, 'view']">{{ trip.id }}</a>
+              </td>
+              <td>{{ trip.customTripNumber }}</td>
+              <td>{{ trip.description }}</td>
+              <td>{{ trip.shipmentNumber }}</td>
+              <td>{{ trip.orderNumber }}</td>
+              <td>{{ trip.weight }}</td>
+              <td>{{ trip.loadValue }}</td>
+              <td>{{ trip.bol }}</td>
+              <td>{{ trip.currentLocation }}</td>
+              <td [jhiTranslate]="'jiotmsApp.StatusEnum.' + (trip.status ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    NEW: 'NEW',
+                    QUOTE: 'QUOTE',
+                    BOOKED: 'BOOKED',
+                    IN_TRANSIT: 'IN_TRANSIT',
+                    DELIVERED: 'DELIVERED',
+                    INVOICED: 'INVOICED',
+                    PAID: 'PAID',
+                  }[trip.status ?? 'null']
+                }}
+              </td>
+              <td>{{ trip.detention }}</td>
+              <td>{{ trip.chasisInTime | formatMediumDatetime }}</td>
+              <td>{{ trip.hazmat }}</td>
+              <td>{{ trip.refrigerated }}</td>
+              <td>{{ trip.liftgate }}</td>
+              <td>{{ trip.recievedBy }}</td>
+              <td [jhiTranslate]="'jiotmsApp.COVEREDBY.' + (trip.coveredBy ?? 'null')">
+                {{ { null: '', CompanyDriver: 'CompanyDriver', OwnerOperator: 'OwnerOperator' }[trip.coveredBy ?? 'null'] }}
+              </td>
+              <td [jhiTranslate]="'jiotmsApp.LoadType.' + (trip.loadType ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    REEFER: 'REEFER',
+                    FLATBED: 'FLATBED',
+                    LTL: 'LTL',
+                    DRYVAN: 'DRYVAN',
+                    FLAT_DECK: 'FLAT_DECK',
+                    CONTAINER: 'CONTAINER',
+                    POWERONLY: 'POWERONLY',
+                  }[trip.loadType ?? 'null']
+                }}
+              </td>
+              <td [jhiTranslate]="'jiotmsApp.SizeEnum.' + (trip.containerSize ?? 'null')">
+                {{ { null: '', C53: 'C53', C43: 'C43', C20: 'C20' }[trip.containerSize ?? 'null'] }}
+              </td>
+              <td>{{ trip.noOfContainer }}</td>
+              <td>{{ trip.comments }}</td>
+              <td>{{ trip.autoGenerateInvoice }}</td>
+              <td>
+                @if (trip.dynamicData) {
+                  <div>
+                    <a [routerLink]="['/dynamic-data', trip.dynamicData.id, 'view']">{{ trip.dynamicData.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (trip.auditInfo) {
+                  <div>
+                    <a [routerLink]="['/audit-info', trip.auditInfo.id, 'view']">{{ trip.auditInfo.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (trip.commodity) {
+                  <div>
+                    <a [routerLink]="['/commodity', trip.commodity.id, 'view']">{{ trip.commodity.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (trip.conversation) {
+                  <div>
+                    <a [routerLink]="['/conversation', trip.conversation.id, 'view']">{{ trip.conversation.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (trip.files) {
+                  <div>
+                    <a [routerLink]="['/file-envelope', trip.files.id, 'view']">{{ trip.files.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (trip.discrim) {
+                  <div>
+                    <a [routerLink]="['/discrim', trip.discrim.id, 'view']">{{ trip.discrim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (trip.carrier) {
+                  <div>
+                    <a [routerLink]="['/carrier', trip.carrier.id, 'view']">{{ trip.carrier.company }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (trip.customer) {
+                  <div>
+                    <a [routerLink]="['/customer', trip.customer.id, 'view']">{{ trip.customer.company }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (trip.equipment) {
+                  <div>
+                    <a [routerLink]="['/equipment', trip.equipment.id, 'view']">{{ trip.equipment.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/trip', trip.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/trip', trip.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(trip)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (trips().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,480 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-customer-heading" data-cy="CustomerCreateUpdateHeading" jhiTranslate="jiotmsApp.customer.home.createOrEditLabel">
+        Create or edit a Customer
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jiotmsApp.customer.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_company" jhiTranslate="jiotmsApp.customer.company">Company</label>
+          <input type="text" class="form-control" name="company" id="field_company" data-cy="company" formControlName="company" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_firstName" jhiTranslate="jiotmsApp.customer.firstName">First Name</label>
+          <input type="text" class="form-control" name="firstName" id="field_firstName" data-cy="firstName" formControlName="firstName" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_lastName" jhiTranslate="jiotmsApp.customer.lastName">Last Name</label>
+          <input type="text" class="form-control" name="lastName" id="field_lastName" data-cy="lastName" formControlName="lastName" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_designation" jhiTranslate="jiotmsApp.customer.designation">Designation</label>
+          <select class="form-control" name="designation" formControlName="designation" id="field_designation" data-cy="designation">
+            <option [ngValue]="null">{{ 'jiotmsApp.Designation.null' | translate }}</option>
+            @for (designation of designationValues; track $index) {
+              <option [value]="designation">{{ 'jiotmsApp.Designation.' + designation | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_email" jhiTranslate="jiotmsApp.customer.email">Email</label>
+          <input type="text" class="form-control" name="email" id="field_email" data-cy="email" formControlName="email" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_website" jhiTranslate="jiotmsApp.customer.website">Website</label>
+          <input type="text" class="form-control" name="website" id="field_website" data-cy="website" formControlName="website" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_phoneNumber" jhiTranslate="jiotmsApp.customer.phoneNumber">Phone Number</label>
+          <input
+            type="number"
+            class="form-control"
+            name="phoneNumber"
+            id="field_phoneNumber"
+            data-cy="phoneNumber"
+            formControlName="phoneNumber"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_phoneNumberExt" jhiTranslate="jiotmsApp.customer.phoneNumberExt">Phone Number Ext</label>
+          <input
+            type="number"
+            class="form-control"
+            name="phoneNumberExt"
+            id="field_phoneNumberExt"
+            data-cy="phoneNumberExt"
+            formControlName="phoneNumberExt"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_preffredContactType" jhiTranslate="jiotmsApp.customer.preffredContactType"
+            >Preffred Contact Type</label
+          >
+          <select
+            class="form-control"
+            name="preffredContactType"
+            formControlName="preffredContactType"
+            id="field_preffredContactType"
+            data-cy="preffredContactType"
+          >
+            <option [ngValue]="null">{{ 'jiotmsApp.PreffredContactType.null' | translate }}</option>
+            @for (preffredContactType of preffredContactTypeValues; track $index) {
+              <option [value]="preffredContactType">{{ 'jiotmsApp.PreffredContactType.' + preffredContactType | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_fax" jhiTranslate="jiotmsApp.customer.fax">Fax</label>
+          <input type="number" class="form-control" name="fax" id="field_fax" data-cy="fax" formControlName="fax" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_address" jhiTranslate="jiotmsApp.customer.address">Address</label>
+          <input type="text" class="form-control" name="address" id="field_address" data-cy="address" formControlName="address" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_streetAddress" jhiTranslate="jiotmsApp.customer.streetAddress">Street Address</label>
+          <input
+            type="text"
+            class="form-control"
+            name="streetAddress"
+            id="field_streetAddress"
+            data-cy="streetAddress"
+            formControlName="streetAddress"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_city" jhiTranslate="jiotmsApp.customer.city">City</label>
+          <input type="text" class="form-control" name="city" id="field_city" data-cy="city" formControlName="city" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_stateProvince" jhiTranslate="jiotmsApp.customer.stateProvince">State Province</label>
+          <input
+            type="text"
+            class="form-control"
+            name="stateProvince"
+            id="field_stateProvince"
+            data-cy="stateProvince"
+            formControlName="stateProvince"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_country" jhiTranslate="jiotmsApp.customer.country">Country</label>
+          <select class="form-control" name="country" formControlName="country" id="field_country" data-cy="country">
+            <option [ngValue]="null">{{ 'jiotmsApp.CountryEnum.null' | translate }}</option>
+            @for (countryEnum of countryEnumValues; track $index) {
+              <option [value]="countryEnum">{{ 'jiotmsApp.CountryEnum.' + countryEnum | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_postalCode" jhiTranslate="jiotmsApp.customer.postalCode">Postal Code</label>
+          <input
+            type="text"
+            class="form-control"
+            name="postalCode"
+            id="field_postalCode"
+            data-cy="postalCode"
+            formControlName="postalCode"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dot" jhiTranslate="jiotmsApp.customer.dot">Dot</label>
+          <input type="text" class="form-control" name="dot" id="field_dot" data-cy="dot" formControlName="dot" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_mc" jhiTranslate="jiotmsApp.customer.mc">Mc</label>
+          <input type="number" class="form-control" name="mc" id="field_mc" data-cy="mc" formControlName="mc" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_taxId" jhiTranslate="jiotmsApp.customer.taxId">Tax Id</label>
+          <input type="text" class="form-control" name="taxId" id="field_taxId" data-cy="taxId" formControlName="taxId" />
+        </div>
+
+        @let companyLogoRef = editForm.get('companyLogo')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_companyLogo" jhiTranslate="jiotmsApp.customer.companyLogo">Company Logo</label>
+          <div>
+            @if (companyLogoRef.value) {
+              <img
+                [src]="'data:' + editForm.get('companyLogoContentType')!.value + ';base64,' + companyLogoRef.value"
+                style="max-height: 100px"
+                alt="customer"
+              />
+            }
+            @if (companyLogoRef.value) {
+              <div class="form-text text-danger clearfix">
+                <span class="pull-start">{{ editForm.get('companyLogoContentType')!.value }}, {{ byteSize(companyLogoRef.value!) }}</span>
+                <button
+                  type="button"
+                  (click)="clearInputImage('companyLogo', 'companyLogoContentType', 'file_companyLogo')"
+                  class="btn btn-secondary btn-xs pull-end"
+                >
+                  <fa-icon icon="times"></fa-icon>
+                </button>
+              </div>
+            }
+            <input
+              type="file"
+              id="file_companyLogo"
+              data-cy="companyLogo"
+              (change)="setFileData($event, 'companyLogo', true)"
+              accept="image/*"
+              jhiTranslate="entity.action.addimage"
+            />
+          </div>
+          <input
+            type="hidden"
+            class="form-control"
+            name="companyLogo"
+            id="field_companyLogo"
+            data-cy="companyLogo"
+            formControlName="companyLogo"
+          />
+          <input
+            type="hidden"
+            class="form-control"
+            name="companyLogoContentType"
+            id="field_companyLogoContentType"
+            formControlName="companyLogoContentType"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_customerSince" jhiTranslate="jiotmsApp.customer.customerSince">Customer Since</label>
+          <div class="input-group">
+            <input
+              id="field_customerSince"
+              data-cy="customerSince"
+              type="text"
+              class="form-control"
+              name="customerSince"
+              ngbDatepicker
+              #customerSinceDp="ngbDatepicker"
+              formControlName="customerSince"
+            />
+            <button type="button" class="btn btn-secondary" (click)="customerSinceDp.toggle()">
+              <fa-icon icon="calendar-alt"></fa-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_notes" jhiTranslate="jiotmsApp.customer.notes">Notes</label>
+          <input type="text" class="form-control" name="notes" id="field_notes" data-cy="notes" formControlName="notes" />
+        </div>
+
+        @let contractRef = editForm.get('contract')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_contract" jhiTranslate="jiotmsApp.customer.contract">Contract</label>
+          <div>
+            @if (contractRef.value) {
+              <div class="form-text text-danger clearfix">
+                <span class="pull-start">{{ editForm.get('contractContentType')!.value }}, {{ byteSize(contractRef.value!) }}</span>
+                <button
+                  type="button"
+                  (click)="editForm.patchValue({ contract: undefined, contractContentType: undefined })"
+                  class="btn btn-secondary btn-xs pull-end"
+                >
+                  <fa-icon icon="times"></fa-icon>
+                </button>
+              </div>
+            }
+            <input
+              type="file"
+              id="file_contract"
+              data-cy="contract"
+              (change)="setFileData($event, 'contract', false)"
+              jhiTranslate="entity.action.addblob"
+            />
+          </div>
+          <input type="hidden" class="form-control" name="contract" id="field_contract" data-cy="contract" formControlName="contract" />
+          <input
+            type="hidden"
+            class="form-control"
+            name="contractContentType"
+            id="field_contractContentType"
+            formControlName="contractContentType"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_status" jhiTranslate="jiotmsApp.customer.status">Status</label>
+          <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+            <option [ngValue]="null">{{ 'jiotmsApp.ToggleStatus.null' | translate }}</option>
+            @for (toggleStatus of toggleStatusValues; track $index) {
+              <option [value]="toggleStatus">{{ 'jiotmsApp.ToggleStatus.' + toggleStatus | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_preffredCurrency" jhiTranslate="jiotmsApp.customer.preffredCurrency"
+            >Preffred Currency</label
+          >
+          <select
+            class="form-control"
+            name="preffredCurrency"
+            formControlName="preffredCurrency"
+            id="field_preffredCurrency"
+            data-cy="preffredCurrency"
+          >
+            <option [ngValue]="null">{{ 'jiotmsApp.CURRENCY.null' | translate }}</option>
+            @for (cURRENCY of cURRENCYValues; track $index) {
+              <option [value]="cURRENCY">{{ 'jiotmsApp.CURRENCY.' + cURRENCY | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_payterms" jhiTranslate="jiotmsApp.customer.payterms">Payterms</label>
+          <input type="text" class="form-control" name="payterms" id="field_payterms" data-cy="payterms" formControlName="payterms" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_timeZone" jhiTranslate="jiotmsApp.customer.timeZone">Time Zone</label>
+          <div class="d-flex">
+            <input
+              id="field_timeZone"
+              data-cy="timeZone"
+              type="datetime-local"
+              class="form-control"
+              name="timeZone"
+              formControlName="timeZone"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dynamicData" jhiTranslate="jiotmsApp.customer.dynamicData">Dynamic Data</label>
+          <select
+            class="form-control"
+            id="field_dynamicData"
+            data-cy="dynamicData"
+            name="dynamicData"
+            formControlName="dynamicData"
+            [compareWith]="compareDynamicData"
+          >
+            <option [ngValue]="null"></option>
+            @for (dynamicDataOption of dynamicDataCollection; track $index) {
+              <option [ngValue]="dynamicDataOption">{{ dynamicDataOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_auditInfo" jhiTranslate="jiotmsApp.customer.auditInfo">Audit Info</label>
+          <select
+            class="form-control"
+            id="field_auditInfo"
+            data-cy="auditInfo"
+            name="auditInfo"
+            formControlName="auditInfo"
+            [compareWith]="compareAuditInfo"
+          >
+            <option [ngValue]="null"></option>
+            @for (auditInfoOption of auditInfosCollection; track $index) {
+              <option [ngValue]="auditInfoOption">{{ auditInfoOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_addressList" jhiTranslate="jiotmsApp.customer.addressList">Address List</label>
+          <select
+            class="form-control"
+            id="field_addressList"
+            data-cy="addressList"
+            name="addressList"
+            formControlName="addressList"
+            [compareWith]="compareAddressList"
+          >
+            <option [ngValue]="null"></option>
+            @for (addressListOption of addressListsCollection; track $index) {
+              <option [ngValue]="addressListOption">{{ addressListOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_contactList" jhiTranslate="jiotmsApp.customer.contactList">Contact List</label>
+          <select
+            class="form-control"
+            id="field_contactList"
+            data-cy="contactList"
+            name="contactList"
+            formControlName="contactList"
+            [compareWith]="compareContactList"
+          >
+            <option [ngValue]="null"></option>
+            @for (contactListOption of contactListsCollection; track $index) {
+              <option [ngValue]="contactListOption">{{ contactListOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_conversation" jhiTranslate="jiotmsApp.customer.conversation">Conversation</label>
+          <select
+            class="form-control"
+            id="field_conversation"
+            data-cy="conversation"
+            name="conversation"
+            formControlName="conversation"
+            [compareWith]="compareConversation"
+          >
+            <option [ngValue]="null"></option>
+            @for (conversationOption of conversationsCollection; track $index) {
+              <option [ngValue]="conversationOption">{{ conversationOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_files" jhiTranslate="jiotmsApp.customer.files">Files</label>
+          <select
+            class="form-control"
+            id="field_files"
+            data-cy="files"
+            name="files"
+            formControlName="files"
+            [compareWith]="compareFileEnvelope"
+          >
+            <option [ngValue]="null"></option>
+            @for (fileEnvelopeOption of filesCollection; track $index) {
+              <option [ngValue]="fileEnvelopeOption">{{ fileEnvelopeOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_discrim" jhiTranslate="jiotmsApp.customer.discrim">Discrim</label>
+          <select
+            class="form-control"
+            id="field_discrim"
+            data-cy="discrim"
+            name="discrim"
+            formControlName="discrim"
+            [compareWith]="compareDiscrim"
+          >
+            <option [ngValue]="null"></option>
+            @for (discrimOption of discrimsSharedCollection; track $index) {
+              <option [ngValue]="discrimOption">{{ discrimOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="field_charges" jhiTranslate="jiotmsApp.customer.charge">Charge</label>
+          <select
+            class="form-control"
+            id="field_charges"
+            data-cy="charge"
+            multiple
+            name="charges"
+            formControlName="charges"
+            [compareWith]="compareProductItem"
+          >
+            @for (productItemOption of productItemsSharedCollection; track $index) {
+              <option [ngValue]="productItemOption">{{ productItemOption.itemName }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

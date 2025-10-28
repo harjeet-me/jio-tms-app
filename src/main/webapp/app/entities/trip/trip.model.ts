@@ -1,0 +1,50 @@
+import dayjs from 'dayjs/esm';
+import { IDynamicData } from 'app/entities/dynamic-data/dynamic-data.model';
+import { IAuditInfo } from 'app/entities/audit-info/audit-info.model';
+import { ICommodity } from 'app/entities/commodity/commodity.model';
+import { IConversation } from 'app/entities/conversation/conversation.model';
+import { IFileEnvelope } from 'app/entities/file-envelope/file-envelope.model';
+import { IDiscrim } from 'app/entities/discrim/discrim.model';
+import { ICarrier } from 'app/entities/carrier/carrier.model';
+import { ICustomer } from 'app/entities/customer/customer.model';
+import { IEquipment } from 'app/entities/equipment/equipment.model';
+import { StatusEnum } from 'app/entities/enumerations/status-enum.model';
+import { COVEREDBY } from 'app/entities/enumerations/coveredby.model';
+import { LoadType } from 'app/entities/enumerations/load-type.model';
+import { SizeEnum } from 'app/entities/enumerations/size-enum.model';
+
+export interface ITrip {
+  id: number;
+  customTripNumber?: string | null;
+  description?: string | null;
+  shipmentNumber?: string | null;
+  orderNumber?: string | null;
+  weight?: number | null;
+  loadValue?: number | null;
+  bol?: string | null;
+  currentLocation?: string | null;
+  status?: keyof typeof StatusEnum | null;
+  detention?: number | null;
+  chasisInTime?: dayjs.Dayjs | null;
+  hazmat?: boolean | null;
+  refrigerated?: boolean | null;
+  liftgate?: boolean | null;
+  recievedBy?: string | null;
+  coveredBy?: keyof typeof COVEREDBY | null;
+  loadType?: keyof typeof LoadType | null;
+  containerSize?: keyof typeof SizeEnum | null;
+  noOfContainer?: number | null;
+  comments?: string | null;
+  autoGenerateInvoice?: boolean | null;
+  dynamicData?: IDynamicData | null;
+  auditInfo?: IAuditInfo | null;
+  commodity?: ICommodity | null;
+  conversation?: IConversation | null;
+  files?: IFileEnvelope | null;
+  discrim?: IDiscrim | null;
+  carrier?: ICarrier | null;
+  customer?: ICustomer | null;
+  equipment?: IEquipment | null;
+}
+
+export type NewTrip = Omit<ITrip, 'id'> & { id: null };

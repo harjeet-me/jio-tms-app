@@ -1,0 +1,11 @@
+{
+  "annotations": {
+    "changelogDate": "20251028214925"
+  },
+  "applications": "*",
+  "fields": [],
+  "name": "TripStopList",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

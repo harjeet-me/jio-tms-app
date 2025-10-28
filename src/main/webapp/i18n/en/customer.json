@@ -1,0 +1,61 @@
+{
+  "jiotmsApp": {
+    "customer": {
+      "home": {
+        "title": "Customers",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Customer",
+        "createOrEditLabel": "Create or edit a Customer",
+        "notFound": "No Customers found"
+      },
+      "created": "A new Customer is created with identifier {{ param }}",
+      "updated": "A Customer is updated with identifier {{ param }}",
+      "deleted": "A Customer is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Customer {{ id }}?"
+      },
+      "detail": {
+        "title": "Customer"
+      },
+      "id": "ID",
+      "company": "Company",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "designation": "Designation",
+      "email": "Email",
+      "website": "Website",
+      "phoneNumber": "Phone Number",
+      "phoneNumberExt": "Phone Number Ext",
+      "preffredContactType": "Preffred Contact Type",
+      "fax": "Fax",
+      "address": "Address",
+      "streetAddress": "Street Address",
+      "city": "City",
+      "stateProvince": "State Province",
+      "country": "Country",
+      "postalCode": "Postal Code",
+      "dot": "Dot",
+      "mc": "Mc",
+      "taxId": "Tax Id",
+      "companyLogo": "Company Logo",
+      "customerSince": "Customer Since",
+      "notes": "Notes",
+      "contract": "Contract",
+      "status": "Status",
+      "preffredCurrency": "Preffred Currency",
+      "payterms": "Payterms",
+      "timeZone": "Time Zone",
+      "dynamicData": "Dynamic Data",
+      "auditInfo": "Audit Info",
+      "addressList": "Address List",
+      "contactList": "Contact List",
+      "conversation": "Conversation",
+      "files": "Files",
+      "loadOrder": "Load Order",
+      "invoice": "Invoice",
+      "payment": "Payment",
+      "discrim": "Discrim",
+      "charge": "Charge"
+    }
+  }
+}

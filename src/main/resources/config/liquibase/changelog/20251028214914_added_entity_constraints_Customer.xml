@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Customer.
+    -->
+    <changeSet id="20251028214914-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="dynamic_data_id"
+                                 baseTableName="customer"
+                                 constraintName="fk_customer__dynamic_data_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="dynamic_data"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="audit_info_id"
+                                 baseTableName="customer"
+                                 constraintName="fk_customer__audit_info_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="audit_info"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="address_list_id"
+                                 baseTableName="customer"
+                                 constraintName="fk_customer__address_list_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="address_list"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="contact_list_id"
+                                 baseTableName="customer"
+                                 constraintName="fk_customer__contact_list_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="contact_list"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="conversation_id"
+                                 baseTableName="customer"
+                                 constraintName="fk_customer__conversation_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="conversation"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="files_id"
+                                 baseTableName="customer"
+                                 constraintName="fk_customer__files_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="file_envelope"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="discrim_id"
+                                 baseTableName="customer"
+                                 constraintName="fk_customer__discrim_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="discrim"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="customer_id"
+                                 baseTableName="rel_customer__charge"
+                                 constraintName="fk_rel_customer__charge__customer_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="customer"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="charge_id"
+                                 baseTableName="rel_customer__charge"
+                                 constraintName="fk_rel_customer__charge__charge_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="product_item"
+                                 />
+    </changeSet>
+</databaseChangeLog>

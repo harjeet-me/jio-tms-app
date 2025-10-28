@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Carrier.
+    -->
+    <changeSet id="20251028214932-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="dynamic_data_id"
+                                 baseTableName="carrier"
+                                 constraintName="fk_carrier__dynamic_data_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="dynamic_data"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="audit_info_id"
+                                 baseTableName="carrier"
+                                 constraintName="fk_carrier__audit_info_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="audit_info"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="address_list_id"
+                                 baseTableName="carrier"
+                                 constraintName="fk_carrier__address_list_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="address_list"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="contact_list_id"
+                                 baseTableName="carrier"
+                                 constraintName="fk_carrier__contact_list_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="contact_list"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="oper_insurance_id"
+                                 baseTableName="carrier"
+                                 constraintName="fk_carrier__oper_insurance_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="insurance"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="discrim_id"
+                                 baseTableName="carrier"
+                                 constraintName="fk_carrier__discrim_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="discrim"
+                                 />
+    </changeSet>
+</databaseChangeLog>

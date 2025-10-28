@@ -1,0 +1,146 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (driver(); as driverRef) {
+      <div>
+        <h2 data-cy="driverDetailsHeading"><span jhiTranslate="jiotmsApp.driver.detail.title">Driver</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ driverRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.company">Company</span></dt>
+          <dd>
+            <span>{{ driverRef.company }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.firstName">First Name</span></dt>
+          <dd>
+            <span>{{ driverRef.firstName }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.lastName">Last Name</span></dt>
+          <dd>
+            <span>{{ driverRef.lastName }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.email">Email</span></dt>
+          <dd>
+            <span>{{ driverRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.phoneNumber">Phone Number</span></dt>
+          <dd>
+            <span>{{ driverRef.phoneNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.licenceNumber">Licence Number</span></dt>
+          <dd>
+            <span>{{ driverRef.licenceNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.dob">Dob</span></dt>
+          <dd>
+            <span>{{ driverRef.dob | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.companyJoinedOn">Company Joined On</span></dt>
+          <dd>
+            <span>{{ driverRef.companyJoinedOn | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.companyLeftOn">Company Left On</span></dt>
+          <dd>
+            <span>{{ driverRef.companyLeftOn | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.image">Image</span></dt>
+          <dd>
+            @if (driverRef.image) {
+              <div>
+                <a (click)="openFile(driverRef.image ?? '', driverRef.imageContentType)">
+                  <img [src]="'data:' + driverRef.imageContentType + ';base64,' + driverRef.image" style="max-width: 100%" alt="driver" />
+                </a>
+                {{ driverRef.imageContentType }}, {{ byteSize(driverRef.image ?? '') }}
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.licenceImage">Licence Image</span></dt>
+          <dd>
+            @if (driverRef.licenceImage) {
+              <div>
+                <a (click)="openFile(driverRef.licenceImage ?? '', driverRef.licenceImageContentType)">
+                  <img
+                    [src]="'data:' + driverRef.licenceImageContentType + ';base64,' + driverRef.licenceImage"
+                    style="max-width: 100%"
+                    alt="driver"
+                  />
+                </a>
+                {{ driverRef.licenceImageContentType }}, {{ byteSize(driverRef.licenceImage ?? '') }}
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.remarks">Remarks</span></dt>
+          <dd>
+            <span>{{ driverRef.remarks }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.contractDoc">Contract Doc</span></dt>
+          <dd>
+            <span>{{ driverRef.contractDoc }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.ToggleStatus.' + (driverRef.status ?? 'null')">{{
+              { null: '', ACTIVE: 'ACTIVE', INACTIVE: 'INACTIVE' }[driverRef.status ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (driver()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', driver()!.dynamicData?.id, 'view']">{{ driverRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (driver()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', driver()!.auditInfo?.id, 'view']">{{ driverRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.files">Files</span></dt>
+          <dd>
+            @if (driver()!.files) {
+              <div>
+                <a [routerLink]="['/file-envelope', driver()!.files?.id, 'view']">{{ driverRef.files?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.conversation">Conversation</span></dt>
+          <dd>
+            @if (driver()!.conversation) {
+              <div>
+                <a [routerLink]="['/conversation', driver()!.conversation?.id, 'view']">{{ driverRef.conversation?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.driver.discrim">Discrim</span></dt>
+          <dd>
+            @if (driver()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', driver()!.discrim?.id, 'view']">{{ driverRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/driver', driverRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>
