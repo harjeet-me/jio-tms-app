@@ -1,0 +1,190 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-consignee-heading" data-cy="ConsigneeCreateUpdateHeading" jhiTranslate="jiotmsApp.consignee.home.createOrEditLabel">
+        Create or edit a Consignee
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jiotmsApp.consignee.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_company" jhiTranslate="jiotmsApp.consignee.company">Company</label>
+          <input type="text" class="form-control" name="company" id="field_company" data-cy="company" formControlName="company" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_address" jhiTranslate="jiotmsApp.consignee.address">Address</label>
+          <input type="text" class="form-control" name="address" id="field_address" data-cy="address" formControlName="address" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_streetAddress" jhiTranslate="jiotmsApp.consignee.streetAddress">Street Address</label>
+          <input
+            type="text"
+            class="form-control"
+            name="streetAddress"
+            id="field_streetAddress"
+            data-cy="streetAddress"
+            formControlName="streetAddress"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_city" jhiTranslate="jiotmsApp.consignee.city">City</label>
+          <input type="text" class="form-control" name="city" id="field_city" data-cy="city" formControlName="city" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_stateProvince" jhiTranslate="jiotmsApp.consignee.stateProvince">State Province</label>
+          <input
+            type="text"
+            class="form-control"
+            name="stateProvince"
+            id="field_stateProvince"
+            data-cy="stateProvince"
+            formControlName="stateProvince"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_country" jhiTranslate="jiotmsApp.consignee.country">Country</label>
+          <select class="form-control" name="country" formControlName="country" id="field_country" data-cy="country">
+            <option [ngValue]="null">{{ 'jiotmsApp.CountryEnum.null' | translate }}</option>
+            @for (countryEnum of countryEnumValues; track $index) {
+              <option [value]="countryEnum">{{ 'jiotmsApp.CountryEnum.' + countryEnum | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_postalCode" jhiTranslate="jiotmsApp.consignee.postalCode">Postal Code</label>
+          <input
+            type="text"
+            class="form-control"
+            name="postalCode"
+            id="field_postalCode"
+            data-cy="postalCode"
+            formControlName="postalCode"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_email" jhiTranslate="jiotmsApp.consignee.email">Email</label>
+          <input type="text" class="form-control" name="email" id="field_email" data-cy="email" formControlName="email" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_phoneNumber" jhiTranslate="jiotmsApp.consignee.phoneNumber">Phone Number</label>
+          <input
+            type="number"
+            class="form-control"
+            name="phoneNumber"
+            id="field_phoneNumber"
+            data-cy="phoneNumber"
+            formControlName="phoneNumber"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dot" jhiTranslate="jiotmsApp.consignee.dot">Dot</label>
+          <input type="text" class="form-control" name="dot" id="field_dot" data-cy="dot" formControlName="dot" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_mc" jhiTranslate="jiotmsApp.consignee.mc">Mc</label>
+          <input type="number" class="form-control" name="mc" id="field_mc" data-cy="mc" formControlName="mc" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_taxId" jhiTranslate="jiotmsApp.consignee.taxId">Tax Id</label>
+          <input type="text" class="form-control" name="taxId" id="field_taxId" data-cy="taxId" formControlName="taxId" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dynamicData" jhiTranslate="jiotmsApp.consignee.dynamicData">Dynamic Data</label>
+          <select
+            class="form-control"
+            id="field_dynamicData"
+            data-cy="dynamicData"
+            name="dynamicData"
+            formControlName="dynamicData"
+            [compareWith]="compareDynamicData"
+          >
+            <option [ngValue]="null"></option>
+            @for (dynamicDataOption of dynamicDataCollection; track $index) {
+              <option [ngValue]="dynamicDataOption">{{ dynamicDataOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_auditInfo" jhiTranslate="jiotmsApp.consignee.auditInfo">Audit Info</label>
+          <select
+            class="form-control"
+            id="field_auditInfo"
+            data-cy="auditInfo"
+            name="auditInfo"
+            formControlName="auditInfo"
+            [compareWith]="compareAuditInfo"
+          >
+            <option [ngValue]="null"></option>
+            @for (auditInfoOption of auditInfosCollection; track $index) {
+              <option [ngValue]="auditInfoOption">{{ auditInfoOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_discrim" jhiTranslate="jiotmsApp.consignee.discrim">Discrim</label>
+          <select
+            class="form-control"
+            id="field_discrim"
+            data-cy="discrim"
+            name="discrim"
+            formControlName="discrim"
+            [compareWith]="compareDiscrim"
+          >
+            <option [ngValue]="null"></option>
+            @for (discrimOption of discrimsSharedCollection; track $index) {
+              <option [ngValue]="discrimOption">{{ discrimOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_trip" jhiTranslate="jiotmsApp.consignee.trip">Trip</label>
+          <select class="form-control" id="field_trip" data-cy="trip" name="trip" formControlName="trip" [compareWith]="compareTrip">
+            <option [ngValue]="null"></option>
+            @for (tripOption of tripsSharedCollection; track $index) {
+              <option [ngValue]="tripOption">{{ tripOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

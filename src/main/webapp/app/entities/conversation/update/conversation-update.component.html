@@ -1,0 +1,118 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-conversation-heading"
+        data-cy="ConversationCreateUpdateHeading"
+        jhiTranslate="jiotmsApp.conversation.home.createOrEditLabel"
+      >
+        Create or edit a Conversation
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jiotmsApp.conversation.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_type" jhiTranslate="jiotmsApp.conversation.type">Type</label>
+          <select class="form-control" name="type" formControlName="type" id="field_type" data-cy="type">
+            <option [ngValue]="null">{{ 'jiotmsApp.CONVERSATIONTYPE.null' | translate }}</option>
+            @for (cONVERSATIONTYPE of cONVERSATIONTYPEValues; track $index) {
+              <option [value]="cONVERSATIONTYPE">{{ 'jiotmsApp.CONVERSATIONTYPE.' + cONVERSATIONTYPE | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dynamicData" jhiTranslate="jiotmsApp.conversation.dynamicData">Dynamic Data</label>
+          <select
+            class="form-control"
+            id="field_dynamicData"
+            data-cy="dynamicData"
+            name="dynamicData"
+            formControlName="dynamicData"
+            [compareWith]="compareDynamicData"
+          >
+            <option [ngValue]="null"></option>
+            @for (dynamicDataOption of dynamicDataCollection; track $index) {
+              <option [ngValue]="dynamicDataOption">{{ dynamicDataOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_auditInfo" jhiTranslate="jiotmsApp.conversation.auditInfo">Audit Info</label>
+          <select
+            class="form-control"
+            id="field_auditInfo"
+            data-cy="auditInfo"
+            name="auditInfo"
+            formControlName="auditInfo"
+            [compareWith]="compareAuditInfo"
+          >
+            <option [ngValue]="null"></option>
+            @for (auditInfoOption of auditInfosCollection; track $index) {
+              <option [ngValue]="auditInfoOption">{{ auditInfoOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_message" jhiTranslate="jiotmsApp.conversation.message">Message</label>
+          <select
+            class="form-control"
+            id="field_message"
+            data-cy="message"
+            name="message"
+            formControlName="message"
+            [compareWith]="compareMessage"
+          >
+            <option [ngValue]="null"></option>
+            @for (messageOption of messagesCollection; track $index) {
+              <option [ngValue]="messageOption">{{ messageOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_discrim" jhiTranslate="jiotmsApp.conversation.discrim">Discrim</label>
+          <select
+            class="form-control"
+            id="field_discrim"
+            data-cy="discrim"
+            name="discrim"
+            formControlName="discrim"
+            [compareWith]="compareDiscrim"
+          >
+            <option [ngValue]="null"></option>
+            @for (discrimOption of discrimsSharedCollection; track $index) {
+              <option [ngValue]="discrimOption">{{ discrimOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

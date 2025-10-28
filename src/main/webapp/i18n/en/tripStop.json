@@ -1,0 +1,36 @@
+{
+  "jiotmsApp": {
+    "tripStop": {
+      "home": {
+        "title": "Trip Stops",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Trip Stop",
+        "createOrEditLabel": "Create or edit a Trip Stop",
+        "notFound": "No Trip Stops found"
+      },
+      "created": "A new Trip Stop is created with identifier {{ param }}",
+      "updated": "A Trip Stop is updated with identifier {{ param }}",
+      "deleted": "A Trip Stop is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Trip Stop {{ id }}?"
+      },
+      "detail": {
+        "title": "Trip Stop"
+      },
+      "id": "ID",
+      "equipmentNo": "Equipment No",
+      "tripType": "Trip Type",
+      "pickupDate": "Pickup Date",
+      "dropDate": "Drop Date",
+      "driverInstruction": "Driver Instruction",
+      "driverCharge": "Driver Charge",
+      "dynamicData": "Dynamic Data",
+      "auditInfo": "Audit Info",
+      "discrim": "Discrim",
+      "trip": "Trip",
+      "driver": "Driver",
+      "pickupLocation": "Pickup Location",
+      "dropLocation": "Drop Location"
+    }
+  }
+}

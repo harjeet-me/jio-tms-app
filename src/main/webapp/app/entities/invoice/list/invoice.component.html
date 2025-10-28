@@ -1,0 +1,429 @@
+<div>
+  <h2 id="page-heading" data-cy="InvoiceHeading">
+    <span jhiTranslate="jiotmsApp.invoice.home.title">Invoices</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="jiotmsApp.invoice.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-invoice"
+        [routerLink]="['/invoice/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jiotmsApp.invoice.home.createLabel">Create a new Invoice</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (invoices().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jiotmsApp.invoice.home.notFound">No Invoices found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="orderNo">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.orderNo">Order No</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="invoiceNo">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.invoiceNo">Invoice No</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="taxRate">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.taxRate">Tax Rate</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="taxType">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.taxType">Tax Type</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="currency">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.currency">Currency</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="invoiceTaxTotal">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.invoiceTaxTotal">Invoice Tax Total</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="invoiceSubTotal">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.invoiceSubTotal">Invoice Sub Total</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="invoiceTotal">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.invoiceTotal">Invoice Total</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="invoiceDate">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.invoiceDate">Invoice Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="invoicePaidDate">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.invoicePaidDate">Invoice Paid Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="refOption1">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.refOption1">Ref Option 1</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="refValue1">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.refValue1">Ref Value 1</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="refOption2">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.refOption2">Ref Option 2</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="refValue2">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.refValue2">Ref Value 2</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="refOption3">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.refOption3">Ref Option 3</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="refValue3">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.refValue3">Ref Value 3</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="payRefNo">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.payRefNo">Pay Ref No</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="invoiceDueDate">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.invoiceDueDate">Invoice Due Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="invoicePdf">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.invoicePdf">Invoice Pdf</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="remarks">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.remarks">Remarks</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="customerInfo">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.customerInfo">Customer Info</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="payterm">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.payterm">Payterm</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="balance">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.balance">Balance</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="advance">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.advance">Advance</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="discount">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.discount">Discount</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dynamicData.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.dynamicData">Dynamic Data</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="auditInfo.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.auditInfo">Audit Info</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="conversation.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.conversation">Conversation</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="files.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.files">Files</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="discrim.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.discrim">Discrim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="trip.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.trip">Trip</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="customer.company">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.invoice.customer">Customer</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (invoice of invoices(); track trackId(invoice)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/invoice', invoice.id, 'view']">{{ invoice.id }}</a>
+              </td>
+              <td>{{ invoice.orderNo }}</td>
+              <td>{{ invoice.invoiceNo }}</td>
+              <td>{{ invoice.taxRate }}</td>
+              <td [jhiTranslate]="'jiotmsApp.TaxType.' + (invoice.taxType ?? 'null')">
+                {{ { null: '', GST: 'GST', FEDRAL: 'FEDRAL' }[invoice.taxType ?? 'null'] }}
+              </td>
+              <td [jhiTranslate]="'jiotmsApp.CURRENCY.' + (invoice.currency ?? 'null')">
+                {{ { null: '', USD: 'USD', CAD: 'CAD', INR: 'INR' }[invoice.currency ?? 'null'] }}
+              </td>
+              <td>{{ invoice.invoiceTaxTotal }}</td>
+              <td>{{ invoice.invoiceSubTotal }}</td>
+              <td>{{ invoice.invoiceTotal }}</td>
+              <td>{{ invoice.invoiceDate | formatMediumDate }}</td>
+              <td>{{ invoice.invoicePaidDate | formatMediumDate }}</td>
+              <td [jhiTranslate]="'jiotmsApp.InvoiveRef.' + (invoice.refOption1 ?? 'null')">
+                {{
+                  { null: '', ORDER_NO: 'ORDER_NO', SHIPMENT_NO: 'SHIPMENT_NO', PO_NUMBER: 'PO_NUMBER', BOOKING_NO: 'BOOKING_NO' }[
+                    invoice.refOption1 ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ invoice.refValue1 }}</td>
+              <td [jhiTranslate]="'jiotmsApp.InvoiveRef.' + (invoice.refOption2 ?? 'null')">
+                {{
+                  { null: '', ORDER_NO: 'ORDER_NO', SHIPMENT_NO: 'SHIPMENT_NO', PO_NUMBER: 'PO_NUMBER', BOOKING_NO: 'BOOKING_NO' }[
+                    invoice.refOption2 ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ invoice.refValue2 }}</td>
+              <td [jhiTranslate]="'jiotmsApp.InvoiveRef.' + (invoice.refOption3 ?? 'null')">
+                {{
+                  { null: '', ORDER_NO: 'ORDER_NO', SHIPMENT_NO: 'SHIPMENT_NO', PO_NUMBER: 'PO_NUMBER', BOOKING_NO: 'BOOKING_NO' }[
+                    invoice.refOption3 ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ invoice.refValue3 }}</td>
+              <td>{{ invoice.payRefNo }}</td>
+              <td>{{ invoice.invoiceDueDate | formatMediumDate }}</td>
+              <td [jhiTranslate]="'jiotmsApp.InvoiceStatus.' + (invoice.status ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    DRAFT: 'DRAFT',
+                    GENERATED: 'GENERATED',
+                    SENT: 'SENT',
+                    PAID: 'PAID',
+                    OVERDRAFT: 'OVERDRAFT',
+                    VOIDED: 'VOIDED',
+                    PARTIALLY_PAID: 'PARTIALLY_PAID',
+                  }[invoice.status ?? 'null']
+                }}
+              </td>
+              <td>{{ invoice.invoicePdf }}</td>
+              <td>{{ invoice.remarks }}</td>
+              <td>{{ invoice.customerInfo }}</td>
+              <td>{{ invoice.payterm }}</td>
+              <td>{{ invoice.balance }}</td>
+              <td>{{ invoice.advance }}</td>
+              <td>{{ invoice.discount }}</td>
+              <td>
+                @if (invoice.dynamicData) {
+                  <div>
+                    <a [routerLink]="['/dynamic-data', invoice.dynamicData.id, 'view']">{{ invoice.dynamicData.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (invoice.auditInfo) {
+                  <div>
+                    <a [routerLink]="['/audit-info', invoice.auditInfo.id, 'view']">{{ invoice.auditInfo.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (invoice.conversation) {
+                  <div>
+                    <a [routerLink]="['/conversation', invoice.conversation.id, 'view']">{{ invoice.conversation.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (invoice.files) {
+                  <div>
+                    <a [routerLink]="['/file-envelope', invoice.files.id, 'view']">{{ invoice.files.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (invoice.discrim) {
+                  <div>
+                    <a [routerLink]="['/discrim', invoice.discrim.id, 'view']">{{ invoice.discrim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (invoice.trip) {
+                  <div>
+                    <a [routerLink]="['/trip', invoice.trip.id, 'view']">{{ invoice.trip.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (invoice.customer) {
+                  <div>
+                    <a [routerLink]="['/customer', invoice.customer.id, 'view']">{{ invoice.customer.company }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/invoice', invoice.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/invoice', invoice.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(invoice)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (invoices().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

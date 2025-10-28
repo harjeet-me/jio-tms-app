@@ -1,0 +1,118 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (equipment(); as equipmentRef) {
+      <div>
+        <h2 data-cy="equipmentDetailsHeading"><span jhiTranslate="jiotmsApp.equipment.detail.title">Equipment</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ equipmentRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.enumber">Enumber</span></dt>
+          <dd>
+            <span>{{ equipmentRef.enumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.type">Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.EquipmentEnum.' + (equipmentRef.type ?? 'null')">{{
+              { null: '', TRAILER: 'TRAILER', CONTAINER: 'CONTAINER', CHASIS: 'CHASIS' }[equipmentRef.type ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.ownershiptype">Ownershiptype</span></dt>
+          <dd>
+            <span>{{ equipmentRef.ownershiptype }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.ToggleStatus.' + (equipmentRef.status ?? 'null')">{{
+              { null: '', ACTIVE: 'ACTIVE', INACTIVE: 'INACTIVE' }[equipmentRef.status ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.vin">Vin</span></dt>
+          <dd>
+            <span>{{ equipmentRef.vin }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.make">Make</span></dt>
+          <dd>
+            <span>{{ equipmentRef.make }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.model">Model</span></dt>
+          <dd>
+            <span>{{ equipmentRef.model }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.description">Description</span></dt>
+          <dd>
+            <span>{{ equipmentRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.year">Year</span></dt>
+          <dd>
+            <span>{{ equipmentRef.year }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.yearPurchased">Year Purchased</span></dt>
+          <dd>
+            <span>{{ equipmentRef.yearPurchased }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.licensePlateNumber">License Plate Number</span></dt>
+          <dd>
+            <span>{{ equipmentRef.licensePlateNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.licensePlateExp">License Plate Exp</span></dt>
+          <dd>
+            <span>{{ equipmentRef.licensePlateExp | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.inspectionStickerExp">Inspection Sticker Exp</span></dt>
+          <dd>
+            <span>{{ equipmentRef.inspectionStickerExp | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (equipment()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', equipment()!.dynamicData?.id, 'view']">{{ equipmentRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (equipment()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', equipment()!.auditInfo?.id, 'view']">{{ equipmentRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.insurance">Insurance</span></dt>
+          <dd>
+            @if (equipment()!.insurance) {
+              <div>
+                <a [routerLink]="['/insurance', equipment()!.insurance?.id, 'view']">{{ equipmentRef.insurance?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.equipment.discrim">Discrim</span></dt>
+          <dd>
+            @if (equipment()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', equipment()!.discrim?.id, 'view']">{{ equipmentRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/equipment', equipmentRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (invoiceReport(); as invoiceReportRef) {
+      <div>
+        <h2 data-cy="invoiceReportDetailsHeading"><span jhiTranslate="jiotmsApp.invoiceReport.detail.title">Invoice Report</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ invoiceReportRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceReport.customer">Customer</span></dt>
+          <dd>
+            <span>{{ invoiceReportRef.customer }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceReport.fromDate">From Date</span></dt>
+          <dd>
+            <span>{{ invoiceReportRef.fromDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceReport.toDate">To Date</span></dt>
+          <dd>
+            <span>{{ invoiceReportRef.toDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceReport.remarks">Remarks</span></dt>
+          <dd>
+            <span>{{ invoiceReportRef.remarks }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceReport.invoiceReport">Invoice Report</span></dt>
+          <dd>
+            <span>{{ invoiceReportRef.invoiceReport }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceReport.invoice">Invoice</span></dt>
+          <dd>
+            @for (invoice of invoiceReportRef.invoices; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/invoice', invoice.id, 'view']">{{ invoice?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/invoice-report', invoiceReportRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

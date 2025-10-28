@@ -1,0 +1,86 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (transaction(); as transactionRef) {
+      <div>
+        <h2 data-cy="transactionDetailsHeading"><span jhiTranslate="jiotmsApp.transaction.detail.title">Transaction</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ transactionRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.transaction.type">Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.TransactionType.' + (transactionRef.type ?? 'null')">{{
+              { null: '', CREDIT: 'CREDIT', INVOICE: 'INVOICE', PAYMENT: 'PAYMENT', REFUND: 'REFUND', ADJUSTMENT: 'ADJUSTMENT' }[
+                transactionRef.type ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.transaction.ref">Ref</span></dt>
+          <dd>
+            <span>{{ transactionRef.ref }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.transaction.description">Description</span></dt>
+          <dd>
+            <span>{{ transactionRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.transaction.amt">Amt</span></dt>
+          <dd>
+            <span>{{ transactionRef.amt }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.transaction.custId">Cust Id</span></dt>
+          <dd>
+            <span>{{ transactionRef.custId }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.transaction.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (transaction()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', transaction()!.dynamicData?.id, 'view']">{{ transactionRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.transaction.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (transaction()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', transaction()!.auditInfo?.id, 'view']">{{ transactionRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.transaction.discrim">Discrim</span></dt>
+          <dd>
+            @if (transaction()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', transaction()!.discrim?.id, 'view']">{{ transactionRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.transaction.account">Account</span></dt>
+          <dd>
+            @if (transaction()!.account) {
+              <div>
+                <a [routerLink]="['/accounting-profile', transaction()!.account?.id, 'view']">{{ transactionRef.account?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/transaction', transactionRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

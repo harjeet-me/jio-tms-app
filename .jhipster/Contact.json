@@ -1,0 +1,67 @@
+{
+  "annotations": {
+    "changelogDate": "20251028220014"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "firstName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lastName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "contactDesignation",
+      "fieldType": "Designation",
+      "fieldValues": "MANAGER,ACCOUNTANT,OWNER,DISPATCHER"
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "phoneNumber",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "remarks",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "preferredTime",
+      "fieldType": "String"
+    }
+  ],
+  "name": "Contact",
+  "relationships": [
+    {
+      "otherEntityName": "dynamicData",
+      "relationshipName": "dynamicData",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "auditInfo",
+      "relationshipName": "auditInfo",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "discrim",
+      "relationshipName": "discrim",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "contactList",
+      "otherEntityRelationshipName": "contact",
+      "relationshipName": "contactList",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

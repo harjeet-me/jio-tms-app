@@ -1,0 +1,427 @@
+<div>
+  <h2 id="page-heading" data-cy="CustomerHeading">
+    <span jhiTranslate="jiotmsApp.customer.home.title">Customers</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="jiotmsApp.customer.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-customer"
+        [routerLink]="['/customer/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jiotmsApp.customer.home.createLabel">Create a new Customer</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (customers().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jiotmsApp.customer.home.notFound">No Customers found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="company">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.company">Company</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="firstName">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.firstName">First Name</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="lastName">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.lastName">Last Name</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="designation">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.designation">Designation</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="email">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.email">Email</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="website">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.website">Website</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="phoneNumber">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.phoneNumber">Phone Number</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="phoneNumberExt">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.phoneNumberExt">Phone Number Ext</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="preffredContactType">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.preffredContactType">Preffred Contact Type</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fax">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.fax">Fax</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="address">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.address">Address</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="streetAddress">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.streetAddress">Street Address</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="city">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.city">City</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="stateProvince">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.stateProvince">State Province</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="country">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.country">Country</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="postalCode">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.postalCode">Postal Code</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dot">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.dot">Dot</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="mc">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.mc">Mc</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="taxId">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.taxId">Tax Id</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="companyLogo">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.companyLogo">Company Logo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="customerSince">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.customerSince">Customer Since</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="notes">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.notes">Notes</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="contract">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.contract">Contract</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="preffredCurrency">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.preffredCurrency">Preffred Currency</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="payterms">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.payterms">Payterms</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="timeZone">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.timeZone">Time Zone</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dynamicData.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.dynamicData">Dynamic Data</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="auditInfo.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.auditInfo">Audit Info</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="addressList.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.addressList">Address List</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="contactList.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.contactList">Contact List</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="conversation.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.conversation">Conversation</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="files.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.files">Files</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="discrim.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.customer.discrim">Discrim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (customer of customers(); track trackId(customer)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/customer', customer.id, 'view']">{{ customer.id }}</a>
+              </td>
+              <td>{{ customer.company }}</td>
+              <td>{{ customer.firstName }}</td>
+              <td>{{ customer.lastName }}</td>
+              <td [jhiTranslate]="'jiotmsApp.Designation.' + (customer.designation ?? 'null')">
+                {{
+                  { null: '', MANAGER: 'MANAGER', ACCOUNTANT: 'ACCOUNTANT', OWNER: 'OWNER', DISPATCHER: 'DISPATCHER' }[
+                    customer.designation ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ customer.email }}</td>
+              <td>{{ customer.website }}</td>
+              <td>{{ customer.phoneNumber }}</td>
+              <td>{{ customer.phoneNumberExt }}</td>
+              <td [jhiTranslate]="'jiotmsApp.PreffredContactType.' + (customer.preffredContactType ?? 'null')">
+                {{ { null: '', PHONE: 'PHONE', EMAIL: 'EMAIL', FAX: 'FAX', MAIL: 'MAIL' }[customer.preffredContactType ?? 'null'] }}
+              </td>
+              <td>{{ customer.fax }}</td>
+              <td>{{ customer.address }}</td>
+              <td>{{ customer.streetAddress }}</td>
+              <td>{{ customer.city }}</td>
+              <td>{{ customer.stateProvince }}</td>
+              <td [jhiTranslate]="'jiotmsApp.CountryEnum.' + (customer.country ?? 'null')">
+                {{ { null: '', USA: 'USA', CANADA: 'CANADA', MEXICO: 'MEXICO' }[customer.country ?? 'null'] }}
+              </td>
+              <td>{{ customer.postalCode }}</td>
+              <td>{{ customer.dot }}</td>
+              <td>{{ customer.mc }}</td>
+              <td>{{ customer.taxId }}</td>
+              <td>
+                @if (customer.companyLogo) {
+                  <a (click)="openFile(customer.companyLogo, customer.companyLogoContentType)">
+                    <img
+                      [src]="'data:' + customer.companyLogoContentType + ';base64,' + customer.companyLogo"
+                      style="max-height: 30px"
+                      alt="customer"
+                    />
+                  </a>
+                  <span>{{ customer.companyLogoContentType }}, {{ byteSize(customer.companyLogo) }}</span>
+                }
+              </td>
+              <td>{{ customer.customerSince | formatMediumDate }}</td>
+              <td>{{ customer.notes }}</td>
+              <td>{{ customer.contract }}</td>
+              <td [jhiTranslate]="'jiotmsApp.ToggleStatus.' + (customer.status ?? 'null')">
+                {{ { null: '', ACTIVE: 'ACTIVE', INACTIVE: 'INACTIVE' }[customer.status ?? 'null'] }}
+              </td>
+              <td [jhiTranslate]="'jiotmsApp.CURRENCY.' + (customer.preffredCurrency ?? 'null')">
+                {{ { null: '', USD: 'USD', CAD: 'CAD', INR: 'INR' }[customer.preffredCurrency ?? 'null'] }}
+              </td>
+              <td>{{ customer.payterms }}</td>
+              <td>{{ customer.timeZone | formatMediumDatetime }}</td>
+              <td>
+                @if (customer.dynamicData) {
+                  <div>
+                    <a [routerLink]="['/dynamic-data', customer.dynamicData.id, 'view']">{{ customer.dynamicData.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (customer.auditInfo) {
+                  <div>
+                    <a [routerLink]="['/audit-info', customer.auditInfo.id, 'view']">{{ customer.auditInfo.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (customer.addressList) {
+                  <div>
+                    <a [routerLink]="['/address-list', customer.addressList.id, 'view']">{{ customer.addressList.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (customer.contactList) {
+                  <div>
+                    <a [routerLink]="['/contact-list', customer.contactList.id, 'view']">{{ customer.contactList.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (customer.conversation) {
+                  <div>
+                    <a [routerLink]="['/conversation', customer.conversation.id, 'view']">{{ customer.conversation.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (customer.files) {
+                  <div>
+                    <a [routerLink]="['/file-envelope', customer.files.id, 'view']">{{ customer.files.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (customer.discrim) {
+                  <div>
+                    <a [routerLink]="['/discrim', customer.discrim.id, 'view']">{{ customer.discrim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/customer', customer.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/customer', customer.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(customer)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (customers().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,68 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (conversation(); as conversationRef) {
+      <div>
+        <h2 data-cy="conversationDetailsHeading"><span jhiTranslate="jiotmsApp.conversation.detail.title">Conversation</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ conversationRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.conversation.type">Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.CONVERSATIONTYPE.' + (conversationRef.type ?? 'null')">{{
+              { null: '', EMAIL: 'EMAIL', SMS: 'SMS', FAX: 'FAX', COMMENT: 'COMMENT' }[conversationRef.type ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.conversation.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (conversation()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', conversation()!.dynamicData?.id, 'view']">{{ conversationRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.conversation.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (conversation()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', conversation()!.auditInfo?.id, 'view']">{{ conversationRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.conversation.message">Message</span></dt>
+          <dd>
+            @if (conversation()!.message) {
+              <div>
+                <a [routerLink]="['/message', conversation()!.message?.id, 'view']">{{ conversationRef.message?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.conversation.discrim">Discrim</span></dt>
+          <dd>
+            @if (conversation()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', conversation()!.discrim?.id, 'view']">{{ conversationRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/conversation', conversationRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,230 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-trip-stop-heading" data-cy="TripStopCreateUpdateHeading" jhiTranslate="jiotmsApp.tripStop.home.createOrEditLabel">
+        Create or edit a Trip Stop
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jiotmsApp.tripStop.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_equipmentNo" jhiTranslate="jiotmsApp.tripStop.equipmentNo">Equipment No</label>
+          <input
+            type="text"
+            class="form-control"
+            name="equipmentNo"
+            id="field_equipmentNo"
+            data-cy="equipmentNo"
+            formControlName="equipmentNo"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_tripType" jhiTranslate="jiotmsApp.tripStop.tripType">Trip Type</label>
+          <select class="form-control" name="tripType" formControlName="tripType" id="field_tripType" data-cy="tripType">
+            <option [ngValue]="null">{{ 'jiotmsApp.TripType.null' | translate }}</option>
+            @for (tripType of tripTypeValues; track $index) {
+              <option [value]="tripType">{{ 'jiotmsApp.TripType.' + tripType | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_pickupDate" jhiTranslate="jiotmsApp.tripStop.pickupDate">Pickup Date</label>
+          <div class="input-group">
+            <input
+              id="field_pickupDate"
+              data-cy="pickupDate"
+              type="text"
+              class="form-control"
+              name="pickupDate"
+              ngbDatepicker
+              #pickupDateDp="ngbDatepicker"
+              formControlName="pickupDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="pickupDateDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dropDate" jhiTranslate="jiotmsApp.tripStop.dropDate">Drop Date</label>
+          <div class="input-group">
+            <input
+              id="field_dropDate"
+              data-cy="dropDate"
+              type="text"
+              class="form-control"
+              name="dropDate"
+              ngbDatepicker
+              #dropDateDp="ngbDatepicker"
+              formControlName="dropDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="dropDateDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_driverInstruction" jhiTranslate="jiotmsApp.tripStop.driverInstruction"
+            >Driver Instruction</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="driverInstruction"
+            id="field_driverInstruction"
+            data-cy="driverInstruction"
+            formControlName="driverInstruction"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_driverCharge" jhiTranslate="jiotmsApp.tripStop.driverCharge">Driver Charge</label>
+          <input
+            type="number"
+            class="form-control"
+            name="driverCharge"
+            id="field_driverCharge"
+            data-cy="driverCharge"
+            formControlName="driverCharge"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dynamicData" jhiTranslate="jiotmsApp.tripStop.dynamicData">Dynamic Data</label>
+          <select
+            class="form-control"
+            id="field_dynamicData"
+            data-cy="dynamicData"
+            name="dynamicData"
+            formControlName="dynamicData"
+            [compareWith]="compareDynamicData"
+          >
+            <option [ngValue]="null"></option>
+            @for (dynamicDataOption of dynamicDataCollection; track $index) {
+              <option [ngValue]="dynamicDataOption">{{ dynamicDataOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_auditInfo" jhiTranslate="jiotmsApp.tripStop.auditInfo">Audit Info</label>
+          <select
+            class="form-control"
+            id="field_auditInfo"
+            data-cy="auditInfo"
+            name="auditInfo"
+            formControlName="auditInfo"
+            [compareWith]="compareAuditInfo"
+          >
+            <option [ngValue]="null"></option>
+            @for (auditInfoOption of auditInfosCollection; track $index) {
+              <option [ngValue]="auditInfoOption">{{ auditInfoOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_discrim" jhiTranslate="jiotmsApp.tripStop.discrim">Discrim</label>
+          <select
+            class="form-control"
+            id="field_discrim"
+            data-cy="discrim"
+            name="discrim"
+            formControlName="discrim"
+            [compareWith]="compareDiscrim"
+          >
+            <option [ngValue]="null"></option>
+            @for (discrimOption of discrimsSharedCollection; track $index) {
+              <option [ngValue]="discrimOption">{{ discrimOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_trip" jhiTranslate="jiotmsApp.tripStop.trip">Trip</label>
+          <select class="form-control" id="field_trip" data-cy="trip" name="trip" formControlName="trip" [compareWith]="compareTrip">
+            <option [ngValue]="null"></option>
+            @for (tripOption of tripsSharedCollection; track $index) {
+              <option [ngValue]="tripOption">{{ tripOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_driver" jhiTranslate="jiotmsApp.tripStop.driver">Driver</label>
+          <select
+            class="form-control"
+            id="field_driver"
+            data-cy="driver"
+            name="driver"
+            formControlName="driver"
+            [compareWith]="compareDriver"
+          >
+            <option [ngValue]="null"></option>
+            @for (driverOption of driversSharedCollection; track $index) {
+              <option [ngValue]="driverOption">{{ driverOption.firstName }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_pickupLocation" jhiTranslate="jiotmsApp.tripStop.pickupLocation">Pickup Location</label>
+          <select
+            class="form-control"
+            id="field_pickupLocation"
+            data-cy="pickupLocation"
+            name="pickupLocation"
+            formControlName="pickupLocation"
+            [compareWith]="compareLocation"
+          >
+            <option [ngValue]="null"></option>
+            @for (locationOption of locationsSharedCollection; track $index) {
+              <option [ngValue]="locationOption">{{ locationOption.address }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dropLocation" jhiTranslate="jiotmsApp.tripStop.dropLocation">Drop Location</label>
+          <select
+            class="form-control"
+            id="field_dropLocation"
+            data-cy="dropLocation"
+            name="dropLocation"
+            formControlName="dropLocation"
+            [compareWith]="compareLocation"
+          >
+            <option [ngValue]="null"></option>
+            @for (locationOption of locationsSharedCollection; track $index) {
+              <option [ngValue]="locationOption">{{ locationOption.address }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

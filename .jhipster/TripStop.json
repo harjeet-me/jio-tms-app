@@ -1,0 +1,87 @@
+{
+  "annotations": {
+    "changelogDate": "20251028220010"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "equipmentNo",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "tripType",
+      "fieldType": "TripType",
+      "fieldValues": "PICKUP,RETURN"
+    },
+    {
+      "fieldName": "pickupDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "dropDate",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "driverInstruction",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "driverCharge",
+      "fieldType": "Double"
+    }
+  ],
+  "name": "TripStop",
+  "relationships": [
+    {
+      "otherEntityName": "dynamicData",
+      "relationshipName": "dynamicData",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "auditInfo",
+      "relationshipName": "auditInfo",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "discrim",
+      "relationshipName": "discrim",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "trip",
+      "otherEntityRelationshipName": "tripStop",
+      "relationshipName": "trip",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "firstName",
+      "otherEntityName": "driver",
+      "otherEntityRelationshipName": "tripStop",
+      "relationshipName": "driver",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "address",
+      "otherEntityName": "location",
+      "otherEntityRelationshipName": "trippick",
+      "relationshipName": "pickupLocation",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "address",
+      "otherEntityName": "location",
+      "otherEntityRelationshipName": "tripdrop",
+      "relationshipName": "dropLocation",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

@@ -1,0 +1,100 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-dynamic-object-heading"
+        data-cy="DynamicObjectCreateUpdateHeading"
+        jhiTranslate="jiotmsApp.dynamicObject.home.createOrEditLabel"
+      >
+        Create or edit a Dynamic Object
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jiotmsApp.dynamicObject.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dataKey" jhiTranslate="jiotmsApp.dynamicObject.dataKey">Data Key</label>
+          <input type="text" class="form-control" name="dataKey" id="field_dataKey" data-cy="dataKey" formControlName="dataKey" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dataValue" jhiTranslate="jiotmsApp.dynamicObject.dataValue">Data Value</label>
+          <input type="text" class="form-control" name="dataValue" id="field_dataValue" data-cy="dataValue" formControlName="dataValue" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_valueDataType" jhiTranslate="jiotmsApp.dynamicObject.valueDataType">Value Data Type</label>
+          <select
+            class="form-control"
+            name="valueDataType"
+            formControlName="valueDataType"
+            id="field_valueDataType"
+            data-cy="valueDataType"
+          >
+            <option [ngValue]="null">{{ 'jiotmsApp.DataType.null' | translate }}</option>
+            @for (dataType of dataTypeValues; track $index) {
+              <option [value]="dataType">{{ 'jiotmsApp.DataType.' + dataType | translate }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_discrim" jhiTranslate="jiotmsApp.dynamicObject.discrim">Discrim</label>
+          <select
+            class="form-control"
+            id="field_discrim"
+            data-cy="discrim"
+            name="discrim"
+            formControlName="discrim"
+            [compareWith]="compareDiscrim"
+          >
+            <option [ngValue]="null"></option>
+            @for (discrimOption of discrimsSharedCollection; track $index) {
+              <option [ngValue]="discrimOption">{{ discrimOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dynamicData" jhiTranslate="jiotmsApp.dynamicObject.dynamicData">Dynamic Data</label>
+          <select
+            class="form-control"
+            id="field_dynamicData"
+            data-cy="dynamicData"
+            name="dynamicData"
+            formControlName="dynamicData"
+            [compareWith]="compareDynamicData"
+          >
+            <option [ngValue]="null"></option>
+            @for (dynamicDataOption of dynamicDataSharedCollection; track $index) {
+              <option [ngValue]="dynamicDataOption">{{ dynamicDataOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

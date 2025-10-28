@@ -1,0 +1,110 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (email(); as emailRef) {
+      <div>
+        <h2 data-cy="emailDetailsHeading"><span jhiTranslate="jiotmsApp.email.detail.title">Email</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ emailRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.email.userto">Userto</span></dt>
+          <dd>
+            <span>{{ emailRef.userto }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.email.usercc">Usercc</span></dt>
+          <dd>
+            <span>{{ emailRef.usercc }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.email.userbcc">Userbcc</span></dt>
+          <dd>
+            <span>{{ emailRef.userbcc }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.email.subject">Subject</span></dt>
+          <dd>
+            <span>{{ emailRef.subject }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.email.message">Message</span></dt>
+          <dd>
+            <span>{{ emailRef.message }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.email.multipart">Multipart</span></dt>
+          <dd>
+            <span>{{ emailRef.multipart }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.email.htmlBody">Html Body</span></dt>
+          <dd>
+            <span>{{ emailRef.htmlBody }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.email.attachment">Attachment</span></dt>
+          <dd>
+            <span>{{ emailRef.attachment }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.email.status">Status</span></dt>
+          <dd>
+            <span>{{ emailRef.status }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.email.created">Created</span></dt>
+          <dd>
+            <span>{{ emailRef.created | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.email.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (email()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', email()!.dynamicData?.id, 'view']">{{ emailRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.email.files">Files</span></dt>
+          <dd>
+            @if (email()!.files) {
+              <div>
+                <a [routerLink]="['/file-envelope', email()!.files?.id, 'view']">{{ emailRef.files?.name }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.email.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (email()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', email()!.auditInfo?.id, 'view']">{{ emailRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.email.discrim">Discrim</span></dt>
+          <dd>
+            @if (email()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', email()!.discrim?.id, 'view']">{{ emailRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.email.conversation">Conversation</span></dt>
+          <dd>
+            @if (email()!.conversation) {
+              <div>
+                <a [routerLink]="['/conversation', email()!.conversation?.id, 'view']">{{ emailRef.conversation?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/email', emailRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

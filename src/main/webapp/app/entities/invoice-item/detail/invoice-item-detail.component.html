@@ -1,0 +1,86 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (invoiceItem(); as invoiceItemRef) {
+      <div>
+        <h2 data-cy="invoiceItemDetailsHeading"><span jhiTranslate="jiotmsApp.invoiceItem.detail.title">Invoice Item</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ invoiceItemRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceItem.itemName">Item Name</span></dt>
+          <dd>
+            <span>{{ invoiceItemRef.itemName }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceItem.description">Description</span></dt>
+          <dd>
+            <span>{{ invoiceItemRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceItem.qty">Qty</span></dt>
+          <dd>
+            <span>{{ invoiceItemRef.qty }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceItem.price">Price</span></dt>
+          <dd>
+            <span>{{ invoiceItemRef.price }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceItem.discount">Discount</span></dt>
+          <dd>
+            <span>{{ invoiceItemRef.discount }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceItem.total">Total</span></dt>
+          <dd>
+            <span>{{ invoiceItemRef.total }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceItem.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (invoiceItem()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', invoiceItem()!.dynamicData?.id, 'view']">{{ invoiceItemRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceItem.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (invoiceItem()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', invoiceItem()!.auditInfo?.id, 'view']">{{ invoiceItemRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceItem.discrim">Discrim</span></dt>
+          <dd>
+            @if (invoiceItem()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', invoiceItem()!.discrim?.id, 'view']">{{ invoiceItemRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoiceItem.invoice">Invoice</span></dt>
+          <dd>
+            @if (invoiceItem()!.invoice) {
+              <div>
+                <a [routerLink]="['/invoice', invoiceItem()!.invoice?.id, 'view']">{{ invoiceItemRef.invoice?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/invoice-item', invoiceItemRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

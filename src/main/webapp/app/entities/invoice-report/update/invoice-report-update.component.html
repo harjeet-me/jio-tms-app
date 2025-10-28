@@ -1,0 +1,144 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-invoice-report-heading"
+        data-cy="InvoiceReportCreateUpdateHeading"
+        jhiTranslate="jiotmsApp.invoiceReport.home.createOrEditLabel"
+      >
+        Create or edit a Invoice Report
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jiotmsApp.invoiceReport.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_customer" jhiTranslate="jiotmsApp.invoiceReport.customer">Customer</label>
+          <input type="number" class="form-control" name="customer" id="field_customer" data-cy="customer" formControlName="customer" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_fromDate" jhiTranslate="jiotmsApp.invoiceReport.fromDate">From Date</label>
+          <div class="input-group">
+            <input
+              id="field_fromDate"
+              data-cy="fromDate"
+              type="text"
+              class="form-control"
+              name="fromDate"
+              ngbDatepicker
+              #fromDateDp="ngbDatepicker"
+              formControlName="fromDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="fromDateDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_toDate" jhiTranslate="jiotmsApp.invoiceReport.toDate">To Date</label>
+          <div class="input-group">
+            <input
+              id="field_toDate"
+              data-cy="toDate"
+              type="text"
+              class="form-control"
+              name="toDate"
+              ngbDatepicker
+              #toDateDp="ngbDatepicker"
+              formControlName="toDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="toDateDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_remarks" jhiTranslate="jiotmsApp.invoiceReport.remarks">Remarks</label>
+          <input type="text" class="form-control" name="remarks" id="field_remarks" data-cy="remarks" formControlName="remarks" />
+        </div>
+
+        @let invoiceReportRef = editForm.get('invoiceReport')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_invoiceReport" jhiTranslate="jiotmsApp.invoiceReport.invoiceReport">Invoice Report</label>
+          <div>
+            @if (invoiceReportRef.value) {
+              <div class="form-text text-danger clearfix">
+                <span class="pull-start"
+                  >{{ editForm.get('invoiceReportContentType')!.value }}, {{ byteSize(invoiceReportRef.value!) }}</span
+                >
+                <button
+                  type="button"
+                  (click)="editForm.patchValue({ invoiceReport: undefined, invoiceReportContentType: undefined })"
+                  class="btn btn-secondary btn-xs pull-end"
+                >
+                  <fa-icon icon="times"></fa-icon>
+                </button>
+              </div>
+            }
+            <input
+              type="file"
+              id="file_invoiceReport"
+              data-cy="invoiceReport"
+              (change)="setFileData($event, 'invoiceReport', false)"
+              jhiTranslate="entity.action.addblob"
+            />
+          </div>
+          <input
+            type="hidden"
+            class="form-control"
+            name="invoiceReport"
+            id="field_invoiceReport"
+            data-cy="invoiceReport"
+            formControlName="invoiceReport"
+          />
+          <input
+            type="hidden"
+            class="form-control"
+            name="invoiceReportContentType"
+            id="field_invoiceReportContentType"
+            formControlName="invoiceReportContentType"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="field_invoices" jhiTranslate="jiotmsApp.invoiceReport.invoice">Invoice</label>
+          <select
+            class="form-control"
+            id="field_invoices"
+            data-cy="invoice"
+            multiple
+            name="invoices"
+            formControlName="invoices"
+            [compareWith]="compareInvoice"
+          >
+            @for (invoiceOption of invoicesSharedCollection; track $index) {
+              <option [ngValue]="invoiceOption">{{ invoiceOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

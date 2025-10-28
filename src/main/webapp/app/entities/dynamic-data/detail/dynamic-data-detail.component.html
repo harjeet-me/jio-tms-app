@@ -1,0 +1,50 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (dynamicData(); as dynamicDataRef) {
+      <div>
+        <h2 data-cy="dynamicDataDetailsHeading"><span jhiTranslate="jiotmsApp.dynamicData.detail.title">Dynamic Data</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ dynamicDataRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.dynamicData.desc">Desc</span></dt>
+          <dd>
+            <span>{{ dynamicDataRef.desc }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.dynamicData.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (dynamicData()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', dynamicData()!.auditInfo?.id, 'view']">{{ dynamicDataRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.dynamicData.discrim">Discrim</span></dt>
+          <dd>
+            @if (dynamicData()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', dynamicData()!.discrim?.id, 'view']">{{ dynamicDataRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/dynamic-data', dynamicDataRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

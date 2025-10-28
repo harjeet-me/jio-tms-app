@@ -1,0 +1,217 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-email-heading" data-cy="EmailCreateUpdateHeading" jhiTranslate="jiotmsApp.email.home.createOrEditLabel">
+        Create or edit a Email
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jiotmsApp.email.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_userto" jhiTranslate="jiotmsApp.email.userto">Userto</label>
+          <input type="text" class="form-control" name="userto" id="field_userto" data-cy="userto" formControlName="userto" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_usercc" jhiTranslate="jiotmsApp.email.usercc">Usercc</label>
+          <input type="text" class="form-control" name="usercc" id="field_usercc" data-cy="usercc" formControlName="usercc" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_userbcc" jhiTranslate="jiotmsApp.email.userbcc">Userbcc</label>
+          <input type="text" class="form-control" name="userbcc" id="field_userbcc" data-cy="userbcc" formControlName="userbcc" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_subject" jhiTranslate="jiotmsApp.email.subject">Subject</label>
+          <input type="text" class="form-control" name="subject" id="field_subject" data-cy="subject" formControlName="subject" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_message" jhiTranslate="jiotmsApp.email.message">Message</label>
+          <input type="text" class="form-control" name="message" id="field_message" data-cy="message" formControlName="message" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_multipart" jhiTranslate="jiotmsApp.email.multipart">Multipart</label>
+          <input type="checkbox" class="form-check" name="multipart" id="field_multipart" data-cy="multipart" formControlName="multipart" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_htmlBody" jhiTranslate="jiotmsApp.email.htmlBody">Html Body</label>
+          <input type="checkbox" class="form-check" name="htmlBody" id="field_htmlBody" data-cy="htmlBody" formControlName="htmlBody" />
+        </div>
+
+        @let attachmentRef = editForm.get('attachment')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_attachment" jhiTranslate="jiotmsApp.email.attachment">Attachment</label>
+          <div>
+            @if (attachmentRef.value) {
+              <div class="form-text text-danger clearfix">
+                <span class="pull-start">{{ editForm.get('attachmentContentType')!.value }}, {{ byteSize(attachmentRef.value!) }}</span>
+                <button
+                  type="button"
+                  (click)="editForm.patchValue({ attachment: undefined, attachmentContentType: undefined })"
+                  class="btn btn-secondary btn-xs pull-end"
+                >
+                  <fa-icon icon="times"></fa-icon>
+                </button>
+              </div>
+            }
+            <input
+              type="file"
+              id="file_attachment"
+              data-cy="attachment"
+              (change)="setFileData($event, 'attachment', false)"
+              jhiTranslate="entity.action.addblob"
+            />
+          </div>
+          <input
+            type="hidden"
+            class="form-control"
+            name="attachment"
+            id="field_attachment"
+            data-cy="attachment"
+            formControlName="attachment"
+          />
+          <input
+            type="hidden"
+            class="form-control"
+            name="attachmentContentType"
+            id="field_attachmentContentType"
+            formControlName="attachmentContentType"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_status" jhiTranslate="jiotmsApp.email.status">Status</label>
+          <input type="text" class="form-control" name="status" id="field_status" data-cy="status" formControlName="status" />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_created" jhiTranslate="jiotmsApp.email.created">Created</label>
+          <div class="d-flex">
+            <input
+              id="field_created"
+              data-cy="created"
+              type="datetime-local"
+              class="form-control"
+              name="created"
+              formControlName="created"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dynamicData" jhiTranslate="jiotmsApp.email.dynamicData">Dynamic Data</label>
+          <select
+            class="form-control"
+            id="field_dynamicData"
+            data-cy="dynamicData"
+            name="dynamicData"
+            formControlName="dynamicData"
+            [compareWith]="compareDynamicData"
+          >
+            <option [ngValue]="null"></option>
+            @for (dynamicDataOption of dynamicDataCollection; track $index) {
+              <option [ngValue]="dynamicDataOption">{{ dynamicDataOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_files" jhiTranslate="jiotmsApp.email.files">Files</label>
+          <select
+            class="form-control"
+            id="field_files"
+            data-cy="files"
+            name="files"
+            formControlName="files"
+            [compareWith]="compareFileEnvelope"
+          >
+            <option [ngValue]="null"></option>
+            @for (fileEnvelopeOption of filesCollection; track $index) {
+              <option [ngValue]="fileEnvelopeOption">{{ fileEnvelopeOption.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_auditInfo" jhiTranslate="jiotmsApp.email.auditInfo">Audit Info</label>
+          <select
+            class="form-control"
+            id="field_auditInfo"
+            data-cy="auditInfo"
+            name="auditInfo"
+            formControlName="auditInfo"
+            [compareWith]="compareAuditInfo"
+          >
+            <option [ngValue]="null"></option>
+            @for (auditInfoOption of auditInfosCollection; track $index) {
+              <option [ngValue]="auditInfoOption">{{ auditInfoOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_discrim" jhiTranslate="jiotmsApp.email.discrim">Discrim</label>
+          <select
+            class="form-control"
+            id="field_discrim"
+            data-cy="discrim"
+            name="discrim"
+            formControlName="discrim"
+            [compareWith]="compareDiscrim"
+          >
+            <option [ngValue]="null"></option>
+            @for (discrimOption of discrimsSharedCollection; track $index) {
+              <option [ngValue]="discrimOption">{{ discrimOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_conversation" jhiTranslate="jiotmsApp.email.conversation">Conversation</label>
+          <select
+            class="form-control"
+            id="field_conversation"
+            data-cy="conversation"
+            name="conversation"
+            formControlName="conversation"
+            [compareWith]="compareConversation"
+          >
+            <option [ngValue]="null"></option>
+            @for (conversationOption of conversationsSharedCollection; track $index) {
+              <option [ngValue]="conversationOption">{{ conversationOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

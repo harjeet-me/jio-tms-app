@@ -1,0 +1,217 @@
+<div>
+  <h2 id="page-heading" data-cy="TripStopHeading">
+    <span jhiTranslate="jiotmsApp.tripStop.home.title">Trip Stops</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="jiotmsApp.tripStop.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-trip-stop"
+        [routerLink]="['/trip-stop/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jiotmsApp.tripStop.home.createLabel">Create a new Trip Stop</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (tripStops().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jiotmsApp.tripStop.home.notFound">No Trip Stops found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="equipmentNo">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.tripStop.equipmentNo">Equipment No</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tripType">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.tripStop.tripType">Trip Type</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pickupDate">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.tripStop.pickupDate">Pickup Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dropDate">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.tripStop.dropDate">Drop Date</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="driverInstruction">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.tripStop.driverInstruction">Driver Instruction</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="driverCharge">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.tripStop.driverCharge">Driver Charge</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dynamicData.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.tripStop.dynamicData">Dynamic Data</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="auditInfo.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.tripStop.auditInfo">Audit Info</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="discrim.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.tripStop.discrim">Discrim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="trip.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.tripStop.trip">Trip</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="driver.firstName">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.tripStop.driver">Driver</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pickupLocation.address">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.tripStop.pickupLocation">Pickup Location</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dropLocation.address">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.tripStop.dropLocation">Drop Location</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (tripStop of tripStops(); track trackId(tripStop)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/trip-stop', tripStop.id, 'view']">{{ tripStop.id }}</a>
+              </td>
+              <td>{{ tripStop.equipmentNo }}</td>
+              <td [jhiTranslate]="'jiotmsApp.TripType.' + (tripStop.tripType ?? 'null')">
+                {{ { null: '', PICKUP: 'PICKUP', RETURN: 'RETURN' }[tripStop.tripType ?? 'null'] }}
+              </td>
+              <td>{{ tripStop.pickupDate | formatMediumDate }}</td>
+              <td>{{ tripStop.dropDate | formatMediumDate }}</td>
+              <td>{{ tripStop.driverInstruction }}</td>
+              <td>{{ tripStop.driverCharge }}</td>
+              <td>
+                @if (tripStop.dynamicData) {
+                  <div>
+                    <a [routerLink]="['/dynamic-data', tripStop.dynamicData.id, 'view']">{{ tripStop.dynamicData.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (tripStop.auditInfo) {
+                  <div>
+                    <a [routerLink]="['/audit-info', tripStop.auditInfo.id, 'view']">{{ tripStop.auditInfo.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (tripStop.discrim) {
+                  <div>
+                    <a [routerLink]="['/discrim', tripStop.discrim.id, 'view']">{{ tripStop.discrim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (tripStop.trip) {
+                  <div>
+                    <a [routerLink]="['/trip', tripStop.trip.id, 'view']">{{ tripStop.trip.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (tripStop.driver) {
+                  <div>
+                    <a [routerLink]="['/driver', tripStop.driver.id, 'view']">{{ tripStop.driver.firstName }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (tripStop.pickupLocation) {
+                  <div>
+                    <a [routerLink]="['/location', tripStop.pickupLocation.id, 'view']">{{ tripStop.pickupLocation.address }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (tripStop.dropLocation) {
+                  <div>
+                    <a [routerLink]="['/location', tripStop.dropLocation.id, 'view']">{{ tripStop.dropLocation.address }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/trip-stop', tripStop.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/trip-stop', tripStop.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(tripStop)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

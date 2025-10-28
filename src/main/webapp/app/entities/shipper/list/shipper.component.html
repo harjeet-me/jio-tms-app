@@ -1,0 +1,254 @@
+<div>
+  <h2 id="page-heading" data-cy="ShipperHeading">
+    <span jhiTranslate="jiotmsApp.shipper.home.title">Shippers</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="jiotmsApp.shipper.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-shipper"
+        [routerLink]="['/shipper/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jiotmsApp.shipper.home.createLabel">Create a new Shipper</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (shippers().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jiotmsApp.shipper.home.notFound">No Shippers found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="company">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.company">Company</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="address">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.address">Address</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="streetAddress">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.streetAddress">Street Address</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="city">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.city">City</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="stateProvince">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.stateProvince">State Province</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="country">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.country">Country</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="postalCode">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.postalCode">Postal Code</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="email">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.email">Email</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="phone">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.phone">Phone</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dot">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.dot">Dot</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="mc">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.mc">Mc</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="taxId">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.taxId">Tax Id</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="shippingNotes">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.shippingNotes">Shipping Notes</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="appointment">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.appointment">Appointment</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="status">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.status">Status</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dynamicData.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.dynamicData">Dynamic Data</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="auditInfo.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.auditInfo">Audit Info</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="discrim.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.discrim">Discrim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="trip.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.shipper.trip">Trip</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (shipper of shippers(); track trackId(shipper)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/shipper', shipper.id, 'view']">{{ shipper.id }}</a>
+              </td>
+              <td>{{ shipper.company }}</td>
+              <td>{{ shipper.address }}</td>
+              <td>{{ shipper.streetAddress }}</td>
+              <td>{{ shipper.city }}</td>
+              <td>{{ shipper.stateProvince }}</td>
+              <td [jhiTranslate]="'jiotmsApp.CountryEnum.' + (shipper.country ?? 'null')">
+                {{ { null: '', USA: 'USA', CANADA: 'CANADA', MEXICO: 'MEXICO' }[shipper.country ?? 'null'] }}
+              </td>
+              <td>{{ shipper.postalCode }}</td>
+              <td>{{ shipper.email }}</td>
+              <td>{{ shipper.phone }}</td>
+              <td>{{ shipper.dot }}</td>
+              <td>{{ shipper.mc }}</td>
+              <td>{{ shipper.taxId }}</td>
+              <td>{{ shipper.shippingNotes }}</td>
+              <td [jhiTranslate]="'jiotmsApp.SelectStatus.' + (shipper.appointment ?? 'null')">
+                {{ { null: '', YES: 'YES', NO: 'NO' }[shipper.appointment ?? 'null'] }}
+              </td>
+              <td [jhiTranslate]="'jiotmsApp.ToggleStatus.' + (shipper.status ?? 'null')">
+                {{ { null: '', ACTIVE: 'ACTIVE', INACTIVE: 'INACTIVE' }[shipper.status ?? 'null'] }}
+              </td>
+              <td>
+                @if (shipper.dynamicData) {
+                  <div>
+                    <a [routerLink]="['/dynamic-data', shipper.dynamicData.id, 'view']">{{ shipper.dynamicData.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (shipper.auditInfo) {
+                  <div>
+                    <a [routerLink]="['/audit-info', shipper.auditInfo.id, 'view']">{{ shipper.auditInfo.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (shipper.discrim) {
+                  <div>
+                    <a [routerLink]="['/discrim', shipper.discrim.id, 'view']">{{ shipper.discrim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (shipper.trip) {
+                  <div>
+                    <a [routerLink]="['/trip', shipper.trip.id, 'view']">{{ shipper.trip.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/shipper', shipper.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/shipper', shipper.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(shipper)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

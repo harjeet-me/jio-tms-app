@@ -1,0 +1,20 @@
+{
+  "annotations": {
+    "changelogDate": "20251028215959"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "weight",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "loadValue",
+      "fieldType": "Double"
+    }
+  ],
+  "name": "Commodity",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

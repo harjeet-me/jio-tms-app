@@ -1,0 +1,70 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (fileEnvelope(); as fileEnvelopeRef) {
+      <div>
+        <h2 data-cy="fileEnvelopeDetailsHeading"><span jhiTranslate="jiotmsApp.fileEnvelope.detail.title">File Envelope</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ fileEnvelopeRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.fileEnvelope.name">Name</span></dt>
+          <dd>
+            <span>{{ fileEnvelopeRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.fileEnvelope.desc">Desc</span></dt>
+          <dd>
+            <span>{{ fileEnvelopeRef.desc }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.fileEnvelope.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (fileEnvelope()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', fileEnvelope()!.dynamicData?.id, 'view']">{{ fileEnvelopeRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.fileEnvelope.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (fileEnvelope()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', fileEnvelope()!.auditInfo?.id, 'view']">{{ fileEnvelopeRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.fileEnvelope.discrim">Discrim</span></dt>
+          <dd>
+            @if (fileEnvelope()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', fileEnvelope()!.discrim?.id, 'view']">{{ fileEnvelopeRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.fileEnvelope.owner">Owner</span></dt>
+          <dd>
+            @if (fileEnvelope()!.owner) {
+              <div>
+                <a [routerLink]="['/file-envelope', fileEnvelope()!.owner?.id, 'view']">{{ fileEnvelopeRef.owner?.name }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/file-envelope', fileEnvelopeRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

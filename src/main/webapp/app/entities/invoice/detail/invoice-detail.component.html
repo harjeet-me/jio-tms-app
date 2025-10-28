@@ -1,0 +1,226 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (invoice(); as invoiceRef) {
+      <div>
+        <h2 data-cy="invoiceDetailsHeading"><span jhiTranslate="jiotmsApp.invoice.detail.title">Invoice</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ invoiceRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.orderNo">Order No</span></dt>
+          <dd>
+            <span>{{ invoiceRef.orderNo }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.invoiceNo">Invoice No</span></dt>
+          <dd>
+            <span>{{ invoiceRef.invoiceNo }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.taxRate">Tax Rate</span></dt>
+          <dd>
+            <span>{{ invoiceRef.taxRate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.taxType">Tax Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.TaxType.' + (invoiceRef.taxType ?? 'null')">{{
+              { null: '', GST: 'GST', FEDRAL: 'FEDRAL' }[invoiceRef.taxType ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.currency">Currency</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.CURRENCY.' + (invoiceRef.currency ?? 'null')">{{
+              { null: '', USD: 'USD', CAD: 'CAD', INR: 'INR' }[invoiceRef.currency ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.invoiceTaxTotal">Invoice Tax Total</span></dt>
+          <dd>
+            <span>{{ invoiceRef.invoiceTaxTotal }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.invoiceSubTotal">Invoice Sub Total</span></dt>
+          <dd>
+            <span>{{ invoiceRef.invoiceSubTotal }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.invoiceTotal">Invoice Total</span></dt>
+          <dd>
+            <span>{{ invoiceRef.invoiceTotal }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.invoiceDate">Invoice Date</span></dt>
+          <dd>
+            <span>{{ invoiceRef.invoiceDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.invoicePaidDate">Invoice Paid Date</span></dt>
+          <dd>
+            <span>{{ invoiceRef.invoicePaidDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.refOption1">Ref Option 1</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.InvoiveRef.' + (invoiceRef.refOption1 ?? 'null')">{{
+              { null: '', ORDER_NO: 'ORDER_NO', SHIPMENT_NO: 'SHIPMENT_NO', PO_NUMBER: 'PO_NUMBER', BOOKING_NO: 'BOOKING_NO' }[
+                invoiceRef.refOption1 ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.refValue1">Ref Value 1</span></dt>
+          <dd>
+            <span>{{ invoiceRef.refValue1 }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.refOption2">Ref Option 2</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.InvoiveRef.' + (invoiceRef.refOption2 ?? 'null')">{{
+              { null: '', ORDER_NO: 'ORDER_NO', SHIPMENT_NO: 'SHIPMENT_NO', PO_NUMBER: 'PO_NUMBER', BOOKING_NO: 'BOOKING_NO' }[
+                invoiceRef.refOption2 ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.refValue2">Ref Value 2</span></dt>
+          <dd>
+            <span>{{ invoiceRef.refValue2 }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.refOption3">Ref Option 3</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.InvoiveRef.' + (invoiceRef.refOption3 ?? 'null')">{{
+              { null: '', ORDER_NO: 'ORDER_NO', SHIPMENT_NO: 'SHIPMENT_NO', PO_NUMBER: 'PO_NUMBER', BOOKING_NO: 'BOOKING_NO' }[
+                invoiceRef.refOption3 ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.refValue3">Ref Value 3</span></dt>
+          <dd>
+            <span>{{ invoiceRef.refValue3 }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.payRefNo">Pay Ref No</span></dt>
+          <dd>
+            <span>{{ invoiceRef.payRefNo }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.invoiceDueDate">Invoice Due Date</span></dt>
+          <dd>
+            <span>{{ invoiceRef.invoiceDueDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.InvoiceStatus.' + (invoiceRef.status ?? 'null')">{{
+              {
+                null: '',
+                DRAFT: 'DRAFT',
+                GENERATED: 'GENERATED',
+                SENT: 'SENT',
+                PAID: 'PAID',
+                OVERDRAFT: 'OVERDRAFT',
+                VOIDED: 'VOIDED',
+                PARTIALLY_PAID: 'PARTIALLY_PAID',
+              }[invoiceRef.status ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.invoicePdf">Invoice Pdf</span></dt>
+          <dd>
+            <span>{{ invoiceRef.invoicePdf }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.remarks">Remarks</span></dt>
+          <dd>
+            <span>{{ invoiceRef.remarks }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.customerInfo">Customer Info</span></dt>
+          <dd>
+            <span>{{ invoiceRef.customerInfo }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.payterm">Payterm</span></dt>
+          <dd>
+            <span>{{ invoiceRef.payterm }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.balance">Balance</span></dt>
+          <dd>
+            <span>{{ invoiceRef.balance }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.advance">Advance</span></dt>
+          <dd>
+            <span>{{ invoiceRef.advance }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.discount">Discount</span></dt>
+          <dd>
+            <span>{{ invoiceRef.discount }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (invoice()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', invoice()!.dynamicData?.id, 'view']">{{ invoiceRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (invoice()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', invoice()!.auditInfo?.id, 'view']">{{ invoiceRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.conversation">Conversation</span></dt>
+          <dd>
+            @if (invoice()!.conversation) {
+              <div>
+                <a [routerLink]="['/conversation', invoice()!.conversation?.id, 'view']">{{ invoiceRef.conversation?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.files">Files</span></dt>
+          <dd>
+            @if (invoice()!.files) {
+              <div>
+                <a [routerLink]="['/file-envelope', invoice()!.files?.id, 'view']">{{ invoiceRef.files?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.discrim">Discrim</span></dt>
+          <dd>
+            @if (invoice()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', invoice()!.discrim?.id, 'view']">{{ invoiceRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.trip">Trip</span></dt>
+          <dd>
+            @if (invoice()!.trip) {
+              <div>
+                <a [routerLink]="['/trip', invoice()!.trip?.id, 'view']">{{ invoiceRef.trip?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.customer">Customer</span></dt>
+          <dd>
+            @if (invoice()!.customer) {
+              <div>
+                <a [routerLink]="['/customer', invoice()!.customer?.id, 'view']">{{ invoiceRef.customer?.company }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.invoice.invoiceReport">Invoice Report</span></dt>
+          <dd>
+            @for (invoiceReport of invoiceRef.invoiceReports; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/invoice-report', invoiceReport.id, 'view']">{{ invoiceReport?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/invoice', invoiceRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

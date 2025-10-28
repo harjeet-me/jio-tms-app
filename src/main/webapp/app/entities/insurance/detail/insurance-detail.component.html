@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (insurance(); as insuranceRef) {
+      <div>
+        <h2 data-cy="insuranceDetailsHeading"><span jhiTranslate="jiotmsApp.insurance.detail.title">Insurance</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ insuranceRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.insurance.providerName">Provider Name</span></dt>
+          <dd>
+            <span>{{ insuranceRef.providerName }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.insurance.issueDate">Issue Date</span></dt>
+          <dd>
+            <span>{{ insuranceRef.issueDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.insurance.expiryDate">Expiry Date</span></dt>
+          <dd>
+            <span>{{ insuranceRef.expiryDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.insurance.policyDocument">Policy Document</span></dt>
+          <dd>
+            <span>{{ insuranceRef.policyDocument }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.insurance.coverageStatement">Coverage Statement</span></dt>
+          <dd>
+            <span>{{ insuranceRef.coverageStatement }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.insurance.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (insurance()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', insurance()!.dynamicData?.id, 'view']">{{ insuranceRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.insurance.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (insurance()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', insurance()!.auditInfo?.id, 'view']">{{ insuranceRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.insurance.discrim">Discrim</span></dt>
+          <dd>
+            @if (insurance()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', insurance()!.discrim?.id, 'view']">{{ insuranceRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/insurance', insuranceRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

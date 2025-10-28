@@ -1,0 +1,190 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-insurance-heading" data-cy="InsuranceCreateUpdateHeading" jhiTranslate="jiotmsApp.insurance.home.createOrEditLabel">
+        Create or edit a Insurance
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jiotmsApp.insurance.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_providerName" jhiTranslate="jiotmsApp.insurance.providerName">Provider Name</label>
+          <input
+            type="text"
+            class="form-control"
+            name="providerName"
+            id="field_providerName"
+            data-cy="providerName"
+            formControlName="providerName"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_issueDate" jhiTranslate="jiotmsApp.insurance.issueDate">Issue Date</label>
+          <div class="input-group">
+            <input
+              id="field_issueDate"
+              data-cy="issueDate"
+              type="text"
+              class="form-control"
+              name="issueDate"
+              ngbDatepicker
+              #issueDateDp="ngbDatepicker"
+              formControlName="issueDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="issueDateDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_expiryDate" jhiTranslate="jiotmsApp.insurance.expiryDate">Expiry Date</label>
+          <div class="input-group">
+            <input
+              id="field_expiryDate"
+              data-cy="expiryDate"
+              type="text"
+              class="form-control"
+              name="expiryDate"
+              ngbDatepicker
+              #expiryDateDp="ngbDatepicker"
+              formControlName="expiryDate"
+            />
+            <button type="button" class="btn btn-secondary" (click)="expiryDateDp.toggle()"><fa-icon icon="calendar-alt"></fa-icon></button>
+          </div>
+        </div>
+
+        @let policyDocumentRef = editForm.get('policyDocument')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_policyDocument" jhiTranslate="jiotmsApp.insurance.policyDocument">Policy Document</label>
+          <div>
+            @if (policyDocumentRef.value) {
+              <div class="form-text text-danger clearfix">
+                <span class="pull-start"
+                  >{{ editForm.get('policyDocumentContentType')!.value }}, {{ byteSize(policyDocumentRef.value!) }}</span
+                >
+                <button
+                  type="button"
+                  (click)="editForm.patchValue({ policyDocument: undefined, policyDocumentContentType: undefined })"
+                  class="btn btn-secondary btn-xs pull-end"
+                >
+                  <fa-icon icon="times"></fa-icon>
+                </button>
+              </div>
+            }
+            <input
+              type="file"
+              id="file_policyDocument"
+              data-cy="policyDocument"
+              (change)="setFileData($event, 'policyDocument', false)"
+              jhiTranslate="entity.action.addblob"
+            />
+          </div>
+          <input
+            type="hidden"
+            class="form-control"
+            name="policyDocument"
+            id="field_policyDocument"
+            data-cy="policyDocument"
+            formControlName="policyDocument"
+          />
+          <input
+            type="hidden"
+            class="form-control"
+            name="policyDocumentContentType"
+            id="field_policyDocumentContentType"
+            formControlName="policyDocumentContentType"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_coverageStatement" jhiTranslate="jiotmsApp.insurance.coverageStatement"
+            >Coverage Statement</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="coverageStatement"
+            id="field_coverageStatement"
+            data-cy="coverageStatement"
+            formControlName="coverageStatement"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_dynamicData" jhiTranslate="jiotmsApp.insurance.dynamicData">Dynamic Data</label>
+          <select
+            class="form-control"
+            id="field_dynamicData"
+            data-cy="dynamicData"
+            name="dynamicData"
+            formControlName="dynamicData"
+            [compareWith]="compareDynamicData"
+          >
+            <option [ngValue]="null"></option>
+            @for (dynamicDataOption of dynamicDataCollection; track $index) {
+              <option [ngValue]="dynamicDataOption">{{ dynamicDataOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_auditInfo" jhiTranslate="jiotmsApp.insurance.auditInfo">Audit Info</label>
+          <select
+            class="form-control"
+            id="field_auditInfo"
+            data-cy="auditInfo"
+            name="auditInfo"
+            formControlName="auditInfo"
+            [compareWith]="compareAuditInfo"
+          >
+            <option [ngValue]="null"></option>
+            @for (auditInfoOption of auditInfosCollection; track $index) {
+              <option [ngValue]="auditInfoOption">{{ auditInfoOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_discrim" jhiTranslate="jiotmsApp.insurance.discrim">Discrim</label>
+          <select
+            class="form-control"
+            id="field_discrim"
+            data-cy="discrim"
+            name="discrim"
+            formControlName="discrim"
+            [compareWith]="compareDiscrim"
+          >
+            <option [ngValue]="null"></option>
+            @for (discrimOption of discrimsSharedCollection; track $index) {
+              <option [ngValue]="discrimOption">{{ discrimOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

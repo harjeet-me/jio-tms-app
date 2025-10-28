@@ -1,0 +1,187 @@
+<div>
+  <h2 id="page-heading" data-cy="FileSystemHeading">
+    <span jhiTranslate="jiotmsApp.fileSystem.home.title">File Systems</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="jiotmsApp.fileSystem.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-file-system"
+        [routerLink]="['/file-system/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="jiotmsApp.fileSystem.home.createLabel">Create a new File System</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (fileSystems().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="jiotmsApp.fileSystem.home.notFound">No File Systems found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="name">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.fileSystem.name">Name</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="data">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.fileSystem.data">Data</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="ext">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.fileSystem.ext">Ext</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="extDirctory">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.fileSystem.extDirctory">Ext Dirctory</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="url">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.fileSystem.url">Url</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dynamicData.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.fileSystem.dynamicData">Dynamic Data</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="auditInfo.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.fileSystem.auditInfo">Audit Info</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="discrim.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.fileSystem.discrim">Discrim</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fileEnvelope.id">
+              <div class="d-flex">
+                <span jhiTranslate="jiotmsApp.fileSystem.fileEnvelope">File Envelope</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (fileSystem of fileSystems(); track trackId(fileSystem)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/file-system', fileSystem.id, 'view']">{{ fileSystem.id }}</a>
+              </td>
+              <td>{{ fileSystem.name }}</td>
+              <td>{{ fileSystem.data }}</td>
+              <td>{{ fileSystem.ext }}</td>
+              <td>{{ fileSystem.extDirctory }}</td>
+              <td>{{ fileSystem.url }}</td>
+              <td>
+                @if (fileSystem.dynamicData) {
+                  <div>
+                    <a [routerLink]="['/dynamic-data', fileSystem.dynamicData.id, 'view']">{{ fileSystem.dynamicData.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (fileSystem.auditInfo) {
+                  <div>
+                    <a [routerLink]="['/audit-info', fileSystem.auditInfo.id, 'view']">{{ fileSystem.auditInfo.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (fileSystem.discrim) {
+                  <div>
+                    <a [routerLink]="['/discrim', fileSystem.discrim.id, 'view']">{{ fileSystem.discrim.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (fileSystem.fileEnvelope) {
+                  <div>
+                    <a [routerLink]="['/file-envelope', fileSystem.fileEnvelope.id, 'view']">{{ fileSystem.fileEnvelope.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/file-system', fileSystem.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/file-system', fileSystem.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(fileSystem)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (fileSystems().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

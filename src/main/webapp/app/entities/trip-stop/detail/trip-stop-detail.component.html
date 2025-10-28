@@ -1,0 +1,112 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (tripStop(); as tripStopRef) {
+      <div>
+        <h2 data-cy="tripStopDetailsHeading"><span jhiTranslate="jiotmsApp.tripStop.detail.title">Trip Stop</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ tripStopRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.tripStop.equipmentNo">Equipment No</span></dt>
+          <dd>
+            <span>{{ tripStopRef.equipmentNo }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.tripStop.tripType">Trip Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'jiotmsApp.TripType.' + (tripStopRef.tripType ?? 'null')">{{
+              { null: '', PICKUP: 'PICKUP', RETURN: 'RETURN' }[tripStopRef.tripType ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.tripStop.pickupDate">Pickup Date</span></dt>
+          <dd>
+            <span>{{ tripStopRef.pickupDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.tripStop.dropDate">Drop Date</span></dt>
+          <dd>
+            <span>{{ tripStopRef.dropDate | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.tripStop.driverInstruction">Driver Instruction</span></dt>
+          <dd>
+            <span>{{ tripStopRef.driverInstruction }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.tripStop.driverCharge">Driver Charge</span></dt>
+          <dd>
+            <span>{{ tripStopRef.driverCharge }}</span>
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.tripStop.dynamicData">Dynamic Data</span></dt>
+          <dd>
+            @if (tripStop()!.dynamicData) {
+              <div>
+                <a [routerLink]="['/dynamic-data', tripStop()!.dynamicData?.id, 'view']">{{ tripStopRef.dynamicData?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.tripStop.auditInfo">Audit Info</span></dt>
+          <dd>
+            @if (tripStop()!.auditInfo) {
+              <div>
+                <a [routerLink]="['/audit-info', tripStop()!.auditInfo?.id, 'view']">{{ tripStopRef.auditInfo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.tripStop.discrim">Discrim</span></dt>
+          <dd>
+            @if (tripStop()!.discrim) {
+              <div>
+                <a [routerLink]="['/discrim', tripStop()!.discrim?.id, 'view']">{{ tripStopRef.discrim?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.tripStop.trip">Trip</span></dt>
+          <dd>
+            @if (tripStop()!.trip) {
+              <div>
+                <a [routerLink]="['/trip', tripStop()!.trip?.id, 'view']">{{ tripStopRef.trip?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.tripStop.driver">Driver</span></dt>
+          <dd>
+            @if (tripStop()!.driver) {
+              <div>
+                <a [routerLink]="['/driver', tripStop()!.driver?.id, 'view']">{{ tripStopRef.driver?.firstName }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.tripStop.pickupLocation">Pickup Location</span></dt>
+          <dd>
+            @if (tripStop()!.pickupLocation) {
+              <div>
+                <a [routerLink]="['/location', tripStop()!.pickupLocation?.id, 'view']">{{ tripStopRef.pickupLocation?.address }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="jiotmsApp.tripStop.dropLocation">Drop Location</span></dt>
+          <dd>
+            @if (tripStop()!.dropLocation) {
+              <div>
+                <a [routerLink]="['/location', tripStop()!.dropLocation?.id, 'view']">{{ tripStopRef.dropLocation?.address }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/trip-stop', tripStopRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

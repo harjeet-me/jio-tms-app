@@ -1,0 +1,189 @@
+{
+  "annotations": {
+    "changelogDate": "20251028220000"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "customTripNumber",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "shipmentNumber",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "orderNumber",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "weight",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "loadValue",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "bol",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "currentLocation",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "StatusEnum",
+      "fieldValues": "NEW,QUOTE,BOOKED,IN_TRANSIT,DELIVERED,INVOICED,PAID"
+    },
+    {
+      "fieldName": "detention",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "chasisInTime",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "hazmat",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "refrigerated",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "liftgate",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "recievedBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "coveredBy",
+      "fieldType": "COVEREDBY",
+      "fieldValues": "CompanyDriver,OwnerOperator"
+    },
+    {
+      "fieldName": "loadType",
+      "fieldType": "LoadType",
+      "fieldValues": "REEFER,FLATBED,LTL,DRYVAN,FLAT_DECK,CONTAINER,POWERONLY"
+    },
+    {
+      "fieldName": "containerSize",
+      "fieldType": "SizeEnum",
+      "fieldValues": "C53,C43,C20"
+    },
+    {
+      "fieldName": "noOfContainer",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "comments",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "autoGenerateInvoice",
+      "fieldType": "Boolean"
+    }
+  ],
+  "name": "Trip",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "dynamicData",
+      "relationshipName": "dynamicData",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "auditInfo",
+      "relationshipName": "auditInfo",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "commodity",
+      "relationshipName": "commodity",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "conversation",
+      "relationshipName": "conversation",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "fileEnvelope",
+      "relationshipName": "files",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "invoice",
+      "otherEntityRelationshipName": "trip",
+      "relationshipName": "invoice",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "shipper",
+      "otherEntityRelationshipName": "trip",
+      "relationshipName": "shipper",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "consignee",
+      "otherEntityRelationshipName": "trip",
+      "relationshipName": "consignee",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "tripStop",
+      "otherEntityRelationshipName": "trip",
+      "relationshipName": "tripStop",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "discrim",
+      "relationshipName": "discrim",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "company",
+      "otherEntityName": "carrier",
+      "otherEntityRelationshipName": "loadOrder",
+      "relationshipName": "carrier",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "company",
+      "otherEntityName": "customer",
+      "otherEntityRelationshipName": "loadOrder",
+      "relationshipName": "customer",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "equipment",
+      "otherEntityRelationshipName": "trip",
+      "relationshipName": "equipment",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

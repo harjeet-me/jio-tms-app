@@ -1,0 +1,26 @@
+{
+  "jiotmsApp": {
+    "addressList": {
+      "home": {
+        "title": "Address Lists",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Address List",
+        "createOrEditLabel": "Create or edit a Address List",
+        "notFound": "No Address Lists found"
+      },
+      "created": "A new Address List is created with identifier {{ param }}",
+      "updated": "A Address List is updated with identifier {{ param }}",
+      "deleted": "A Address List is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Address List {{ id }}?"
+      },
+      "detail": {
+        "title": "Address List"
+      },
+      "id": "ID",
+      "address": "Address",
+      "customer": "Customer",
+      "carrier": "Carrier"
+    }
+  }
+}

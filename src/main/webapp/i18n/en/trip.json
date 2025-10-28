@@ -1,0 +1,57 @@
+{
+  "jiotmsApp": {
+    "trip": {
+      "home": {
+        "title": "Trips",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Trip",
+        "createOrEditLabel": "Create or edit a Trip",
+        "notFound": "No Trips found"
+      },
+      "created": "A new Trip is created with identifier {{ param }}",
+      "updated": "A Trip is updated with identifier {{ param }}",
+      "deleted": "A Trip is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Trip {{ id }}?"
+      },
+      "detail": {
+        "title": "Trip"
+      },
+      "id": "ID",
+      "customTripNumber": "Custom Trip Number",
+      "description": "Description",
+      "shipmentNumber": "Shipment Number",
+      "orderNumber": "Order Number",
+      "weight": "Weight",
+      "loadValue": "Load Value",
+      "bol": "Bol",
+      "currentLocation": "Current Location",
+      "status": "Status",
+      "detention": "Detention",
+      "chasisInTime": "Chasis In Time",
+      "hazmat": "Hazmat",
+      "refrigerated": "Refrigerated",
+      "liftgate": "Liftgate",
+      "recievedBy": "Recieved By",
+      "coveredBy": "Covered By",
+      "loadType": "Load Type",
+      "containerSize": "Container Size",
+      "noOfContainer": "No Of Container",
+      "comments": "Comments",
+      "autoGenerateInvoice": "Auto Generate Invoice",
+      "dynamicData": "Dynamic Data",
+      "auditInfo": "Audit Info",
+      "commodity": "Commodity",
+      "conversation": "Conversation",
+      "files": "Files",
+      "invoice": "Invoice",
+      "shipper": "Shipper",
+      "consignee": "Consignee",
+      "tripStop": "Trip Stop",
+      "discrim": "Discrim",
+      "carrier": "Carrier",
+      "customer": "Customer",
+      "equipment": "Equipment"
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "annotations": {
+    "changelogDate": "20251028215958"
+  },
+  "applications": "*",
+  "fields": [
+    {
+      "fieldName": "company",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "firstName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "lastName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "designation",
+      "fieldType": "Designation",
+      "fieldValues": "MANAGER,ACCOUNTANT,OWNER,DISPATCHER"
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "website",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "phoneNumber",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "phoneNumberExt",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "preffredContactType",
+      "fieldType": "PreffredContactType",
+      "fieldValues": "PHONE,EMAIL,FAX,MAIL"
+    },
+    {
+      "fieldName": "fax",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "address",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "streetAddress",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "city",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "stateProvince",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "country",
+      "fieldType": "CountryEnum",
+      "fieldValues": "USA,CANADA,MEXICO"
+    },
+    {
+      "fieldName": "postalCode",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "dot",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "mc",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "taxId",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "companyLogo",
+      "fieldType": "ImageBlob"
+    },
+    {
+      "fieldName": "customerSince",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "notes",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "contract",
+      "fieldType": "Blob"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "ToggleStatus",
+      "fieldValues": "ACTIVE,INACTIVE"
+    },
+    {
+      "fieldName": "preffredCurrency",
+      "fieldType": "CURRENCY",
+      "fieldValues": "USD,CAD,INR"
+    },
+    {
+      "fieldName": "payterms",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "timeZone",
+      "fieldType": "ZonedDateTime"
+    }
+  ],
+  "name": "Customer",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "dynamicData",
+      "relationshipName": "dynamicData",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "auditInfo",
+      "relationshipName": "auditInfo",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "addressList",
+      "relationshipName": "addressList",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "contactList",
+      "relationshipName": "contactList",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "conversation",
+      "relationshipName": "conversation",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "fileEnvelope",
+      "relationshipName": "files",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityField": "orderNumber",
+      "otherEntityName": "trip",
+      "otherEntityRelationshipName": "customer",
+      "relationshipName": "loadOrder",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "invoice",
+      "otherEntityRelationshipName": "customer",
+      "relationshipName": "invoice",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "payment",
+      "otherEntityRelationshipName": "customer",
+      "relationshipName": "payment",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "discrim",
+      "relationshipName": "discrim",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "itemName",
+      "otherEntityName": "productItem",
+      "otherEntityRelationshipName": "customer",
+      "relationshipName": "charge",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}
