@@ -11,4 +11,5 @@ public enum StatusEnum {
     DELIVERED,
     INVOICED,
     PAID,
+    CANCELLED,
 }

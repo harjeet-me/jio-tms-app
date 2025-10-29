@@ -39,7 +39,7 @@
     {
       "fieldName": "status",
       "fieldType": "StatusEnum",
-      "fieldValues": "NEW,QUOTE,BOOKED,IN_TRANSIT,DELIVERED,INVOICED,PAID"
+      "fieldValues": "NEW,QUOTE,BOOKED,IN_TRANSIT,DELIVERED,INVOICED,PAID,CANCELLED"
     },
     {
       "fieldName": "detention",
