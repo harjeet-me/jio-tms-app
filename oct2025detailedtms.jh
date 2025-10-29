@@ -1,0 +1,376 @@
+/*
+  TMS (Transportation Management System) JHipster Domain Language (JDL)
+  Complete Dispatch, Fleet, Compliance & Accounting Suite with Expanded Customer & Invoice Entities
+*/
+
+enum TripStatus { PLANNED, IN_TRANSIT, COMPLETED, CANCELLED }
+enum PaymentStatus { PENDING, PAID, FAILED, PARTIAL }
+enum VehicleType { TRACTOR, TRAILER, STRAIGHT_TRUCK, VAN }
+enum MaintenanceType { PM, REPAIR, INSPECTION }
+enum FuelType { DIESEL, GASOLINE, CNG, ELECTRIC }
+enum DocumentType { BOL, POD, INSURANCE, LICENSE, PERMIT, OTHER }
+enum LoadStatus { AVAILABLE, BOOKED, IN_PROGRESS, COMPLETED, CANCELLED }
+enum EntryType { INCOME, EXPENSE }
+enum DriverPayType { PER_MILE, PERCENTAGE, FLAT }
+enum DeductionType { ADVANCE, FUEL, MAINTENANCE, INSURANCE, OTHER }
+enum TaxCategory { GST, HST, VAT, NONE }
+enum ComplianceType { LICENSE, PERMIT, INSPECTION, TRAINING, DRUG_TEST }
+enum AlertType { EXPIRY, MAINTENANCE, COMPLIANCE, INSURANCE, GENERAL }
+enum AlertStatus { ACTIVE, TRIGGERED, RESOLVED }
+
+enum InvoiceType { CUSTOMER, CARRIER, DRIVER, VENDOR }
+enum InvoiceCategory { FREIGHT, ACCESSORIAL, FUEL_SURCHARGE, DETENTION, LUMPER, OTHER }
+
+// ------------------------------------------------------------------
+// CORE ENTITIES
+// ------------------------------------------------------------------
+entity Trip {
+  tripNumber String required unique,
+  tripName String,
+  tripType String,
+  tripStatus TripStatus,
+  tripPriority String,
+  carrier String,
+  driverName String,
+  driverId String,
+  truckNumber String,
+  trailerNumber String,
+  routeName String,
+  dispatcherName String,
+  category String,
+  plannedStartTime ZonedDateTime,
+  actualStartTime ZonedDateTime,
+  plannedEndTime ZonedDateTime,
+  actualEndTime ZonedDateTime,
+  plannedDistance Double,
+  actualDistance Double,
+  shipmentId String,
+  customerName String,
+  pickupLocation String,
+  deliveryLocation String,
+  totalStops Integer,
+  specialInstructions TextBlob,
+  totalWeight Double,
+  totalVolume Double,
+  totalPallets Integer,
+  equipmentType String,
+  hazmat Boolean,
+  commodity String,
+  utilization Double,
+  fuelStartReading Double,
+  fuelEndReading Double,
+  fuelConsumed Double,
+  totalExpense Double,
+  currentLatitude Double,
+  currentLongitude Double,
+  trackingStatus String,
+  eta ZonedDateTime,
+  deviationAlert Boolean,
+  freightCharge BigDecimal,
+  accessorialCharge BigDecimal,
+  invoiceNumber String,
+  paymentStatus PaymentStatus,
+  settlementDate LocalDate,
+  currency String,
+  bolNumber String,
+  podNumber String,
+  manifestNumber String,
+  insuranceNumber String,
+  documentUrl String,
+  createdBy String,
+  createdDate ZonedDateTime,
+  lastModifiedBy String,
+  lastModifiedDate ZonedDateTime
+}
+
+entity Customer {
+  customerCode String required unique,
+  company String required,
+  firstName String,
+  lastName String,
+  designation String,
+  email String,
+  phoneNumber String,
+  phoneNumberExt String,
+  alternatePhone String,
+  fax String,
+  website String,
+  preferredContactType String,
+  addressLine1 String,
+  addressLine2 String,
+  city String,
+  state String,
+  country String,
+  postalCode String,
+  billingAddress TextBlob,
+  shippingAddress TextBlob,
+  creditLimit BigDecimal,
+  creditTerms String,
+  balanceDue BigDecimal,
+  taxNumber String,
+  paymentMethod String,
+  currency String,
+  industry String,
+  businessType String,
+  referenceBy String,
+  rating Double,
+  active Boolean,
+  notes TextBlob,
+  attachments Blob,
+  attachmentsContentType String,
+  createdBy String,
+  createdDate ZonedDateTime,
+  lastModifiedBy String,
+  lastModifiedDate ZonedDateTime
+}
+
+entity Invoice {
+  invoiceNumber String required unique,
+  invoiceType InvoiceType required,
+  invoiceCategory InvoiceCategory,
+  referenceNumber String,
+  invoiceDate LocalDate required,
+  dueDate LocalDate,
+  postingDate ZonedDateTime,
+  paymentTerms String,
+  currency String,
+  exchangeRate Double,
+  subtotal BigDecimal,
+  taxAmount BigDecimal,
+  discountAmount BigDecimal,
+  totalAmount BigDecimal required,
+  balanceDue BigDecimal,
+  paymentStatus PaymentStatus,
+  approved Boolean,
+  approvedBy String,
+  approvedDate ZonedDateTime,
+  billingAddress TextBlob,
+  shippingAddress TextBlob,
+  notes TextBlob,
+  attachment Blob,
+  attachmentContentType String,
+  createdBy String,
+  createdDate ZonedDateTime,
+  lastModifiedBy String,
+  lastModifiedDate ZonedDateTime
+}
+
+entity InvoiceLineItem {
+  lineNumber Integer required,
+  description String required,
+  quantity Double required,
+  unitPrice BigDecimal required,
+  discount BigDecimal,
+  taxRate Double,
+  taxCategory TaxCategory,
+  totalAmount BigDecimal required,
+  glAccountCode String,
+  referenceTripNumber String,
+  notes String
+}
+
+entity Payment {
+  paymentReference String required unique,
+  paymentDate LocalDate,
+  amount BigDecimal required,
+  method String,
+  status PaymentStatus,
+  notes String,
+  attachment Blob,
+  attachmentContentType String
+}
+
+entity Conversation {
+  conversationType String required,
+  referenceId String required,
+  subject String,
+  message TextBlob required,
+  sender String required,
+  receiver String,
+  sentAt ZonedDateTime required,
+  read Boolean,
+  attachment Blob,
+  attachmentContentType String
+}
+
+entity Dispatcher {
+  dispatcherCode String required unique,
+  firstName String required,
+  lastName String required,
+  phoneNumber String,
+  email String,
+  officeLocation String,
+  active Boolean
+}
+
+// ----------------------------- RELATIONSHIPS -----------------------------
+relationship OneToMany {
+  Customer{invoices} to Invoice{customer},
+  Invoice{lineItems} to InvoiceLineItem{invoice},
+  Invoice{payments} to Payment{invoice},
+  Customer{conversations} to Conversation{customer},
+  Dispatcher{conversations} to Conversation{dispatcher}
+}
+
+relationship ManyToOne {
+  Invoice{trip} to Trip,
+  Invoice{customer} to Customer,
+  Payment{invoice} to Invoice
+}
+
+paginate * with pagination
+service * with serviceClass
+dto * with mapstruct
+
+
+// ==================================================
+// FUEL & TELEMATICS MODULE
+// ==================================================
+
+entity FuelTransaction {
+  transactionId String required unique,
+  transactionDate ZonedDateTime required,
+  vehicleNumber String required,
+  vehicleId String,
+  driverCode String,
+  fuelCardNumber String,
+  odometer Double,
+  fuelQuantity Double required, // liters or gallons depending on system
+  unitOfMeasure String, // LITERS, GALLONS
+  unitPrice BigDecimal,
+  totalCost BigDecimal,
+  fuelType String, // DIESEL, GASOLINE, CNG, ELECTRIC
+  stationName String,
+  stationAddress String,
+  city String,
+  state String,
+  country String,
+  receipt Blob,
+  receiptContentType String,
+  notes TextBlob,
+  createdBy String,
+  createdDate ZonedDateTime,
+  lastModifiedBy String,
+  lastModifiedDate ZonedDateTime
+}
+
+entity FuelCard {
+  fuelCardNumber String required unique,
+  provider String,
+  cardHolder String,
+  assignedVehicle String,
+  assignedDriver String,
+  activationDate LocalDate,
+  expiryDate LocalDate,
+  status String, // ACTIVE, BLOCKED, CANCELLED
+  creditLimit BigDecimal,
+  pinRequired Boolean,
+  contactNumber String,
+  notes TextBlob,
+  createdBy String,
+  createdDate ZonedDateTime,
+  lastModifiedBy String,
+  lastModifiedDate ZonedDateTime
+}
+
+entity TelematicsData {
+  pingId String required unique,
+  vehicleId String required,
+  vehicleNumber String,
+  timestamp ZonedDateTime required,
+  latitude Double required,
+  longitude Double required,
+  speed Double,
+  heading Double,
+  altitude Double,
+  hdop Double,
+  satellites Integer,
+  engineHours Double,
+  engineRpm Integer,
+  fuelLevel Double,
+  fuelRate Double,
+  coolantTemp Double,
+  batteryVoltage Double,
+  diagnosticCodes String,
+  rawPayload TextBlob,
+  createdDate ZonedDateTime
+}
+
+entity OdometerLog {
+  logId String required unique,
+  vehicleId String required,
+  vehicleNumber String,
+  recordedAt ZonedDateTime required,
+  odometer Double required,
+  source String, // TELEMATICS, MANUAL, MAINTENANCE
+  recordedBy String,
+  notes TextBlob,
+  createdDate ZonedDateTime
+}
+
+entity GPSPing {
+  pingId String required unique,
+  vehicleId String required,
+  vehicleNumber String,
+  timestamp ZonedDateTime required,
+  latitude Double required,
+  longitude Double required,
+  speed Double,
+  heading Double,
+  accuracy Double,
+  source String, // DEVICE, TELEMATICS, MANUAL
+  createdDate ZonedDateTime
+}
+
+entity IFTAReport {
+  reportId String required unique,
+  vehicleId String required,
+  vehicleNumber String,
+  periodStart LocalDate required,
+  periodEnd LocalDate required,
+  totalFuelConsumed BigDecimal,
+  totalDistance Double,
+  fuelByJurisdiction TextBlob, // JSON: {"BC": {"fuel": 123, "distance": 456}, ...}
+  mileageByJurisdiction TextBlob,
+  taxableFuel BigDecimal,
+  nonTaxableFuel BigDecimal,
+  notes TextBlob,
+  generatedBy String,
+  generatedDate ZonedDateTime,
+  approved Boolean,
+  approvedBy String,
+  approvedDate ZonedDateTime
+}
+
+// ----------------------------- RELATIONSHIPS -----------------------------
+relationship ManyToOne {
+  FuelTransaction{vehicle(vehicleNumber)} to Vehicle,
+  FuelTransaction{driver(driverCode)} to Driver,
+  FuelTransaction{fuelCard(fuelCardNumber)} to FuelCard,
+  TelematicsData{vehicle(vehicleId)} to Vehicle,
+  OdometerLog{vehicle(vehicleId)} to Vehicle,
+  GPSPing{vehicle(vehicleId)} to Vehicle,
+  IFTAReport{vehicle(vehicleId)} to Vehicle
+}
+
+relationship OneToMany {
+  Vehicle{fuelTransactions} to FuelTransaction{vehicle},
+  Vehicle{telematicsRecords} to TelematicsData{vehicle},
+  Vehicle{odometerLogs} to OdometerLog{vehicle},
+  Vehicle{gpsPings} to GPSPing{vehicle},
+  FuelCard{transactions} to FuelTransaction{fuelCard}
+}
+
+relationship ManyToMany {
+  IFTAReport{fuelTransactions} to FuelTransaction{iftaReports}
+}
+
+// ----------------------------- OPTIONS -----------------------------
+
+paginate FuelTransaction, FuelCard, TelematicsData, OdometerLog, GPSPing, IFTAReport with pagination
+service FuelTransaction, FuelCard, TelematicsData, OdometerLog, GPSPing, IFTAReport with serviceClass
+dto FuelTransaction, FuelCard, TelematicsData, OdometerLog, GPSPing, IFTAReport with mapstruct
+
+// ==================================================
+// End of Fuel & Telematics Module
+// ==================================================
