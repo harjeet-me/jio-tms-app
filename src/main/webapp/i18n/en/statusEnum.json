@@ -8,7 +8,8 @@
       "IN_TRANSIT": "IN_TRANSIT",
       "DELIVERED": "DELIVERED",
       "INVOICED": "INVOICED",
-      "PAID": "PAID"
+      "PAID": "PAID",
+      "CANCELLED": "CANCELLED"
     }
   }
 }

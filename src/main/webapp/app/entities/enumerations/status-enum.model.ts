@@ -12,4 +12,6 @@ export enum StatusEnum {
   INVOICED = 'INVOICED',
 
   PAID = 'PAID',
+
+  CANCELLED = 'CANCELLED',
 }
